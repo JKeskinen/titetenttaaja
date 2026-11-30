@@ -24,7 +24,7 @@ from typing import Any, Dict, Iterable, List
 TITLE_KEYS: tuple[str, ...] = ("TITLE", "title", "name", "otsikko", "nimi", "subject")
 MANIFEST_FILENAME = "manifest.json"
 
-CATEGORY_ORDER = ["Fysiikka", "Ohjelmointi", "Verkko-ohjelmointi", "Tietotekniikka", "Ohjelmistosuunnittelu", "Sähkötekniikka", "Muut"]
+CATEGORY_ORDER = ["Fysiikka", "Ohjelmointi", "Verkko-ohjelmointi", "Tietotekniikka", "Ohjelmistosuunnittelu", "Sähkötekniikka", "Reaaliaikajärjestelmät", "Muut"]
 CATEGORY_PRIORITY = {name: index for index, name in enumerate(CATEGORY_ORDER)}
 
 SMALL_WORDS = {"ja", "sekä", "tai", "vai"}
@@ -93,6 +93,8 @@ def infer_category_from_filename(filename: str) -> str:
         return "Ohjelmistosuunnittelu"
     if "elektroni" in name or "sähkötekniikka" in name or "sähkö" in name:
         return "Sähkötekniikka"
+    if "reaaliaika" in name or "freertos" in name:
+        return "Reaaliaikajärjestelmät"
     return "Muut"
 
 

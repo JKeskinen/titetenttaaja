@@ -89,5 +89,12 @@
     "file": "elektroniikan_perusteet_kertaus.json",
     "category": "Sähkötekniikka",
     "order": 999
+  },
+  {
+    "id": "reaaliaikajarjestelma",
+    "title": "Reaaliaikajärjestelmät – FreeRTOS",
+    "file": "reaaliaikajarjestelma.json",
+    "category": "Reaaliaikajärjestelmät",
+    "order": 1
   }
 ]

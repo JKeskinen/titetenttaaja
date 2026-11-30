@@ -355,39 +355,8 @@
 			"multiCorrect": false
 		},
 		{
-			"type": "multiple_choice",
-			"question": "Mitkä seuraavista ovat REST-arkkitehtuurin periaatteita?",
-			"options": [
-				"Stateless (tilaton kommunikaatio)",
-				"Client–server -erottelu",
-				"Palvelinten välinen SOAP-viestinvälitys",
-				"Cacheable (välimuisti sallittu)"
-			],
-			"correct": [
-				"Stateless (tilaton kommunikaatio)",
-				"Client–server -erottelu",
-				"Cacheable (välimuisti sallittu)"
-			],
-			"multiCorrect": true
-		},
-		{
-			"type": "multiple_choice",
-			"question": "Mitkä seuraavista HTTP-menetelmistä ovat yleensä idempotentteja?",
-			"options": [
-				"GET",
-				"POST",
-				"PUT",
-				"PATCH"
-			],
-			"correct": [
-				"GET",
-				"PUT"
-			],
-			"multiCorrect": true
-		},
-		{
 			"type": "true_false",
-			"question": "WebSocket-yhteyden avaaminen alkaa tavallisella HTTP-pyynnöllä, jota seuraa protokollan päivitys (handshake).",
+			"question": "WebSocket tarjoaa täysi-dupleksisen jatkuvan yhteyden selaimen ja palvelimen välillä.",
 			"options": [
 				"Totta",
 				"Tarua"
@@ -397,29 +366,46 @@
 		},
 		{
 			"type": "multiple_choice",
-			"question": "Yhdistä termi MVC oikeaan kuvaukseen:",
+			"question": "Yhdistä Synkroninen ohjelmointi oikeaan kuvaukseen:",
 			"options": [
-				"Model - Käyttöliittymä, joka esittää tiedon käyttäjälle",
-				"View - Liiketoimintalogiikan ja tietorakenteiden erottava arkkitehtuurimalli",
-				"Controller - Ohjelmiston järjestävä arkkitehtuuri",
-				"Valitse sellainen vaihtoehto, jossa Model on oikein määritelty"
+				"Yksi käsky suoritetaan loppuun ennen seuraavan alkamista",
+				"Toisistaan riippumattomia tehtäviä voidaan suorittaa rinnakkain",
+				"Ohjelmointimalli, jossa käytetään callback-funktioita",
+				"Arkkitehtuurimalli REST-palveluille"
 			],
-			"correct": "Model - Liiketoimintalogiikan ja tietorakenteiden erottava arkkitehtuurimalli",
+			"correct": "Yksi käsky suoritetaan loppuun ennen seuraavan alkamista",
 			"multiCorrect": false
 		},
 		{
 			"type": "multiple_choice",
-			"question": "API:n ominaisuuksia (valitse useita oikein):",
+			"question": "Mitkä seuraavista ovat CRUD-periaatteessa Create, Read, Update, Delete operaatioiden HTTP-metodit?",
 			"options": [
-				"Ohjelmointirajapinta ohjelmistojen väliseen kommunikointiin",
-				"Mahdollistaa erilaisten järjestelmien yhteentoimivuuden",
-				"Käytetään vain web-sovelluksissa",
-				"Helpottaa ohjelmistokehitystä abstraktoimalla monimutkaisia toimintoja"
+				"POST",
+				"GET",
+				"PUT",
+				"DELETE"
 			],
 			"correct": [
-				"Ohjelmointirajapinta ohjelmistojen väliseen kommunikointiin",
-				"Mahdollistaa erilaisten järjestelmien yhteentoimivuuden",
-				"Helpottaa ohjelmistokehitystä abstraktoimalla monimutkaisia toimintoja"
+				"POST",
+				"GET",
+				"PUT",
+				"DELETE"
+			],
+			"multiCorrect": true
+		},
+		{
+			"type": "multiple_choice",
+			"question": "Mitkä seuraavista kuuluvat rinnakkaisuuden/säikeiden käsitteisiin?",
+			"options": [
+				"Thread (säie)",
+				"join (yhdistäminen)",
+				"Callback-funktio",
+				"Prosessi"
+			],
+			"correct": [
+				"Thread (säie)",
+				"join (yhdistäminen)",
+				"Prosessi"
 			],
 			"multiCorrect": true
 		}

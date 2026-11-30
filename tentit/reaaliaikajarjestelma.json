@@ -1,0 +1,608 @@
+{
+  "TITLE": "Reaaliaikajärjestelmät – FreeRTOS",
+  "ORDER": 1,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on reaaliaikakäyttöjärjestelmän (RTOS) tärkein ominaisuus?",
+      "options": [
+        "Se suorittaa ohjelmat mahdollisimman nopeasti",
+        "Se reagoi tapahtumiin ennustettavassa ajassa, eli ehtii ennen takarajaa",
+        "Se tarvitsee aina kaksi prosessoriydintä",
+        "Se jakaa prosessoriajan kaikille taskeille täsmälleen tasan"
+      ],
+      "correct": "Se reagoi tapahtumiin ennustettavassa ajassa, eli ehtii ennen takarajaa",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "Kova reaaliaikajärjestelmä (hard real-time) tarkoittaa, että takarajan ylitys on virhe, vaikka laskettu tulos olisi oikein.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miten preemptiivinen scheduler toimii?",
+      "options": [
+        "Taski vaihtuu vain, kun käynnissä oleva taski itse luovuttaa vuoron",
+        "Kun korkeamman prioriteetin taski tulee valmiiksi (Ready), se keskeyttää heti matalamman prioriteetin taskin",
+        "Kaikki taskit saavat aina yhtä pitkän vuoron prioriteetista riippumatta",
+        "Taskit suoritetaan siinä järjestyksessä, jossa ne luotiin"
+      ],
+      "correct": "Kun korkeamman prioriteetin taski tulee valmiiksi (Ready), se keskeyttää heti matalamman prioriteetin taskin",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä aikaviipalointi (time slicing) tarkoittaa FreeRTOSissa?",
+      "options": [
+        "Saman prioriteetin Ready-taskit vuorottelevat jokaisella tikillä",
+        "Matalan prioriteetin taski saa aina yhtä paljon aikaa kuin korkean",
+        "Taski saa suorittaa enintään yhden millisekunnin kerrallaan",
+        "Scheduler pysähtyy, kunnes kaikki taskit ovat valmiita"
+      ],
+      "correct": "Saman prioriteetin Ready-taskit vuorottelevat jokaisella tikillä",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Yhteistoiminnallisessa (cooperative) schedulerissa taski vaihtuu, kun…",
+      "options": [
+        "tikki-keskeytys tulee",
+        "käynnissä oleva taski itse luovuttaa vuoron tai menee odottamaan",
+        "korkeamman prioriteetin taski herää",
+        "watchdog laukeaa"
+      ],
+      "correct": "käynnissä oleva taski itse luovuttaa vuoron tai menee odottamaan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on FreeRTOSin tikki (tick)?",
+      "options": [
+        "Taskin pinon yksi muistipaikka",
+        "Säännöllinen ajastinkeskeytys, jonka tahdissa FreeRTOS mittaa aikaa ja tekee taskinvaihtoja",
+        "Merkki siitä, että jono on täynnä",
+        "Funktio, joka käynnistää schedulerin"
+      ],
+      "correct": "Säännöllinen ajastinkeskeytys, jonka tahdissa FreeRTOS mittaa aikaa ja tekee taskinvaihtoja",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä makro pdMS_TO_TICKS(500) tekee?",
+      "options": [
+        "Odottaa 500 millisekuntia",
+        "Muuttaa 500 millisekuntia tikeiksi",
+        "Muuttaa 500 tikkiä millisekunneiksi",
+        "Asettaa tikkitaajuudeksi 500 Hz"
+      ],
+      "correct": "Muuttaa 500 millisekuntia tikeiksi",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "ESP-IDF:n oletustikkitaajuus on 100 Hz. Montako tikkiä on pdMS_TO_TICKS(1000)?",
+      "options": ["10", "100", "1000", "1"],
+      "correct": "100",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä idle-taski on?",
+      "options": [
+        "Taski, joka ajetaan, kun mikään muu taski ei ole valmis. Sen prioriteetti on 0",
+        "Taski, jolla on korkein mahdollinen prioriteetti",
+        "Käyttäjän itse luoma taski, joka käynnistää muut taskit",
+        "Taski, joka lukee jonoja muiden taskien puolesta"
+      ],
+      "correct": "Taski, joka ajetaan, kun mikään muu taski ei ole valmis. Sen prioriteetti on 0",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski pyörii ikuisessa silmukassa ilman vTaskDelay-kutsua. Mitä ESP32:lla yleensä tapahtuu?",
+      "options": [
+        "Ei mitään, ohjelma toimii normaalisti",
+        "Taski poistuu automaattisesti",
+        "Idle-taski ei pääse ajoon ja taskien watchdog (Task Watchdog) laukeaa",
+        "Taski siirtyy Suspended-tilaan"
+      ],
+      "correct": "Idle-taski ei pääse ajoon ja taskien watchdog (Task Watchdog) laukeaa",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Missä järjestyksessä xTaskCreate-funktion 6 parametria ovat?",
+      "options": [
+        "taskifunktio, nimi, pinon koko, parametri, prioriteetti, kahva",
+        "nimi, taskifunktio, prioriteetti, pinon koko, parametri, kahva",
+        "taskifunktio, prioriteetti, nimi, parametri, pinon koko, kahva",
+        "kahva, taskifunktio, nimi, pinon koko, prioriteetti, parametri"
+      ],
+      "correct": "taskifunktio, nimi, pinon koko, parametri, prioriteetti, kahva",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "FreeRTOSissa suurempi prioriteettinumero tarkoittaa tärkeämpää taskia.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "ESP-IDF:ssä xTaskCreate-funktion pinon koko annetaan tavuina, kun taas alkuperäisessä FreeRTOSissa se annetaan sanoina (word).",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä taskifunktion pitää tehdä, jos se haluaa lopettaa toimintansa?",
+      "options": [
+        "Kutsua return",
+        "Kutsua vTaskDelete(NULL)",
+        "Kutsua vTaskDelay(0)",
+        "Jättää silmukka pois, jolloin taski loppuu itsestään"
+      ],
+      "correct": "Kutsua vTaskDelete(NULL)",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on vTaskDelay- ja vTaskDelayUntil-funktioiden ero?",
+      "options": [
+        "Niissä ei ole eroa",
+        "vTaskDelay odottaa kutsuhetkestä, vTaskDelayUntil herää tasaisin välein edellisestä heräämisajasta",
+        "vTaskDelayUntil toimii vain keskeytyksessä",
+        "vTaskDelay käyttää millisekunteja ja vTaskDelayUntil sekunteja"
+      ],
+      "correct": "vTaskDelay odottaa kutsuhetkestä, vTaskDelayUntil herää tasaisin välein edellisestä heräämisajasta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin vTaskDelayUntil tarvitsee muuttujan TickType_t xLastWakeTime?",
+      "options": [
+        "Siihen tallennetaan edellinen heräämisaika, josta seuraava herätys lasketaan",
+        "Siihen tallennetaan taskin prioriteetti",
+        "Se kertoo pinon koon",
+        "Se on taskin kahva"
+      ],
+      "correct": "Siihen tallennetaan edellinen heräämisaika, josta seuraava herätys lasketaan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin TaskHandle_t-tyyppistä muuttujaa käytetään?",
+      "options": [
+        "Taskin pinon tallentamiseen",
+        "Viittaamaan taskiin myöhemmin, esimerkiksi vTaskSuspend- tai vTaskDelete-kutsussa",
+        "Taskin prioriteetin tallentamiseen",
+        "Jonon luomiseen"
+      ],
+      "correct": "Viittaamaan taskiin myöhemmin, esimerkiksi vTaskSuspend- tai vTaskDelete-kutsussa",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tarkoittaa NULL kutsussa vTaskSuspend(NULL)?",
+      "options": [
+        "Kaikki taskit pysäytetään",
+        "Kutsuva taski pysäyttää itsensä",
+        "Mitään ei tapahdu",
+        "Idle-taski pysäytetään"
+      ],
+      "correct": "Kutsuva taski pysäyttää itsensä",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Minkä tyyppinen on taskifunktion parametri: void tehtava(void *pvParameters)?",
+      "options": [
+        "Kokonaisluku",
+        "Osoitin, joka voi osoittaa mihin tahansa tietotyyppiin",
+        "Merkkijono",
+        "Taskin kahva"
+      ],
+      "correct": "Osoitin, joka voi osoittaa mihin tahansa tietotyyppiin",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taskille halutaan välittää pinni ja viive. Mikä on paras tapa?",
+      "options": [
+        "Tehdään struct, jossa on pinni ja viive, ja välitetään osoitin static- tai globaaliin struct-muuttujaan",
+        "Välitetään osoitin app_main-funktion paikalliseen muuttujaan",
+        "Annetaan pinni ja viive taskin nimessä merkkijonona",
+        "Välitetään arvot prioriteettiparametrissa"
+      ],
+      "correct": "Tehdään struct, jossa on pinni ja viive, ja välitetään osoitin static- tai globaaliin struct-muuttujaan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi taskille ei kannata välittää osoitinta app_main-funktion paikalliseen muuttujaan?",
+      "options": [
+        "Paikallista muuttujaa ei voi muuttaa void-osoittimeksi",
+        "Kun app_main päättyy, muuttujan muisti vapautuu ja osoitin osoittaa roskaan",
+        "Paikalliset muuttujat ovat aina nollia",
+        "FreeRTOS kieltää sen käännösvaiheessa"
+      ],
+      "correct": "Kun app_main päättyy, muuttujan muisti vapautuu ja osoitin osoittaa roskaan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miten taskifunktiossa luetaan struct-parametri, kun struct on tyyppiä led_param_t?",
+      "options": [
+        "led_param_t *p = (led_param_t *) pvParameters;",
+        "led_param_t p = pvParameters;",
+        "int p = (int) pvParameters;",
+        "led_param_t *p = &pvParameters;"
+      ],
+      "correct": "led_param_t *p = (led_param_t *) pvParameters;",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "Samaa taskifunktiota voi käyttää monelle taskille, kun jokaiselle annetaan eri parametri.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä numero vastaa tilaa eBlocked, kun eTaskGetState palauttaa arvon?",
+      "options": ["0", "1", "2", "3"],
+      "correct": "2",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä eTaskGetState palauttaa taskista, joka on pysäytetty vTaskSuspend-kutsulla?",
+      "options": ["eRunning (0)", "eReady (1)", "eBlocked (2)", "eSuspended (3)"],
+      "correct": "eSuspended (3)",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski kutsuu vTaskDelay(pdMS_TO_TICKS(1000)). Missä tilassa se on odotuksen aikana?",
+      "options": ["Running", "Ready", "Blocked", "Suspended"],
+      "correct": "Blocked",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on Blocked- ja Suspended-tilan ero?",
+      "options": [
+        "Blocked-taski herää ajan tai tapahtuman takia, Suspended-taski herää vain vTaskResume-kutsulla",
+        "Suspended-taski herää itsestään tietyn ajan kuluttua",
+        "Blocked-taski on poistettu muistista",
+        "Niissä ei ole eroa"
+      ],
+      "correct": "Blocked-taski herää ajan tai tapahtuman takia, Suspended-taski herää vain vTaskResume-kutsulla",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitkä seuraavista siirtävät taskin Blocked-tilaan?",
+      "options": [
+        "vTaskDelay(pdMS_TO_TICKS(100))",
+        "xQueueReceive tyhjästä jonosta odotusajalla portMAX_DELAY",
+        "xSemaphoreTake varatusta mutexista odotusajalla pdMS_TO_TICKS(50)",
+        "vTaskSuspend(NULL)"
+      ],
+      "correct": [
+        "vTaskDelay(pdMS_TO_TICKS(100))",
+        "xQueueReceive tyhjästä jonosta odotusajalla portMAX_DELAY",
+        "xSemaphoreTake varatusta mutexista odotusajalla pdMS_TO_TICKS(50)"
+      ],
+      "multiCorrect": true
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä vTaskList tulostaa?",
+      "options": [
+        "Taulukon taskeista: nimi, tila, prioriteetti, pinon vapaa tila ja numero",
+        "Jonojen sisällön",
+        "Listan kaikista mutexeista",
+        "Ohjelman lähdekoodin"
+      ],
+      "correct": "Taulukon taskeista: nimi, tila, prioriteetti, pinon vapaa tila ja numero",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "vTaskList toimii ESP-IDF:ssä vasta, kun trace facility ja stats formatting -asetukset on otettu käyttöön menuconfigissa.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä kutsu xQueueCreate(10, sizeof(int)) tekee?",
+      "options": [
+        "Luo jonon, johon mahtuu 10 int-arvoa",
+        "Luo jonon, johon mahtuu 10 tavua",
+        "Lähettää jonoon luvun 10",
+        "Luo 10 jonoa"
+      ],
+      "correct": "Luo jonon, johon mahtuu 10 int-arvoa",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "FreeRTOSin jono kopioi lähetettävän datan jonoon. Lähettäjän muuttujaa saa siis muuttaa heti lähetyksen jälkeen.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on xQueueSendToBack- ja xQueueSendToFront-funktioiden ero?",
+      "options": [
+        "SendToBack lisää jonon loppuun, SendToFront jonon alkuun, jolloin viesti luetaan ensimmäisenä",
+        "SendToFront poistaa vanhimman viestin",
+        "SendToBack toimii vain keskeytyksessä",
+        "Niissä ei ole eroa"
+      ],
+      "correct": "SendToBack lisää jonon loppuun, SendToFront jonon alkuun, jolloin viesti luetaan ensimmäisenä",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä xQueuePeek tekee?",
+      "options": [
+        "Lukee jonon ensimmäisen alkion poistamatta sitä jonosta",
+        "Lukee ja poistaa jonon ensimmäisen alkion",
+        "Kertoo jonon pituuden",
+        "Tyhjentää jonon"
+      ],
+      "correct": "Lukee jonon ensimmäisen alkion poistamatta sitä jonosta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski kutsuu xQueueReceive(jono, &arvo, 0), ja jono on tyhjä. Mitä tapahtuu?",
+      "options": [
+        "Taski odottaa ikuisesti",
+        "Funktio palaa heti ja palauttaa pdFALSE",
+        "Ohjelma kaatuu",
+        "Taski odottaa yhden tikin"
+      ],
+      "correct": "Funktio palaa heti ja palauttaa pdFALSE",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä odotusaika portMAX_DELAY tarkoittaa jonossa tai semaforissa?",
+      "options": [
+        "Ei odoteta lainkaan",
+        "Odotetaan enintään yksi sekunti",
+        "Odotetaan ilman aikarajaa, kunnes dataa tai semafori on saatavilla",
+        "Odotetaan, kunnes watchdog laukeaa"
+      ],
+      "correct": "Odotetaan ilman aikarajaa, kunnes dataa tai semafori on saatavilla",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi jono on usein parempi kuin globaali muuttuja taskien välisessä tiedonsiirrossa?",
+      "options": [
+        "Jono on aina nopeampi",
+        "Jono suojaa datan kilpailutilanteelta ja vastaanottaja voi odottaa Blocked-tilassa ilman pollausta",
+        "Globaaleja muuttujia ei voi käyttää FreeRTOSissa",
+        "Jono ei vie muistia"
+      ],
+      "correct": "Jono suojaa datan kilpailutilanteelta ja vastaanottaja voi odottaa Blocked-tilassa ilman pollausta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on kilpailutilanne (race condition)?",
+      "options": [
+        "Kaksi taskia käyttää samaa dataa samaan aikaan, ja lopputulos riippuu siitä, kumpi ehtii ensin",
+        "Kaksi taskia odottaa toisiaan ikuisesti",
+        "Taski käyttää liikaa prosessoriaikaa",
+        "Jono täyttyy liian nopeasti"
+      ],
+      "correct": "Kaksi taskia käyttää samaa dataa samaan aikaan, ja lopputulos riippuu siitä, kumpi ehtii ensin",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "Lause laskuri++; on aina turvallinen, vaikka useampi taski kasvattaa samaa globaalia laskuria.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Tarua",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on kriittinen alue?",
+      "options": [
+        "Koodin osa, jota vain yksi taski saa suorittaa kerrallaan, koska se käyttää yhteistä resurssia",
+        "Muistialue, jossa taskin pino sijaitsee",
+        "Taski, jolla on korkein prioriteetti",
+        "Koodi, joka ajetaan ennen app_mainia"
+      ],
+      "correct": "Koodin osa, jota vain yksi taski saa suorittaa kerrallaan, koska se käyttää yhteistä resurssia",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä funktio luo mutexin?",
+      "options": [
+        "xSemaphoreCreateMutex()",
+        "xSemaphoreCreateBinary()",
+        "xQueueCreateMutex(1)",
+        "xMutexCreate()"
+      ],
+      "correct": "xSemaphoreCreateMutex()",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski ottaa mutexin xSemaphoreTake-kutsulla mutta unohtaa kutsua xSemaphoreGive. Mitä tapahtuu?",
+      "options": [
+        "Mutex vapautuu automaattisesti sekunnin kuluttua",
+        "Muut taskit, jotka yrittävät ottaa saman mutexin, jäävät odottamaan",
+        "Ohjelma ei käänny",
+        "Ei mitään haitallista"
+      ],
+      "correct": "Muut taskit, jotka yrittävät ottaa saman mutexin, jäävät odottamaan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitkä väitteet mutexista pitävät paikkansa?",
+      "options": [
+        "Mutexin vapauttaa sama taski, joka sen otti",
+        "Mutexissa on prioriteetin periytyminen",
+        "Mutex sopii hyvin keskeytyksen (ISR) ja taskin väliseen signalointiin",
+        "Mutexilla suojataan yhteinen resurssi, esimerkiksi sarjaportti"
+      ],
+      "correct": [
+        "Mutexin vapauttaa sama taski, joka sen otti",
+        "Mutexissa on prioriteetin periytyminen",
+        "Mutexilla suojataan yhteinen resurssi, esimerkiksi sarjaportti"
+      ],
+      "multiCorrect": true
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin binäärinen semafori sopii parhaiten?",
+      "options": [
+        "Signalointiin: esimerkiksi keskeytys ilmoittaa taskille, että tapahtui jotain",
+        "Kymmenen resurssin laskemiseen",
+        "Datan siirtämiseen taskien välillä",
+        "Taskin prioriteetin nostamiseen"
+      ],
+      "correct": "Signalointiin: esimerkiksi keskeytys ilmoittaa taskille, että tapahtui jotain",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "xSemaphoreCreateBinary luo semaforin tyhjänä, joten ensimmäinen Take odottaa, kunnes joku kutsuu Give.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Parkkihallissa on 5 paikkaa ja aluksi kaikki ovat vapaita. Millä kutsulla luot sopivan semaforin?",
+      "options": [
+        "xSemaphoreCreateCounting(5, 5)",
+        "xSemaphoreCreateCounting(5, 0)",
+        "xSemaphoreCreateBinary()",
+        "xSemaphoreCreateMutex()"
+      ],
+      "correct": "xSemaphoreCreateCounting(5, 5)",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Laskevan semaforin arvo on 5. Kolme autoa kutsuu xSemaphoreTake ja yksi xSemaphoreGive. Mitä uxSemaphoreGetCount palauttaa?",
+      "options": ["1", "2", "3", "4"],
+      "correct": "3",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä keskeytyksessä (ISR) pitää käyttää, kun halutaan antaa semafori?",
+      "options": [
+        "xSemaphoreGiveFromISR",
+        "xSemaphoreGive",
+        "xSemaphoreTake odotusajalla portMAX_DELAY",
+        "vTaskDelay ja sitten xSemaphoreGive"
+      ],
+      "correct": "xSemaphoreGiveFromISR",
+      "multiCorrect": false
+    },
+    {
+      "type": "true_false",
+      "question": "Keskeytyspalvelussa (ISR) ei saa jäädä odottamaan, joten siellä ei käytetä vTaskDelay-kutsua eikä odotusaikaa.",
+      "options": ["Totta", "Tarua"],
+      "correct": "Totta",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä prioriteetin invertoituminen (priority inversion) tarkoittaa?",
+      "options": [
+        "Korkean prioriteetin taski joutuu odottamaan, koska matala taski pitää mutexia ja keskitason taski keskeyttää matalan",
+        "Taskien prioriteetit vaihtuvat satunnaisesti",
+        "Matala taski saa aina enemmän aikaa kuin korkea",
+        "Kaksi taskia odottaa toisiaan ikuisesti"
+      ],
+      "correct": "Korkean prioriteetin taski joutuu odottamaan, koska matala taski pitää mutexia ja keskitason taski keskeyttää matalan",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miten FreeRTOSin mutex vähentää prioriteetin invertoitumista?",
+      "options": [
+        "Prioriteetin periytymisellä: mutexia pitävän taskin prioriteetti nostetaan hetkeksi odottavan taskin tasolle",
+        "Poistamalla matalan prioriteetin taskin",
+        "Estämällä keskeytykset kokonaan",
+        "Antamalla mutexin aina korkeimmalle taskille, vaikka toinen pitää sitä"
+      ],
+      "correct": "Prioriteetin periytymisellä: mutexia pitävän taskin prioriteetti nostetaan hetkeksi odottavan taskin tasolle",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski A ottaa mutexin M1 ja sitten M2. Taski B ottaa ensin M2 ja sitten M1. Molemmat odottavat portMAX_DELAY. Mitä voi tapahtua?",
+      "options": [
+        "Deadlock eli lukkiutuminen: kumpikin odottaa toisen mutexia ikuisesti",
+        "Prioriteetin invertoituminen",
+        "Watchdog nollaa mutexit",
+        "Ei mitään, FreeRTOS ratkaisee tilanteen itse"
+      ],
+      "correct": "Deadlock eli lukkiutuminen: kumpikin odottaa toisen mutexia ikuisesti",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Millä keinoilla deadlockin voi estää?",
+      "options": [
+        "Kaikki taskit ottavat mutexit aina samassa järjestyksessä",
+        "Take-kutsussa käytetään aikarajaa portMAX_DELAY-arvon sijaan ja käsitellään epäonnistuminen",
+        "Pidetään mutex varattuna mahdollisimman lyhyen ajan",
+        "Nostetaan kaikkien taskien prioriteetti samaksi"
+      ],
+      "correct": [
+        "Kaikki taskit ottavat mutexit aina samassa järjestyksessä",
+        "Take-kutsussa käytetään aikarajaa portMAX_DELAY-arvon sijaan ja käsitellään epäonnistuminen",
+        "Pidetään mutex varattuna mahdollisimman lyhyen ajan"
+      ],
+      "multiCorrect": true
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Etsi virhe: taskissa on while(1) { gpio_set_level(LED, 1); gpio_set_level(LED, 0); } Mikä on vialla?",
+      "options": [
+        "Silmukassa ei ole viivettä, joten taski ei koskaan luovuta vuoroa ja watchdog laukeaa",
+        "gpio_set_level ei toimi taskissa",
+        "while(1) ei ole sallittu FreeRTOSissa",
+        "LED-pinniä ei voi käyttää kahdesti"
+      ],
+      "correct": "Silmukassa ei ole viivettä, joten taski ei koskaan luovuta vuoroa ja watchdog laukeaa",
+      "multiCorrect": false
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski kaatuu, ja virheilmoitus kertoo pinon ylivuodosta (stack overflow). Mikä on todennäköisin korjaus?",
+      "options": [
+        "Kasvatetaan xTaskCreate-kutsun pinon kokoa",
+        "Nostetaan taskin prioriteettia",
+        "Lisätään vTaskDelay",
+        "Vaihdetaan mutex semaforiin"
+      ],
+      "correct": "Kasvatetaan xTaskCreate-kutsun pinon kokoa",
+      "multiCorrect": false
+    }
+  ]
+}

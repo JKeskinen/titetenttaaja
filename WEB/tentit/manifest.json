@@ -50,14 +50,14 @@
   },
   {
     "id": "verkko-ohjelmointi",
-    "title": "Verkko-ohjelmointi Pak1",
+    "title": "Verkko-ohjelmointi",
     "file": "verkko-ohjelmointi.json",
     "category": "Verkko-ohjelmointi",
     "order": 2
   },
   {
     "id": "verkko-ohjelmointi-p2",
-    "title": "Verkko-ohjelmointi Pak2",
+    "title": "Verkko-ohjelmointi",
     "file": "verkko-ohjelmointi_p2.json",
     "category": "Verkko-ohjelmointi",
     "order": 2
@@ -89,5 +89,12 @@
     "file": "elektroniikan_perusteet_kertaus.json",
     "category": "Sähkötekniikka",
     "order": 999
+  },
+  {
+    "id": "reaaliaikajarjestelma",
+    "title": "Reaaliaikajärjestelmät – FreeRTOS",
+    "file": "reaaliaikajarjestelma.json",
+    "category": "Reaaliaikajärjestelmät",
+    "order": 1
   }
 ]
