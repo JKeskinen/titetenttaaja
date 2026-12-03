@@ -8,15 +8,26 @@ const STORE_KEY = "tt.progress.v1";
 const THEME_KEY = "theme";
 const NAV_KEY = "tt.nav";
 const DAY = 86400000;
-const CATEGORY_ORDER = ["Ohjelmointi", "Palvelinohjelmointi", "Verkko-ohjelmointi", "Tietotekniikka", "Reaaliaikajärjestelmät", "Ohjelmistosuunnittelu", "Sähkötekniikka", "Fysiikka"];
+const CATEGORY_ORDER = [
+  "Ohjelmointi",
+  "Palvelinohjelmointi",
+  "Verkko-ohjelmointi",
+  "Tietotekniikka",
+  "Reaaliaikajärjestelmät",
+  "Ohjelmistosuunnittelu",
+  "Sähkötekniikka",
+  "Fysiikka",
+];
 const MIN_SEEN_FOR_LEVEL = 5; // näin monta kysyttyä kysymystä ennen kuin tasoa arvioidaan
 const FORGET_AFTER_DAYS = 14;
 
 const ICONS = {
   koti: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
-  tentit: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+  tentit:
+    '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
   kertaa: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
-  tilastot: '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  tilastot:
+    '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
 };
@@ -29,8 +40,16 @@ const NAV = [
 
 // ---------- Apufunktiot ----------
 const $ = (sel, root = document) => root.querySelector(sel);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const svg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+const esc = (s) =>
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const svg = (name) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 const pctOf = (a, b) => (b > 0 ? Math.round((a / b) * 100) : null);
 const fmt = (n) => n.toLocaleString("fi-FI");
 
@@ -59,11 +78,17 @@ function dayKey(ts = Date.now()) {
 
 function relTime(ts) {
   const d = new Date(ts);
-  const days = Math.round((new Date(dayKey()).getTime() - new Date(dayKey(ts)).getTime()) / DAY);
-  const time = d.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
+  const days = Math.round(
+    (new Date(dayKey()).getTime() - new Date(dayKey(ts)).getTime()) / DAY,
+  );
+  const time = d.toLocaleTimeString("fi-FI", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
   if (days <= 0) return `Tänään ${time}`;
   if (days === 1) return `Eilen ${time}`;
-  if (days < 7) return `${d.toLocaleDateString("fi-FI", { weekday: "short" })} ${d.getDate()}.${d.getMonth() + 1}.`;
+  if (days < 7)
+    return `${d.toLocaleDateString("fi-FI", { weekday: "short" })} ${d.getDate()}.${d.getMonth() + 1}.`;
   return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
 }
 
@@ -123,7 +148,7 @@ async function loadAll() {
         console.error("Tentin lataus epäonnistui:", entry.file, err);
         return null;
       }
-    })
+    }),
   );
 
   for (const item of loaded) {
@@ -154,12 +179,17 @@ async function loadAll() {
 
   const cats = [...new Set(data.exams.map((e) => e.cat))];
   cats.sort((a, b) => {
-    const ia = CATEGORY_ORDER.indexOf(a), ib = CATEGORY_ORDER.indexOf(b);
+    const ia = CATEGORY_ORDER.indexOf(a),
+      ib = CATEGORY_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, "fi");
   });
   data.categories = cats.map((name) => ({
     name,
-    exams: data.exams.filter((e) => e.cat === name).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "fi")),
+    exams: data.exams
+      .filter((e) => e.cat === name)
+      .sort(
+        (a, b) => a.order - b.order || a.title.localeCompare(b.title, "fi"),
+      ),
   }));
 }
 
@@ -167,7 +197,8 @@ const totalQuestions = () => data.qIndex.size;
 
 // ---------- Tilastot ----------
 function recordAnswer(q, correct) {
-  const rec = store.q[q.id] || (store.q[q.id] = { a: 0, c: 0, s: 0, l: 0, w: false });
+  const rec =
+    store.q[q.id] || (store.q[q.id] = { a: 0, c: 0, s: 0, l: 0, w: false });
   rec.a++;
   if (correct) {
     rec.c++;
@@ -184,7 +215,13 @@ function recordAnswer(q, correct) {
 
 /** Kooste joukosta kysymyksiä: kysytyt, viimeksi oikein, hallitut, väärin menneet. */
 function summarize(questions) {
-  let seen = 0, lastRight = 0, mastered = 0, wrong = 0, answers = 0, rights = 0, lastTs = 0;
+  let seen = 0,
+    lastRight = 0,
+    mastered = 0,
+    wrong = 0,
+    answers = 0,
+    rights = 0,
+    lastTs = 0;
   for (const q of questions) {
     const r = store.q[q.id];
     if (!r) continue;
@@ -196,11 +233,22 @@ function summarize(questions) {
     if (r.s >= 3) mastered++;
     if (r.l > lastTs) lastTs = r.l;
   }
-  return { total: questions.length, seen, lastRight, mastered, wrong, answers, rights, lastTs, pct: pctOf(lastRight, seen) };
+  return {
+    total: questions.length,
+    seen,
+    lastRight,
+    mastered,
+    wrong,
+    answers,
+    rights,
+    lastTs,
+    pct: pctOf(lastRight, seen),
+  };
 }
 
 const examSummary = (exam) => summarize(exam.questions);
-const catQuestions = (cat) => data.exams.filter((e) => e.cat === cat).flatMap((e) => e.questions);
+const catQuestions = (cat) =>
+  data.exams.filter((e) => e.cat === cat).flatMap((e) => e.questions);
 
 function level(sum) {
   if (!sum || sum.seen === 0) return "neutral";
@@ -246,14 +294,16 @@ function weakestCategory() {
 
 /** Painotettu valinta: ensin väärin menneet, sitten kysymättömät, sitten loput. */
 function weightedPick(questions, n) {
-  const wrong = [], unseen = [], rest = [];
+  const wrong = [],
+    unseen = [],
+    rest = [];
   for (const q of shuffle(questions)) {
     const r = store.q[q.id];
     if (!r) unseen.push(q);
     else if (r.w) wrong.push(q);
     else rest.push(q);
   }
-  rest.sort((a, b) => (store.q[a.id].s - store.q[b.id].s));
+  rest.sort((a, b) => store.q[a.id].s - store.q[b.id].s);
   return [...wrong, ...unseen, ...rest].slice(0, n);
 }
 
@@ -272,7 +322,9 @@ function recommendations() {
   const weak = data.exams
     .filter((e) => e.questions.length)
     .map((e) => ({ e, s: examSummary(e) }))
-    .filter(({ s }) => s.seen >= Math.min(MIN_SEEN_FOR_LEVEL, s.total) && s.pct < 70)
+    .filter(
+      ({ s }) => s.seen >= Math.min(MIN_SEEN_FOR_LEVEL, s.total) && s.pct < 70,
+    )
     .sort((a, b) => a.s.pct - b.s.pct);
   for (const { e, s } of weak.slice(0, 3)) {
     const ago = Math.round((Date.now() - s.lastTs) / DAY);
@@ -295,8 +347,15 @@ function recommendations() {
     });
   }
   if (recs.length < 3) {
-    const started = new Set(data.categories.filter(({ name }) => summarize(catQuestions(name)).seen > 0).map((c) => c.name));
-    const untouched = data.exams.find((e) => e.questions.length && started.has(e.cat) && examSummary(e).seen === 0);
+    const started = new Set(
+      data.categories
+        .filter(({ name }) => summarize(catQuestions(name)).seen > 0)
+        .map((c) => c.name),
+    );
+    const untouched = data.exams.find(
+      (e) =>
+        e.questions.length && started.has(e.cat) && examSummary(e).seen === 0,
+    );
     if (untouched) {
       recs.push({
         title: untouched.title,
@@ -359,7 +418,8 @@ function finishQuiz() {
   };
   if (record.total) {
     store.sessions.push(record);
-    if (store.sessions.length > 300) store.sessions = store.sessions.slice(-300);
+    if (store.sessions.length > 300)
+      store.sessions = store.sessions.slice(-300);
   }
   store.active = null;
   save();
@@ -369,15 +429,31 @@ function finishQuiz() {
 }
 
 function packQuestions(kind) {
-  if (kind === "vaarat") return { title: "Väärin menneet", questions: shuffle(wrongQuestions()).slice(0, 40) };
-  if (kind === "unohtumassa") return { title: "Unohtumassa", questions: shuffle(forgettingQuestions()).slice(0, 20) };
+  if (kind === "vaarat")
+    return {
+      title: "Väärin menneet",
+      questions: shuffle(wrongQuestions()).slice(0, 40),
+    };
+  if (kind === "unohtumassa")
+    return {
+      title: "Unohtumassa",
+      questions: shuffle(forgettingQuestions()).slice(0, 20),
+    };
   if (kind === "heikoin") {
     const w = weakestCategory();
-    return w ? { title: `Heikoin aihe: ${w.name}`, questions: weightedPick(catQuestions(w.name), 15) } : { title: "", questions: [] };
+    return w
+      ? {
+          title: `Heikoin aihe: ${w.name}`,
+          questions: weightedPick(catQuestions(w.name), 15),
+        }
+      : { title: "", questions: [] };
   }
   if (kind.startsWith("cat:")) {
     const name = kind.slice(4);
-    return { title: `Sekoitus: ${name}`, questions: weightedPick(catQuestions(name), 20) };
+    return {
+      title: `Sekoitus: ${name}`,
+      questions: weightedPick(catQuestions(name), 20),
+    };
   }
   return { title: "", questions: [] };
 }
@@ -390,7 +466,12 @@ function runAction(action) {
     startQuiz({ title: p.title, questions: p.questions });
   } else if (kind === "focus") {
     const e = data.byId.get(arg);
-    if (e) startQuiz({ title: e.title, questions: weightedPick(e.questions, 15), examId: e.id });
+    if (e)
+      startQuiz({
+        title: e.title,
+        questions: weightedPick(e.questions, 15),
+        examId: e.id,
+      });
   } else if (kind === "sheet") {
     openStartSheet(arg);
   } else if (kind === "read") {
@@ -424,7 +505,15 @@ function recRow(r) {
 
 function greeting() {
   const h = new Date().getHours();
-  return h < 5 ? "Hyvää yötä" : h < 10 ? "Hyvää huomenta" : h < 17 ? "Hyvää päivää" : h < 22 ? "Hyvää iltaa" : "Hyvää yötä";
+  return h < 5
+    ? "Hyvää yötä"
+    : h < 10
+      ? "Hyvää huomenta"
+      : h < 17
+        ? "Hyvää päivää"
+        : h < 22
+          ? "Hyvää iltaa"
+          : "Hyvää yötä";
 }
 
 const views = {
@@ -433,7 +522,9 @@ const views = {
     const week = daysPracticedLastWeek();
     const active = resumeSession();
     const recs = recommendations();
-    const cats = data.categories.map(({ name }) => ({ name, sum: summarize(catQuestions(name)) })).filter((c) => c.sum.total);
+    const cats = data.categories
+      .map(({ name }) => ({ name, sum: summarize(catQuestions(name)) }))
+      .filter((c) => c.sum.total);
     const recent = [...store.sessions].reverse().slice(0, 5);
     const sub = all.seen
       ? `Harjoittelit ${week} päivänä viimeisen 7 päivän aikana. Jatka siitä mihin jäit tai kertaa heikoimmat aiheet.`
@@ -495,8 +586,15 @@ const views = {
       <div class="topline"><div><h1>Tentit</h1><p>${fmt(data.exams.length)} tenttiä, ${fmt(totalQuestions())} kysymystä. Valitse tentti ja aloita.</p></div></div>
       <div class="toolbar">
         <input class="search" id="exam-search" type="search" placeholder="Hae tenttiä…" aria-label="Hae tenttiä" value="${esc(examFilter.text)}">
-        ${[["kaikki", "Kaikki"], ["aloittamatta", "Aloittamatta"], ["kertaa", "Kertaa"]]
-          .map(([id, l]) => `<button class="filter" type="button" data-filter="${id}" aria-pressed="${examFilter.kind === id}">${l}</button>`)
+        ${[
+          ["kaikki", "Kaikki"],
+          ["aloittamatta", "Aloittamatta"],
+          ["kertaa", "Kertaa"],
+        ]
+          .map(
+            ([id, l]) =>
+              `<button class="filter" type="button" data-filter="${id}" aria-pressed="${examFilter.kind === id}">${l}</button>`,
+          )
           .join("")}
       </div>
       <div id="exam-list" style="display:flex;flex-direction:column;gap:28px">${examList()}</div>`;
@@ -507,15 +605,47 @@ const views = {
     const forgetting = forgettingQuestions().length;
     const weak = weakestCategory();
     const packs = [
-      { t: "Väärin menneet", d: wrong ? `${wrong} kysymystä, joihin vastasit viimeksi väärin, kaikista tenteistä${wrong > 40 ? " (40 kerrallaan)" : ""}.` : "Ei väärin menneitä kysymyksiä. Hyvä!", lv: "accent", a: "pack:vaarat", on: wrong > 0 },
-      { t: weak ? `Heikoin aihe: ${weak.name}` : "Heikoin aihe", d: weak ? `${weak.sum.pct} % viimeksi oikein. 15 kysymystä, painotus väärin menneisiin ja kysymättömiin.` : "Selviää, kun olet vastannut vähintään kymmeneen saman aiheen kysymykseen.", lv: weak ? level(weak.sum) : "neutral", a: "pack:heikoin", on: !!weak },
-      { t: "Unohtumassa", d: forgetting ? `${forgetting} kysymystä, joihin vastasit oikein yli ${FORGET_AFTER_DAYS} päivää sitten.` : `Kysymykset, joihin vastasit oikein yli ${FORGET_AFTER_DAYS} päivää sitten, ilmestyvät tähän.`, lv: "warn", a: "pack:unohtumassa", on: forgetting > 0 },
+      {
+        t: "Väärin menneet",
+        d: wrong
+          ? `${wrong} kysymystä, joihin vastasit viimeksi väärin, kaikista tenteistä${wrong > 40 ? " (40 kerrallaan)" : ""}.`
+          : "Ei väärin menneitä kysymyksiä. Hyvä!",
+        lv: "accent",
+        a: "pack:vaarat",
+        on: wrong > 0,
+      },
+      {
+        t: weak ? `Heikoin aihe: ${weak.name}` : "Heikoin aihe",
+        d: weak
+          ? `${weak.sum.pct} % viimeksi oikein. 15 kysymystä, painotus väärin menneisiin ja kysymättömiin.`
+          : "Selviää, kun olet vastannut vähintään kymmeneen saman aiheen kysymykseen.",
+        lv: weak ? level(weak.sum) : "neutral",
+        a: "pack:heikoin",
+        on: !!weak,
+      },
+      {
+        t: "Unohtumassa",
+        d: forgetting
+          ? `${forgetting} kysymystä, joihin vastasit oikein yli ${FORGET_AFTER_DAYS} päivää sitten.`
+          : `Kysymykset, joihin vastasit oikein yli ${FORGET_AFTER_DAYS} päivää sitten, ilmestyvät tähän.`,
+        lv: "warn",
+        a: "pack:unohtumassa",
+        on: forgetting > 0,
+      },
     ];
     const catPacks = data.categories
       .map(({ name }) => ({ name, sum: summarize(catQuestions(name)) }))
       .filter((c) => c.sum.total)
-      .map(({ name, sum }) => ({ t: `Sekoitus: ${name}`, d: `20 kysymystä aiheen kaikista tenteistä (${sum.total} kysymystä). Painotus väärin menneisiin ja kysymättömiin.`, lv: level(sum), a: `cat:${name}`, on: true }));
-    const row = (p) => `<div class="rec"><span class="rec-dot" style="background:${levelColor(p.lv)}"></span>
+      .map(({ name, sum }) => ({
+        t: `Sekoitus: ${name}`,
+        d: `20 kysymystä aiheen kaikista tenteistä (${sum.total} kysymystä). Painotus väärin menneisiin ja kysymättömiin.`,
+        lv: level(sum),
+        a: `cat:${name}`,
+        on: true,
+      }));
+    const row = (
+      p,
+    ) => `<div class="rec"><span class="rec-dot" style="background:${levelColor(p.lv)}"></span>
       <div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>
       <button class="btn" type="button" data-action="${esc(p.a.startsWith("cat:") ? "pack:" + p.a : p.a)}" ${p.on ? "" : "disabled"}>Aloita</button></div>`;
     return `${topBar()}
@@ -527,17 +657,35 @@ const views = {
   tilastot() {
     const all = summarize(allQuestions());
     const sessions = store.sessions.length;
-    const examRows = data.exams.filter((e) => e.questions.length).map((e) => ({ e, s: examSummary(e) })).filter(({ s }) => s.seen >= Math.min(MIN_SEEN_FOR_LEVEL, s.total));
-    const strong = examRows.filter(({ s }) => s.pct >= 80).sort((a, b) => b.s.pct - a.s.pct || b.s.seen - a.s.seen).slice(0, 5);
-    const weak = examRows.filter(({ s }) => s.pct < 70).sort((a, b) => a.s.pct - b.s.pct).slice(0, 5);
-    const cats = data.categories.map(({ name }) => ({ name, sum: summarize(catQuestions(name)) })).filter((c) => c.sum.total);
+    const examRows = data.exams
+      .filter((e) => e.questions.length)
+      .map((e) => ({ e, s: examSummary(e) }))
+      .filter(({ s }) => s.seen >= Math.min(MIN_SEEN_FOR_LEVEL, s.total));
+    const strong = examRows
+      .filter(({ s }) => s.pct >= 80)
+      .sort((a, b) => b.s.pct - a.s.pct || b.s.seen - a.s.seen)
+      .slice(0, 5);
+    const weak = examRows
+      .filter(({ s }) => s.pct < 70)
+      .sort((a, b) => a.s.pct - b.s.pct)
+      .slice(0, 5);
+    const cats = data.categories
+      .map(({ name }) => ({ name, sum: summarize(catQuestions(name)) }))
+      .filter((c) => c.sum.total);
     const hardest = allQuestions()
       .map((q) => ({ q, r: store.q[q.id] }))
       .filter(({ r }) => r && r.a >= 2 && r.c < r.a)
       .sort((a, b) => a.r.c / a.r.a - b.r.c / b.r.a || b.r.a - a.r.a)
       .slice(0, 6);
     const swList = (rows, cls, empty) =>
-      rows.length ? rows.map(({ e, s }) => `<div class="sw"><span>${esc(e.title)}</span><span class="chip ${cls} num">${s.pct} %</span></div>`).join("") : `<p class="empty">${empty}</p>`;
+      rows.length
+        ? rows
+            .map(
+              ({ e, s }) =>
+                `<div class="sw"><span>${esc(e.title)}</span><span class="chip ${cls} num">${s.pct} %</span></div>`,
+            )
+            .join("")
+        : `<p class="empty">${empty}</p>`;
 
     return `${topBar()}
       <div class="topline"><div><h1>Tilastot</h1><p>Vastauksesi tallentuvat tämän laitteen selaimeen.</p></div></div>
@@ -559,7 +707,10 @@ const views = {
       <section class="panel"><div class="panel-head"><h2>Vaikeimmat kysymykset</h2></div><div>${
         hardest.length
           ? hardest
-              .map(({ q, r }) => `<div class="hard"><div>${esc(q.question)}<small>${esc(data.byId.get(q.examId)?.title ?? "")} · ${r.a} yritystä</small></div><span class="chip ${r.c === 0 ? "bad" : "warn"} num">${r.c}/${r.a}</span></div>`)
+              .map(
+                ({ q, r }) =>
+                  `<div class="hard"><div>${esc(q.question)}<small>${esc(data.byId.get(q.examId)?.title ?? "")} · ${r.a} yritystä</small></div><span class="chip ${r.c === 0 ? "bad" : "warn"} num">${r.c}/${r.a}</span></div>`,
+              )
               .join("")
           : '<p class="empty">Kysymykset, joihin olet vastannut useamman kerran väärin, näkyvät tässä.</p>'
       }</div></section>
@@ -611,7 +762,9 @@ const views = {
       .map((a) => {
         const q = data.qIndex.get(a.qid);
         if (!q) return "";
-        const correct = Array.isArray(q.correct) ? q.correct.join(", ") : q.correct;
+        const correct = Array.isArray(q.correct)
+          ? q.correct.join(", ")
+          : q.correct;
         return `<div class="review-item"><div class="q">${esc(q.question)}</div>
           ${q.code ? `<pre class="code"><code>${esc(q.code)}</code></pre>` : ""}
           ${a.ok ? `<div class="right">Oikein: ${esc(correct)}</div>` : `<div class="yours">Vastasit: ${esc(a.chosen.join(", ") || "–")}</div><div class="right">Oikea: ${esc(correct)}</div>`}
@@ -627,7 +780,7 @@ const views = {
           <text x="48" y="54" text-anchor="middle" font-size="18" fill="var(--fg)">${p} %</text>
         </svg>
         <div><span class="eyebrow">Harjoitus valmis</span><h1 style="margin-top:4px">${esc(r.title)}</h1>
-          <p class="muted num" style="margin-top:4px">${r.correct}/${r.total} oikein${wrong.length ? ` · ${wrong.length} kertattavaa` : ""}</p></div>
+          <p class="muted num" style="margin-top:4px">${r.correct}/${r.total} oikein${wrong.length ? ` · ${wrong.length} kerrattavaa` : ""}</p></div>
       </section>
       <div class="btn-row">
         ${wrong.length ? '<button class="btn" type="button" data-retry-wrong>Kertaa väärin menneet</button>' : ""}
@@ -672,12 +825,19 @@ function dailyChart() {
   for (let i = 13; i >= 0; i--) {
     const t = Date.now() - i * DAY;
     const d = new Date(t);
-    days.push({ v: store.days[dayKey(t)] || 0, label: `${d.getDate()}.${d.getMonth() + 1}.` });
+    days.push({
+      v: store.days[dayKey(t)] || 0,
+      label: `${d.getDate()}.${d.getMonth() + 1}.`,
+    });
   }
   const maxV = Math.max(10, ...days.map((d) => d.v));
   const step = maxV <= 20 ? 5 : maxV <= 50 ? 10 : maxV <= 100 ? 25 : 50;
   const max = Math.ceil(maxV / step) * step;
-  const W = 900, H = 200, padL = 32, padB = 24, top = 10;
+  const W = 900,
+    H = 200,
+    padL = 32,
+    padB = 24,
+    top = 10;
   const bw = (W - padL - 6) / days.length;
   const y = (v) => H - padB - (v / max) * (H - padB - top);
   let grid = "";
@@ -688,7 +848,10 @@ function dailyChart() {
     .map((d, i) => {
       const x = padL + i * bw + 3;
       const h = H - padB - y(d.v);
-      const label = i === 0 || i === 6 || i === 13 ? `<text x="${x + (bw - 6) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${d.label}</text>` : "";
+      const label =
+        i === 0 || i === 6 || i === 13
+          ? `<text x="${x + (bw - 6) / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${d.label}</text>`
+          : "";
       return `<rect x="${x}" y="${y(d.v)}" width="${bw - 6}" height="${d.v ? Math.max(h, 2) : 0}" rx="3" fill="${i === 13 ? "var(--accent)" : "var(--accent-soft)"}"><title>${d.label}: ${d.v} vastausta</title></rect>${label}`;
     })
     .join("");
@@ -703,11 +866,18 @@ function examList() {
   const blocks = data.categories
     .map(({ name, exams }) => {
       const cards = exams
-        .filter((e) => !text || e.title.toLowerCase().includes(text) || name.toLowerCase().includes(text))
+        .filter(
+          (e) =>
+            !text ||
+            e.title.toLowerCase().includes(text) ||
+            name.toLowerCase().includes(text),
+        )
         .map((e) => ({ e, s: examSummary(e) }))
         .filter(({ e, s }) => {
-          if (examFilter.kind === "aloittamatta") return e.content ? !store.read[e.id] : s.seen === 0;
-          if (examFilter.kind === "kertaa") return !e.content && (s.wrong > 0 || (s.seen && s.pct < 70));
+          if (examFilter.kind === "aloittamatta")
+            return e.content ? !store.read[e.id] : s.seen === 0;
+          if (examFilter.kind === "kertaa")
+            return !e.content && (s.wrong > 0 || (s.seen && s.pct < 70));
           return true;
         })
         .map(({ e, s }) => {
@@ -717,7 +887,12 @@ function examList() {
               <div class="exam-meta"><span>Lukumateriaali · ${e.content.length} sivua</span><span class="chip ${read ? "good" : "neutral"}">${read ? "Luettu" : "Lukematta"}</span></div></button>`;
           }
           const lv = level(s);
-          const chip = s.seen === 0 ? "Aloittamatta" : lv === "accent" ? `${s.seen} kysytty` : `${s.pct} % oikein`;
+          const chip =
+            s.seen === 0
+              ? "Aloittamatta"
+              : lv === "accent"
+                ? `${s.seen} kysytty`
+                : `${s.pct} % oikein`;
           return `<button class="exam" type="button" data-action="sheet:${esc(e.id)}"><h3>${esc(e.title)}</h3>
             <div class="exam-meta"><span class="num">${s.seen ? `${s.seen}/${s.total} kysytty` : `${s.total} kysymystä`}</span><span class="chip ${lv} num">${chip}</span></div>
             <div class="meter" aria-hidden="true"><i style="width:${pctOf(s.seen, s.total) ?? 0}%;background:${levelColor(lv === "neutral" ? "accent" : lv)}"></i></div></button>`;
@@ -756,19 +931,32 @@ function openStartSheet(examId) {
     </div>`;
   const close = () => (root.innerHTML = "");
   root.onclick = (e) => {
-    if (e.target.id === "sheet-bg" || e.target.closest("[data-sheet-close]")) return close();
+    if (e.target.id === "sheet-bg" || e.target.closest("[data-sheet-close]"))
+      return close();
     const c = e.target.closest("[data-count]");
     if (c) {
       choice.count = Number(c.dataset.count);
-      root.querySelectorAll("[data-count]").forEach((b) => b.setAttribute("aria-pressed", b === c));
+      root
+        .querySelectorAll("[data-count]")
+        .forEach((b) => b.setAttribute("aria-pressed", b === c));
     }
     if (e.target.closest("#sheet-go")) {
-      const mode = root.querySelector('input[name="mode"]:checked')?.value ?? "harjoitus";
+      const mode =
+        root.querySelector('input[name="mode"]:checked')?.value ?? "harjoitus";
       close();
       if (mode === "vaarat") {
-        startQuiz({ title: `${exam.title} – väärin menneet`, questions: shuffle(exam.questions.filter((q) => store.q[q.id]?.w)), examId: exam.id });
+        startQuiz({
+          title: `${exam.title} – väärin menneet`,
+          questions: shuffle(exam.questions.filter((q) => store.q[q.id]?.w)),
+          examId: exam.id,
+        });
       } else {
-        startQuiz({ title: exam.title, questions: shuffle(exam.questions).slice(0, choice.count), mode, examId: exam.id });
+        startQuiz({
+          title: exam.title,
+          questions: shuffle(exam.questions).slice(0, choice.count),
+          mode,
+          examId: exam.id,
+        });
       }
     }
   };
@@ -783,10 +971,17 @@ function wireQuiz() {
   const exam = session.mode === "koe";
   const opts = [...document.querySelectorAll(".opt")];
   const next = $("#next");
-  const correctSet = new Set((Array.isArray(q.correct) ? q.correct : [q.correct]).map((s) => String(s).trim()));
+  const correctSet = new Set(
+    (Array.isArray(q.correct) ? q.correct : [q.correct]).map((s) =>
+      String(s).trim(),
+    ),
+  );
   let committed = false;
 
-  const selected = () => opts.filter((b) => b.classList.contains("selected")).map((b) => it.opts[Number(b.dataset.i)]);
+  const selected = () =>
+    opts
+      .filter((b) => b.classList.contains("selected"))
+      .map((b) => it.opts[Number(b.dataset.i)]);
 
   function commit() {
     if (committed) return;
@@ -794,7 +989,9 @@ function wireQuiz() {
     if (!chosen.length) return;
     committed = true;
     const chosenSet = new Set(chosen.map((s) => String(s).trim()));
-    const ok = chosenSet.size === correctSet.size && [...chosenSet].every((v) => correctSet.has(v));
+    const ok =
+      chosenSet.size === correctSet.size &&
+      [...chosenSet].every((v) => correctSet.has(v));
     recordAnswer(q, ok);
     session.answers.push({ qid: q.id, chosen, ok });
     store.active = session;
@@ -804,7 +1001,8 @@ function wireQuiz() {
     opts.forEach((b) => {
       const txt = String(it.opts[Number(b.dataset.i)]).trim();
       b.classList.remove("selected");
-      if (correctSet.has(txt)) b.classList.add(chosenSet.has(txt) || !multi ? "correct" : "missed");
+      if (correctSet.has(txt))
+        b.classList.add(chosenSet.has(txt) || !multi ? "correct" : "missed");
       else if (chosenSet.has(txt)) b.classList.add("wrong");
     });
     if (q.explanation) {
@@ -812,7 +1010,8 @@ function wireQuiz() {
       ex.innerHTML = `<strong>Selitys: </strong>${esc(q.explanation)}${q.source ? `<small>Lähde: ${esc(q.source)}</small>` : ""}`;
       ex.hidden = false;
     }
-    next.textContent = session.index + 1 < session.items.length ? "Seuraava" : "Näytä tulokset";
+    next.textContent =
+      session.index + 1 < session.items.length ? "Seuraava" : "Näytä tulokset";
     next.hidden = false;
     next.disabled = false;
     next.focus({ preventScroll: true });
@@ -840,7 +1039,11 @@ function wireQuiz() {
     const any = opts.some((x) => x.classList.contains("selected"));
     next.hidden = false;
     next.disabled = !any;
-    next.textContent = exam ? (session.index + 1 < session.items.length ? "Seuraava" : "Lopeta koe") : "Vahvista";
+    next.textContent = exam
+      ? session.index + 1 < session.items.length
+        ? "Seuraava"
+        : "Lopeta koe"
+      : "Vahvista";
   }
 
   opts.forEach((b, i) => b.addEventListener("click", () => pick(i)));
@@ -853,7 +1056,12 @@ function wireQuiz() {
     if (i >= 0 && i < opts.length && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       pick(i);
-    } else if (e.key === "Enter" && !next.hidden && !next.disabled && document.activeElement !== next) {
+    } else if (
+      e.key === "Enter" &&
+      !next.hidden &&
+      !next.disabled &&
+      document.activeElement !== next
+    ) {
       e.preventDefault();
       next.click();
     }
@@ -883,7 +1091,8 @@ function setNav(open, remember) {
 
 function renderNav(active) {
   $("#side-nav").innerHTML = NAV.map(
-    (n) => `<button class="nav-btn" type="button" data-go="${n.id}" ${n.id === active ? 'aria-current="page"' : ""}>${svg(n.id)}<span>${n.label}</span></button>`
+    (n) =>
+      `<button class="nav-btn" type="button" data-go="${n.id}" ${n.id === active ? 'aria-current="page"' : ""}>${svg(n.id)}<span>${n.label}</span></button>`,
   ).join("");
 }
 
@@ -941,13 +1150,22 @@ document.addEventListener("click", (e) => {
     return go("koti");
   }
   if (t.closest("[data-retry-wrong]") && lastResult) {
-    const qs = lastResult.answers.filter((a) => !a.ok).map((a) => data.qIndex.get(a.qid)).filter(Boolean);
-    return startQuiz({ title: `${lastResult.title} – väärin menneet`, questions: shuffle(qs), examId: lastResult.examId });
+    const qs = lastResult.answers
+      .filter((a) => !a.ok)
+      .map((a) => data.qIndex.get(a.qid))
+      .filter(Boolean);
+    return startQuiz({
+      title: `${lastResult.title} – väärin menneet`,
+      questions: shuffle(qs),
+      examId: lastResult.examId,
+    });
   }
   const filter = t.closest("[data-filter]");
   if (filter) {
     examFilter.kind = filter.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", b === filter));
+    document
+      .querySelectorAll("[data-filter]")
+      .forEach((b) => b.setAttribute("aria-pressed", b === filter));
     $("#exam-list").innerHTML = examList();
     return;
   }
@@ -965,7 +1183,8 @@ document.addEventListener("click", (e) => {
   }
   if (t.closest("#export-btn")) return exportData();
   if (t.closest("#reset-btn")) {
-    $("#reset-area").innerHTML = '<span>Poistetaanko kaikki tilastot?</span><button class="btn danger" type="button" id="reset-yes">Poista</button><button class="btn ghost" type="button" id="reset-no">Peruuta</button>';
+    $("#reset-area").innerHTML =
+      '<span>Poistetaanko kaikki tilastot?</span><button class="btn danger" type="button" id="reset-yes">Poista</button><button class="btn ghost" type="button" id="reset-no">Peruuta</button>';
     return;
   }
   if (t.closest("#reset-no")) return render();
@@ -986,13 +1205,15 @@ document.addEventListener("input", (e) => {
 });
 
 document.addEventListener("change", (e) => {
-  if (e.target.id === "import-file" && e.target.files?.[0]) importData(e.target.files[0]);
+  if (e.target.id === "import-file" && e.target.files?.[0])
+    importData(e.target.files[0]);
 });
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if ($("#sheet-bg")) return ($("#sheet-root").innerHTML = "");
-    if (!wide() && document.body.classList.contains("nav-open")) return setNav(false);
+    if (!wide() && document.body.classList.contains("nav-open"))
+      return setNav(false);
   }
   if (quizKeys && !$("#sheet-bg")) quizKeys(e);
 });
@@ -1004,10 +1225,13 @@ matchMedia("(min-width: 1000px)").addEventListener("change", () => render());
 function applyThemeLabel() {
   const dark = document.documentElement.dataset.theme !== "light";
   $("#theme-label").textContent = dark ? "Vaalea teema" : "Tumma teema";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0f1116" : "#dfe1e7");
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", dark ? "#0f1116" : "#dfe1e7");
 }
 $("#theme-btn").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  const next =
+    document.documentElement.dataset.theme === "light" ? "dark" : "light";
   document.documentElement.dataset.theme = next;
   try {
     localStorage.setItem(THEME_KEY, next);
@@ -1017,7 +1241,16 @@ $("#theme-btn").addEventListener("click", () => {
 
 // ---------- Varmuuskopio ----------
 function exportData() {
-  const blob = new Blob([JSON.stringify({ app: "titenttaaja", exported: new Date().toISOString(), ...store }, null, 1)], { type: "application/json" });
+  const blob = new Blob(
+    [
+      JSON.stringify(
+        { app: "titenttaaja", exported: new Date().toISOString(), ...store },
+        null,
+        1,
+      ),
+    ],
+    { type: "application/json" },
+  );
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `titenttaaja-tilastot-${dayKey()}.json`;
@@ -1030,7 +1263,8 @@ function exportData() {
 async function importData(file) {
   try {
     const obj = JSON.parse(await file.text());
-    if (!obj || typeof obj.q !== "object" || !Array.isArray(obj.sessions)) throw new Error("format");
+    if (!obj || typeof obj.q !== "object" || !Array.isArray(obj.sessions))
+      throw new Error("format");
     // Yhdistetään: kysymyskohtaisesti tuoreempi tieto voittaa, harjoitukset ja päivät lasketaan yhteen
     for (const [id, rec] of Object.entries(obj.q)) {
       const cur = store.q[id];
@@ -1038,14 +1272,20 @@ async function importData(file) {
     }
     const keyOf = (s) => `${s.start}|${s.title}`;
     const have = new Set(store.sessions.map(keyOf));
-    store.sessions = [...store.sessions, ...obj.sessions.filter((s) => !have.has(keyOf(s)))].sort((a, b) => a.end - b.end);
-    for (const [d, n] of Object.entries(obj.days || {})) store.days[d] = Math.max(store.days[d] || 0, n);
+    store.sessions = [
+      ...store.sessions,
+      ...obj.sessions.filter((s) => !have.has(keyOf(s))),
+    ].sort((a, b) => a.end - b.end);
+    for (const [d, n] of Object.entries(obj.days || {}))
+      store.days[d] = Math.max(store.days[d] || 0, n);
     Object.assign(store.read, obj.read || {});
     save();
     toast("Tilastot tuotu.");
     render();
   } catch {
-    toast("Tiedostoa ei voitu lukea. Valitse Titenttaajasta viety JSON-tiedosto.");
+    toast(
+      "Tiedostoa ei voitu lukea. Valitse Titenttaajasta viety JSON-tiedosto.",
+    );
   }
 }
 
@@ -1058,5 +1298,6 @@ loadAll()
   })
   .catch((err) => {
     console.error(err);
-    $("#view").innerHTML = `<section class="panel"><h2>Tenttejä ei voitu ladata</h2><p class="muted">Tarkista, että sovellus on käynnistetty palvelimen kautta (esim. <code>python start_web.py</code>) ja että tentit/manifest.json on olemassa.</p></section>`;
+    $("#view").innerHTML =
+      `<section class="panel"><h2>Tenttejä ei voitu ladata</h2><p class="muted">Tarkista, että sovellus on käynnistetty palvelimen kautta (esim. <code>python start_web.py</code>) ja että tentit/manifest.json on olemassa.</p></section>`;
   });
