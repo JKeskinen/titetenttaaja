@@ -1,0 +1,225 @@
+{
+  "TITLE": "Spring Boot – Tietokantataulut ja yhteydet",
+  "ORDER": 7,
+  "questions": [
+    {
+      "question": "Konttori-luokassa on @ManyToOne-kenttä pankki. Mikä sarake KONTTORI-tauluun syntyy tämän kentän takia?",
+      "code": "@Entity\npublic class Konttori extends AbstractPersistable<Long> {\n    private String osoite;\n\n    @ManyToOne\n    private Pankki pankki;\n}",
+      "options": [
+        "PANKKI_ID, joka viittaa PANKKI-taulun pääavaimeen",
+        "Ei mitään, @ManyToOne tekee aina liitostaulun",
+        "PANKKI, johon tallennetaan koko pankki-olio",
+        "KONTTORI_ID PANKKI-tauluun"
+      ],
+      "correct": "PANKKI_ID, joka viittaa PANKKI-taulun pääavaimeen",
+      "explanation": "@ManyToOne tallentuu viiteavaimeksi monesta-päähän: KONTTORI-tauluun tulee sarake PANKKI_ID. Liitostaulua ei tarvita, koska konttori kuuluu vain yhteen pankkiin.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet"
+    },
+    {
+      "question": "Pankki-luokassa on @OneToMany(mappedBy = \"pankki\") List<Konttori> konttorit. Miksi PANKKI-tauluun ei synny saraketta konttoreille?",
+      "code": "PANKKI                    KONTTORI\n------------------        ----------------------\nID  | NIMI                ID | OSOITE  | PANKKI_ID\n1   | Rahapankki          1  | Katu 1  | 1\n                          2  | Katu 2  | 1",
+      "options": [
+        "Yhteys tallentuu KONTTORI-taulun PANKKI_ID-sarakkeeseen, ja pankin konttorit löytyvät sen avulla",
+        "Konttorit tallennetaan pankin NIMI-sarakkeeseen pilkuilla eroteltuina",
+        "@OneToMany-listoja ei tallenneta tietokantaan ollenkaan",
+        "Lista tallennetaan vasta, kun kutsutaan save(pankki)"
+      ],
+      "correct": "Yhteys tallentuu KONTTORI-taulun PANKKI_ID-sarakkeeseen, ja pankin konttorit löytyvät sen avulla",
+      "explanation": "Yhdellä rivillä ei voi olla monta arvoa, joten viite on aina monesta-päässä. mappedBy = \"pankki\" kertoo, että yhteys on Konttori-luokan pankki-kentässä.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet / MappedBy"
+    },
+    {
+      "question": "H2-konsolissa näkyy taulu TILI. Mikä Tili-luokan kenttä tuotti sarakkeen PANKKI_ID?",
+      "code": "TILI\n---------------------------\nID | SALDO  | PANKKI_ID\n1  | 100.00 | 1\n2  | 250.00 | 1",
+      "options": [
+        "@Column private Long pankki;",
+        "@OneToMany private List<Pankki> pankit;",
+        "@ManyToOne private Pankki pankki;",
+        "@ManyToMany private List<Henkilo> omistajat;"
+      ],
+      "correct": "@ManyToOne private Pankki pankki;",
+      "explanation": "Monesta yhteen -viite näkyy taulussa sarakkeena kentän nimi + _ID. Monesta moneen ei tuota saraketta TILI-tauluun, vaan liitostaulun.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet"
+    },
+    {
+      "question": "Henkilöllä on monta tiliä ja tilillä monta omistajaa. Mitä tietokantaan syntyy, kun Henkilo.tilit on @ManyToMany ja Tili.omistajat on @ManyToMany(mappedBy = \"tilit\")?",
+      "code": "@Entity\npublic class Henkilo extends AbstractPersistable<Long> {\n    private String nimi;\n    @ManyToMany\n    private List<Tili> tilit = new ArrayList<>();\n}\n\n@Entity\npublic class Tili extends AbstractPersistable<Long> {\n    private BigDecimal saldo = new BigDecimal(0);\n    @ManyToMany(mappedBy = \"tilit\")\n    private List<Henkilo> omistajat = new ArrayList<>();\n}",
+      "options": [
+        "Yksi yhteinen taulu HENKILO_TILI",
+        "Taulut HENKILO ja TILI sekä kaksi liitostaulua",
+        "Vain taulut HENKILO ja TILI, ja TILI-tauluun sarake HENKILO_ID",
+        "Taulut HENKILO ja TILI sekä liitostaulu HENKILO_TILIT"
+      ],
+      "correct": "Taulut HENKILO ja TILI sekä liitostaulu HENKILO_TILIT",
+      "explanation": "Monesta moneen -yhteys tarvitsee liitostaulun. Materiaalin esimerkissä Hibernate loi sen nimellä Henkilo_Tilit.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet (kuva ennen tehtävää 3.1)"
+    },
+    {
+      "question": "Mistä automaattisesti luodun liitostaulun nimi HENKILO_TILIT tulee?",
+      "code": "@Entity\npublic class Henkilo extends AbstractPersistable<Long> {\n    @ManyToMany\n    private List<Tili> tilit = new ArrayList<>();\n}",
+      "options": [
+        "Tili-luokan omistajat-kentän nimestä",
+        "Yhteyden omistavan entiteetin nimestä (Henkilo) ja sen kentän nimestä (tilit)",
+        "Se arvotaan sovelluksen käynnistyessä",
+        "Molempien taulujen nimistä aakkosjärjestyksessä"
+      ],
+      "correct": "Yhteyden omistavan entiteetin nimestä (Henkilo) ja sen kentän nimestä (tilit)",
+      "explanation": "Yhteyden omistaa Henkilo.tilit (siinä ei ole mappedBy-määrettä). Oletusnimi muodostuu omistajaentiteetistä ja kentästä: Henkilo + _ + Tilit.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet; MappedBy"
+    },
+    {
+      "question": "Liitostaulussa HENKILO_TILIT on sarakkeet OMISTAJAT_ID ja TILIT_ID. Mitä sarakkeeseen OMISTAJAT_ID tallennetaan?",
+      "code": "HENKILO_TILIT\n-------------------------\nOMISTAJAT_ID | TILIT_ID\n1            | 1\n1            | 2\n2            | 2",
+      "options": [
+        "Henkilön id, eli viite HENKILO-tauluun",
+        "Liitostaulun oman pääavaimen",
+        "Tilin omistajien lukumäärän",
+        "Tilin id, eli viite TILI-tauluun"
+      ],
+      "correct": "Henkilön id, eli viite HENKILO-tauluun",
+      "explanation": "Nimi OMISTAJAT_ID tulee Tili-luokan kentästä omistajat, mutta sarake viittaa henkilöihin. Juuri siksi nimi on hämäävä ja kannattaa muuttaa esim. muotoon HENKILO_ID.",
+      "source": "Palvelinohjelmointi, Osa 3 › kuva ennen tehtävää 3.1 (\"tietokannassa on vielä muutamia hassuuksia\")"
+    },
+    {
+      "question": "Mitä liitostaulun rivi OMISTAJAT_ID = 2, TILIT_ID = 2 tarkoittaa?",
+      "code": "HENKILO_TILIT\n-------------------------\nOMISTAJAT_ID | TILIT_ID\n1            | 2\n2            | 2",
+      "options": [
+        "Henkilö 2 on tilin 2 omistaja",
+        "Tilillä 2 on kaksi omistajaa, ja rivi kertoo määrän",
+        "Tili 2 kuuluu pankkiin 2",
+        "Henkilöllä 2 on kaksi tiliä"
+      ],
+      "correct": "Henkilö 2 on tilin 2 omistaja",
+      "explanation": "Jokainen liitostaulun rivi on yksi henkilö–tili-pari. Esimerkissä tilillä 2 on kaksi omistajaa (henkilöt 1 ja 2), koska sille on kaksi riviä.",
+      "source": "Palvelinohjelmointi, Osa 3 › Monesta moneen -yhteyden lisääminen"
+    },
+    {
+      "question": "Liitostaulu halutaan nimelle HENKILO_TILI ja sarakkeet nimille HENKILO_ID ja TILI_ID. Mikä määritys Henkilo-luokan tilit-kenttään tekee sen?",
+      "code": "@ManyToMany\n@JoinTable(name = \"henkilo_tili\",\n           joinColumns = @JoinColumn(name = \"___\"),\n           inverseJoinColumns = @JoinColumn(name = \"___\"))\nprivate List<Tili> tilit = new ArrayList<>();",
+      "options": [
+        "joinColumns: id, inverseJoinColumns: id",
+        "joinColumns: henkilo_id, inverseJoinColumns: tili_id",
+        "joinColumns: henkilo_tili, inverseJoinColumns: tilit",
+        "joinColumns: tili_id, inverseJoinColumns: henkilo_id"
+      ],
+      "correct": "joinColumns: henkilo_id, inverseJoinColumns: tili_id",
+      "explanation": "joinColumns viittaa omistavaan entiteettiin eli siihen luokkaan, jossa @JoinTable on (Henkilo). inverseJoinColumns viittaa toiseen päähän (Tili).",
+      "source": "Palvelinohjelmointi, Osa 3 › kuva ennen tehtävää 3.1 (@JoinTable, @JoinColumn)"
+    },
+    {
+      "question": "Kumpaan luokkaan @JoinTable kirjoitetaan, kun Henkilo.tilit on @ManyToMany ja Tili.omistajat on @ManyToMany(mappedBy = \"tilit\")?",
+      "options": [
+        "Tili-luokan omistajat-kenttään, koska siinä on mappedBy",
+        "Henkilo-luokan tilit-kenttään, koska se omistaa yhteyden",
+        "Molempiin kenttiin samalla nimellä",
+        "Erilliseen @Entity-luokkaan nimeltä HenkiloTili"
+      ],
+      "correct": "Henkilo-luokan tilit-kenttään, koska se omistaa yhteyden",
+      "explanation": "Liitostaulu määritellään yhteyden omistavaan päähän. Yhteyden omistaa mappedBy-määreen nimeämä kenttä Henkilo.tilit, ei kenttä, jossa mappedBy on.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet; MappedBy"
+    },
+    {
+      "question": "Tehtävä 3.1: Student-luokan kenttä firstName halutaan sarakkeeksi first_name. Mitä annotaatiota käytetään tavalliselle (ei-viite) sarakkeelle?",
+      "code": "___\nprivate String firstName;",
+      "options": [
+        "@Table(name = \"first_name\")",
+        "@JoinTable(name = \"first_name\")",
+        "@JoinColumn(name = \"first_name\")",
+        "@Column(name = \"first_name\")"
+      ],
+      "correct": "@Column(name = \"first_name\")",
+      "explanation": "@Column nimeää tavallisen sarakkeen. @JoinColumn on viiteavainsarakkeille, @JoinTable liitostauluille ja @Table koko taululle.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi; tehtävä 3.1"
+    },
+    {
+      "question": "Tehtävä 3.1: liitostaulun pitää olla Enrollment, ja siinä sarakkeet student_id ja course_id. Mikä määritys Student-luokan courses-kenttään tuottaa sen?",
+      "code": "@ManyToMany\n___\nprivate List<Course> courses = new ArrayList<>();",
+      "options": [
+        "@JoinTable(name = \"Enrollment\", joinColumns = @JoinColumn(name = \"course_id\"), inverseJoinColumns = @JoinColumn(name = \"student_id\"))",
+        "@Table(name = \"Enrollment\", joinColumns = @JoinColumn(name = \"student_id\"))",
+        "@JoinTable(name = \"Enrollment\", joinColumns = @JoinColumn(name = \"student_id\"), inverseJoinColumns = @JoinColumn(name = \"course_id\"))",
+        "@JoinColumn(name = \"Enrollment\")"
+      ],
+      "correct": "@JoinTable(name = \"Enrollment\", joinColumns = @JoinColumn(name = \"student_id\"), inverseJoinColumns = @JoinColumn(name = \"course_id\"))",
+      "explanation": "Määritys on Student-luokassa, joten joinColumns viittaa opiskelijaan (student_id) ja inverseJoinColumns kurssiin (course_id).",
+      "source": "Palvelinohjelmointi, Tehtävä 3.1 New Tables"
+    },
+    {
+      "question": "Tehtävän 3.1 liitostaulussa ENROLLMENT on rivi STUDENT_ID = 5, COURSE_ID = 2. Mitä se kertoo?",
+      "code": "ENROLLMENT\n------------------------\nCOURSE_ID | STUDENT_ID\n2         | 5",
+      "options": [
+        "Ilmoittautumisen id on 5",
+        "Opiskelija 2 on kurssilla 5",
+        "Kurssilla 2 on viisi opiskelijaa",
+        "Opiskelija 5 on ilmoittautunut kurssille 2"
+      ],
+      "correct": "Opiskelija 5 on ilmoittautunut kurssille 2",
+      "explanation": "Liitostaulun sarakkeet ovat viiteavaimia: COURSE_ID viittaa COURSE-tauluun ja STUDENT_ID STUDENT-tauluun. Yksi rivi on yksi ilmoittautuminen.",
+      "source": "Palvelinohjelmointi, Tehtävä 3.1 New Tables"
+    },
+    {
+      "question": "Miksi liitostaulun sarakkeet kannattaa nimetä muotoon henkilo_id ja tili_id eikä jättää oletuksiin omistajat_id ja tilit_id?",
+      "options": [
+        "Muuten tietokanta ei toimi ollenkaan",
+        "JPA vaatii, että sarakkeet päättyvät aina _id-päätteeseen",
+        "Lyhyemmät nimet tekevät kyselyistä nopeampia",
+        "Nimestä näkee suoraan, mihin tauluun sarake viittaa"
+      ],
+      "correct": "Nimestä näkee suoraan, mihin tauluun sarake viittaa",
+      "explanation": "Oletusnimet toimivat, mutta materiaali kutsuu niitä hassuiksi: omistajat_id viittaa henkilöön. Kuvaava nimi (taulu + _id) tekee kannasta helpommin luettavan.",
+      "source": "Palvelinohjelmointi, Osa 3 › kuva ennen tehtävää 3.1"
+    },
+    {
+      "question": "Tehtävä 3.2: Account-taulun asiakasviitteen sarakkeeksi halutaan OWNER_ID oletusnimen CLIENT_ID sijaan. Mikä määritys tekee sen?",
+      "code": "@ManyToOne\n___\nprivate Client client;",
+      "options": [
+        "@ManyToOne(name = \"owner_id\")",
+        "@JoinColumn(name = \"owner_id\")",
+        "@Column(name = \"owner_id\")",
+        "@JoinTable(name = \"owner_id\")"
+      ],
+      "correct": "@JoinColumn(name = \"owner_id\")",
+      "explanation": "Viiteavainsarakkeen nimi annetaan @JoinColumn-annotaatiolla. @Column on tavallisille sarakkeille.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet (@JoinColumn); tehtävä 3.2"
+    },
+    {
+      "question": "Entiteetin nimi on Henkilo, mutta taulun nimeksi halutaan HENKILOT. Mitä annotaatiota käytetään?",
+      "code": "@Entity\n___\npublic class Henkilo extends AbstractPersistable<Long> {\n    private String nimi;\n}",
+      "options": [
+        "@Column(name = \"henkilot\")",
+        "@Entity(\"henkilot\") ilman muita annotaatioita",
+        "@Table(name = \"henkilot\")",
+        "@JoinTable(name = \"henkilot\")"
+      ],
+      "correct": "@Table(name = \"henkilot\")",
+      "explanation": "Taulun nimi muutetaan @Table-annotaatiolla ja sarakkeiden nimet @Column-annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi"
+    },
+    {
+      "question": "Mitä tietokannassa tapahtuu, jos molemmat kentät ovat pelkkiä @ManyToMany-kenttiä ilman mappedBy-määrettä?",
+      "code": "// Henkilo\n@ManyToMany\nprivate List<Tili> tilit;\n\n// Tili\n@ManyToMany\nprivate List<Henkilo> omistajat;",
+      "options": [
+        "TILI-tauluun syntyy sarake HENKILO_ID",
+        "Syntyy yksi liitostaulu, joten mappedBy on turha",
+        "Syntyy kaksi erillistä liitostaulua, eivätkä yhteydet kytkeydy toisiinsa",
+        "Sovellus ei voi käynnistyä lainkaan"
+      ],
+      "correct": "Syntyy kaksi erillistä liitostaulua, eivätkä yhteydet kytkeydy toisiinsa",
+      "explanation": "Materiaalin mukaan ilman mappedBy-määrettä sovelluskehys ei tiedä, että henkilön tilit kytkeytyvät tilin omistajiin. Kumpikin kenttä saa silloin oman liitostaulunsa (HENKILO_TILIT ja TILI_OMISTAJAT).",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet"
+    },
+    {
+      "question": "Kontrollerissa käytetään tiliRepositorya, mutta sovellus kaatuu NullPointerExceptioniin. Mikä puuttuu?",
+      "code": "@Controller\npublic class TiliController {\n\n    private TiliRepository tiliRepository;\n\n    @GetMapping(\"/tilit\")\n    public String list(Model model) {\n        model.addAttribute(\"tilit\", tiliRepository.findAll());\n        return \"tilit\";\n    }\n}",
+      "options": [
+        "@Autowired kentän tiliRepository yläpuolelta",
+        "@Entity luokan yläpuolelta",
+        "@JoinColumn kentän tiliRepository yläpuolelta",
+        "@Transactional metodin yläpuolelta"
+      ],
+      "correct": "@Autowired kentän tiliRepository yläpuolelta",
+      "explanation": "Ilman @Autowired-annotaatiota Spring ei injektoi repositorya kenttään, joten kenttä on null.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tietokantaa käsittelevän olion tuominen kontrolleriin"
+    }
+  ]
+}
