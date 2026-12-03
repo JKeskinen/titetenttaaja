@@ -1,0 +1,186 @@
+{
+  "TITLE": "Spring Boot perusteet – Osa 2: Näkymät ja tietokanta",
+  "ORDER": 2,
+  "questions": [
+    {
+      "question": "Missä kansiossa Thymeleaf-näkymät (HTML-tiedostot) ovat Spring Boot -projektissa?",
+      "options": [
+        "src/main/java",
+        "src/main/resources/templates",
+        "src/main/resources/public",
+        "src/test/resources"
+      ],
+      "correct": "src/main/resources/templates",
+      "explanation": "Thymeleaf-templatet ovat kansiossa src/main/resources/templates. Java-koodi on src/main/java-kansiossa.",
+      "source": "Palvelinohjelmointi, Osa 2 › 1. Näkymät ja data"
+    },
+    {
+      "question": "Mihin Model-oliota käytetään kontrollerissa?",
+      "options": [
+        "Pyynnön lähettämiseen toiselle palvelimelle",
+        "Tiedon tallentamiseen pysyvästi tietokantaan",
+        "Käyttäjän salasanan tarkistamiseen",
+        "Tiedon viemiseen kontrollerista HTML-näkymään"
+      ],
+      "correct": "Tiedon viemiseen kontrollerista HTML-näkymään",
+      "explanation": "Model on hajautustaulun kaltainen: model.addAttribute(\"avain\", arvo) lisää arvon, jonka näkymä lukee ${avain}-merkinnällä.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tiedon lisääminen näkymään Model-luokan avulla"
+    },
+    {
+      "question": "Kontrollerissa on model.addAttribute(\"viesti\", \"Moi!\"). Miten teksti näytetään sivulla?",
+      "options": [
+        "<p>${model.viesti}</p>",
+        "<p th:text=\"viesti\">teksti</p>",
+        "<p th:each=\"${viesti}\">teksti</p>",
+        "<p th:text=\"${viesti}\">teksti</p>"
+      ],
+      "correct": "<p th:text=\"${viesti}\">teksti</p>",
+      "explanation": "th:text korvaa elementin tekstin, ja ${viesti} hakee arvon Modelista. Ilman ${}-merkintää näkyisi pelkkä sana viesti.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tiedon lisääminen näkymään Model-luokan avulla"
+    },
+    {
+      "question": "Mitä Thymeleafin th:each-attribuutilla tehdään?",
+      "options": [
+        "Käydään lista läpi ja tehdään elementti jokaiselle alkiolle",
+        "Lähetetään lomake palvelimelle",
+        "Ladataan toinen HTML-sivu",
+        "Näytetään yksi tekstiarvo"
+      ],
+      "correct": "Käydään lista läpi ja tehdään elementti jokaiselle alkiolle",
+      "explanation": "Esim. th:each=\"alkio : ${lista}\" toistaa elementin jokaiselle listan alkiolle.",
+      "source": "Palvelinohjelmointi, Osa 2 › Kokoelmien näyttäminen"
+    },
+    {
+      "question": "Millä annotaatiolla merkitään metodi, joka vastaanottaa lomakkeen POST-pyynnön?",
+      "options": [
+        "@PathVariable",
+        "@GetMapping",
+        "@Entity",
+        "@PostMapping"
+      ],
+      "correct": "@PostMapping",
+      "explanation": "@PostMapping toimii kuten @GetMapping, mutta POST-pyynnöille.",
+      "source": "Palvelinohjelmointi, Osa 2 › 2. Tiedon lähettäminen palvelimelle"
+    },
+    {
+      "question": "Lomakkeen käsittely päättyy riviin return \"redirect:/\";. Mitä se tekee?",
+      "options": [
+        "Ohjaa selaimen tekemään uuden GET-pyynnön juuripolkuun",
+        "Näyttää tiedoston redirect.html",
+        "Tallentaa lomakkeen uudestaan",
+        "Palauttaa selaimelle tekstin redirect:/"
+      ],
+      "correct": "Ohjaa selaimen tekemään uuden GET-pyynnön juuripolkuun",
+      "explanation": "Tämä on POST/Redirect/GET: POSTin jälkeen selain ohjataan GET-pyyntöön, jolloin sivun päivitys ei lähetä lomaketta uudestaan.",
+      "source": "Palvelinohjelmointi, Osa 2 › Post/Redirect/Get"
+    },
+    {
+      "question": "Mitä @Entity-annotaatio tekee luokalle?",
+      "options": [
+        "Merkitsee luokan, jonka oliot tallennetaan tietokantaan",
+        "Luo luokalle getterit ja setterit",
+        "Merkitsee luokan, joka käsittelee selaimen pyynnöt",
+        "Käynnistää Spring Boot -sovelluksen"
+      ],
+      "correct": "Merkitsee luokan, jonka oliot tallennetaan tietokantaan",
+      "explanation": "@Entity kertoo JPA:lle, että luokka vastaa tietokantataulua ja sen oliot ovat taulun rivejä.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi"
+    },
+    {
+      "question": "Mitä @Id-annotaatio merkitsee entiteetissä?",
+      "options": [
+        "Kenttää, joka näytetään sivulla",
+        "Kenttää, jota ei tallenneta tietokantaan",
+        "Kenttää, joka on taulun pääavain",
+        "Kenttää, joka tallentaa salasanan"
+      ],
+      "correct": "Kenttää, joka on taulun pääavain",
+      "explanation": "Jokaisella entiteetillä on pääavain, joka yksilöi rivin. Se merkitään @Id-annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi"
+    },
+    {
+      "question": "Miksi entiteetti voidaan kirjoittaa muotoon public class Henkilo extends AbstractPersistable<Long>?",
+      "options": [
+        "Se tekee luokasta kontrollerin",
+        "Yliluokka antaa valmiiksi Long-tyyppisen pääavaimen, joten sitä ei tarvitse kirjoittaa itse",
+        "Se rajoittaa taulun rivien määrän Long-tyyppiin",
+        "Se luo luokalle tietokantataulun ilman @Entity-annotaatiota"
+      ],
+      "correct": "Yliluokka antaa valmiiksi Long-tyyppisen pääavaimen, joten sitä ei tarvitse kirjoittaa itse",
+      "explanation": "extends tarkoittaa perimistä. AbstractPersistable määrittelee pääavaimen (tässä Long-tyyppisen) ja toteuttaa Serializable-rajapinnan. @Entity tarvitaan edelleen.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi"
+    },
+    {
+      "question": "Mikä tietokanta on käytössä kurssin Spring Boot -harjoituksissa?",
+      "options": [
+        "H2",
+        "MongoDB",
+        "Excel",
+        "SQLite"
+      ],
+      "correct": "H2",
+      "explanation": "Kurssilla käytetään H2-tietokantaa (riippuvuus h2), ja sitä voi tarkastella osoitteessa /h2-console.",
+      "source": "Palvelinohjelmointi, Osa 2 › 3. Tietokantojen käsittely ohjelmallisesti; H2-konsoli"
+    },
+    {
+      "question": "Mitä tarkoittaa interface HenkiloRepository extends JpaRepository<Henkilo, Long>?",
+      "options": [
+        "Tietokantaan voi tallentaa vain Long-lukuja",
+        "Henkilo-luokka muuttuu kontrolleriksi",
+        "Saadaan valmiit tietokantametodit (esim. save ja findAll) Henkilo-entiteetille, jonka pääavain on Long",
+        "Repository pitää toteuttaa itse luokkana"
+      ],
+      "correct": "Saadaan valmiit tietokantametodit (esim. save ja findAll) Henkilo-entiteetille, jonka pääavain on Long",
+      "explanation": "Kun rajapinta perii JpaRepositoryn, Spring luo toteutuksen automaattisesti. Ensimmäinen tyyppi on entiteetti, toinen sen pääavaimen tyyppi.",
+      "source": "Palvelinohjelmointi, Osa 2 › Rajapinta tietokannan käsittelyyn"
+    },
+    {
+      "question": "Kontrollerin pitää tallentaa uusi Henkilo-olio h tietokantaan. Mikä rivi tekee sen?",
+      "options": [
+        "model.addAttribute(\"henkilo\", h);",
+        "henkiloRepository.save(h);",
+        "return \"redirect:/\" + h;",
+        "henkiloRepository.findAll(h);"
+      ],
+      "correct": "henkiloRepository.save(h);",
+      "explanation": "save tallentaa olion. findAll hakee kaikki rivit, ja model.addAttribute vie tiedon vain näkymään.",
+      "source": "Palvelinohjelmointi, Osa 2 › Rajapinta tietokannan käsittelyyn"
+    },
+    {
+      "question": "Mitä @Autowired-annotaatio tekee kontrollerin kentälle private HenkiloRepository henkiloRepository?",
+      "options": [
+        "Kenttä tallennetaan tietokantaan",
+        "Spring antaa kenttään valmiin repository-olion automaattisesti",
+        "Kenttä luodaan uudelleen jokaisessa pyynnössä new-komennolla",
+        "Kenttä näytetään sivulla"
+      ],
+      "correct": "Spring antaa kenttään valmiin repository-olion automaattisesti",
+      "explanation": "Spring luo repositorysta olion käynnistyksessä ja injektoi sen @Autowired-kenttään. Tämä on Dependency Injectionia.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tietokantaa käsittelevän olion tuominen kontrolleriin"
+    },
+    {
+      "question": "Metodi @GetMapping(\"/henkilot/{id}\") käsittelee osoitteen /henkilot/7. Millä parametrilla luku 7 saadaan käyttöön?",
+      "options": [
+        "@Autowired Long id",
+        "@RequestParam Long id",
+        "@PathVariable Long id",
+        "@Id Long id"
+      ],
+      "correct": "@PathVariable Long id",
+      "explanation": "Aaltosulkeissa oleva osa polusta on polkumuuttuja, ja se luetaan @PathVariable-annotaatiolla. @RequestParam lukee ?id=7-muotoisia parametreja.",
+      "source": "Palvelinohjelmointi, Osa 2 › 4. Polkumuuttujat"
+    },
+    {
+      "question": "Mitä Lombokin @Data-annotaatio tekee?",
+      "options": [
+        "Tallentaa luokan tietokantaan",
+        "Muuttaa luokan kontrolleriksi",
+        "Luo luokalle automaattisesti getterit, setterit ja muita perusmetodeja",
+        "Tarkistaa, että kentät eivät ole tyhjiä"
+      ],
+      "correct": "Luo luokalle automaattisesti getterit, setterit ja muita perusmetodeja",
+      "explanation": "Lombok vähentää toistuvaa koodia. @Data luo getterit, setterit sekä equals-, hashCode- ja toString-metodit.",
+      "source": "Palvelinohjelmointi, Osa 2 › Lombok-projekti"
+    }
+  ]
+}
