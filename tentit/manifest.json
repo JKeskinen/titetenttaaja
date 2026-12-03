@@ -63,18 +63,39 @@
     "order": 2
   },
   {
+    "id": "spring-perusteet-osa1",
+    "title": "Spring Boot perusteet – Osa 1: HTTP ja ensimmäinen sovellus",
+    "file": "spring_perusteet_osa1.json",
+    "category": "Palvelinohjelmointi",
+    "order": 1
+  },
+  {
+    "id": "spring-perusteet-osa2",
+    "title": "Spring Boot perusteet – Osa 2: Näkymät ja tietokanta",
+    "file": "spring_perusteet_osa2.json",
+    "category": "Palvelinohjelmointi",
+    "order": 2
+  },
+  {
+    "id": "spring-perusteet-osa3",
+    "title": "Spring Boot perusteet – Osa 3: Taulujen yhteydet",
+    "file": "spring_perusteet_osa3.json",
+    "category": "Palvelinohjelmointi",
+    "order": 3
+  },
+  {
     "id": "palvelinohjelmointi-p1",
     "title": "Palvelinohjelmointi Pak1 (Osat 1–3)",
     "file": "palvelinohjelmointi_p1.json",
     "category": "Palvelinohjelmointi",
-    "order": 1
+    "order": 4
   },
   {
     "id": "palvelinohjelmointi-p2",
     "title": "Palvelinohjelmointi Pak2 (Osat 4–6)",
     "file": "palvelinohjelmointi_p2.json",
     "category": "Palvelinohjelmointi",
-    "order": 2
+    "order": 5
   },
   {
     "id": "tietoliikenne",
