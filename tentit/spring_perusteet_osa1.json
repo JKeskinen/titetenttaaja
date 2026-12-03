@@ -1,0 +1,186 @@
+{
+  "TITLE": "Spring Boot perusteet – Osa 1: HTTP ja ensimmäinen sovellus",
+  "ORDER": 1,
+  "questions": [
+    {
+      "question": "Mikä on Javassa annotaatio, esimerkiksi @Controller?",
+      "options": [
+        "Kommentti, jonka Java-kääntäjä jättää kokonaan huomiotta",
+        "Erillinen tiedosto, jossa sovelluksen asetukset ovat",
+        "Koodiin @-merkillä lisättävä merkintä, joka kertoo sovelluskehykselle, miten luokkaa tai metodia käytetään",
+        "Muuttuja, johon tallennetaan pyynnön tiedot"
+      ],
+      "correct": "Koodiin @-merkillä lisättävä merkintä, joka kertoo sovelluskehykselle, miten luokkaa tai metodia käytetään",
+      "explanation": "Annotaatio on merkintä luokan, metodin tai muuttujan edessä. Spring lukee annotaatiot ja toimii niiden mukaan: esim. @Controller kertoo, että luokka käsittelee pyyntöjä.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Mitä HTTP-pyyntötapaa käytetään tyypillisesti tiedon hakemiseen palvelimelta?",
+      "options": [
+        "SEND",
+        "DELETE",
+        "POST",
+        "GET"
+      ],
+      "correct": "GET",
+      "explanation": "GET hakee tietoa, ja sen parametrit kulkevat osoitteessa. POST lähettää tietoa palvelimelle. SEND ei ole HTTP-pyyntötapa.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-protokollan pyyntötavat"
+    },
+    {
+      "question": "Mitä HTTP-pyyntötapaa käytetään tyypillisesti tiedon lähettämiseen palvelimelle, esim. lomakkeella?",
+      "options": [
+        "HEAD",
+        "OPTIONS",
+        "POST",
+        "GET"
+      ],
+      "correct": "POST",
+      "explanation": "POSTilla lähetetään tietoa, ja tiedot kulkevat pyynnön rungossa. HEAD hakee vain otsakkeet ja OPTIONS kysyy resurssin vaihtoehtoja.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-protokollan pyyntötavat"
+    },
+    {
+      "question": "Mitä statuskoodi 200 tarkoittaa?",
+      "options": [
+        "Sivu on siirretty pysyvästi",
+        "Palvelimella tapahtui virhe",
+        "Pyyntö onnistui (OK)",
+        "Sivua ei löytynyt"
+      ],
+      "correct": "Pyyntö onnistui (OK)",
+      "explanation": "2xx-koodit kertovat onnistumisesta, ja 200 OK on niistä tavallisin.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-statuskoodit"
+    },
+    {
+      "question": "Selain saa vastaukseksi statuskoodin 404. Mitä se tarkoittaa?",
+      "options": [
+        "Pyyntö onnistui, mutta sivu on tyhjä",
+        "Palvelin kaatui pyyntöä käsitellessä",
+        "Pyynnössä oli virhe: pyydettyä sivua tai resurssia ei löytynyt",
+        "Käyttäjän pitää odottaa ja yrittää myöhemmin"
+      ],
+      "correct": "Pyynnössä oli virhe: pyydettyä sivua tai resurssia ei löytynyt",
+      "explanation": "4xx-koodit tarkoittavat virhettä pyynnössä, ja 404 kertoo, ettei pyydettyä löytynyt. Palvelimen omat virheet ovat 5xx-koodeja, esim. 500.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-statuskoodit"
+    },
+    {
+      "question": "Mikä osoitteen https://www.example.com/kirjat?id=5 osa on kyselyparametri?",
+      "options": [
+        "/kirjat",
+        "id=5",
+        "www.example.com",
+        "https"
+      ],
+      "correct": "id=5",
+      "explanation": "Kysymysmerkin jälkeen tulevat parametrit avain=arvo-pareina. https on protokolla, www.example.com isäntäkone ja /kirjat polku.",
+      "source": "Palvelinohjelmointi, Osa 1 › URI ja DNS"
+    },
+    {
+      "question": "Mitä asiakas–palvelin-mallissa tapahtuu?",
+      "options": [
+        "Asiakas (esim. selain) lähettää pyynnön, ja palvelin palauttaa siihen vastauksen",
+        "Asiakas ja palvelin ovat aina sama ohjelma",
+        "Palvelin lähettää sivuja selaimille ilman pyyntöä",
+        "Kaksi selainta vaihtaa tietoja suoraan keskenään"
+      ],
+      "correct": "Asiakas (esim. selain) lähettää pyynnön, ja palvelin palauttaa siihen vastauksen",
+      "explanation": "HTTP perustuu pyyntö–vastaus-malliin: jokaista asiakkaan pyyntöä kohden palvelin antaa yhden vastauksen.",
+      "source": "Palvelinohjelmointi, Osa 1 › 2. Asiakas-palvelin malli; HTTP"
+    },
+    {
+      "question": "Mitä @Controller-annotaatio kertoo luokasta?",
+      "options": [
+        "Luokan metodit käsittelevät palvelimelle tulevia pyyntöjä",
+        "Luokka tallennetaan tietokantaan",
+        "Luokka käynnistää koko sovelluksen",
+        "Luokka sisältää vain testejä"
+      ],
+      "correct": "Luokan metodit käsittelevät palvelimelle tulevia pyyntöjä",
+      "explanation": "Kun luokka on merkitty @Controller-annotaatiolla, Spring ohjaa selaimen pyynnöt sen metodeille. Tietokantaan tallennettava luokka merkitään @Entity-annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Mihin @GetMapping(\"/hei\") -annotaatiota käytetään metodissa?",
+      "options": [
+        "Metodi käsittelee GET-pyynnöt polkuun /hei",
+        "Metodi käsittelee kaikki pyynnöt paitsi polun /hei",
+        "Metodi lähettää GET-pyynnön osoitteeseen /hei",
+        "Metodi palauttaa tiedoston hei.html"
+      ],
+      "correct": "Metodi käsittelee GET-pyynnöt polkuun /hei",
+      "explanation": "@GetMapping määrittelee, mitä polkua ja pyyntötapaa (GET) metodi kuuntelee.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Mitä @ResponseBody-annotaatio tekee metodille, joka palauttaa merkkijonon \"Hei maailma\"?",
+      "options": [
+        "Teksti tulostetaan vain palvelimen konsoliin",
+        "Spring etsii tiedoston nimeltä Hei maailma",
+        "Teksti tallennetaan tietokantaan",
+        "Teksti \"Hei maailma\" palautetaan selaimelle sellaisenaan"
+      ],
+      "correct": "Teksti \"Hei maailma\" palautetaan selaimelle sellaisenaan",
+      "explanation": "@ResponseBody kertoo, että metodin paluuarvo näytetään vastauksena sellaisenaan.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Osoitteeseen /tervehdi?nimi=Ada tulee pyyntö. Millä metodin parametrilla nimi saadaan käyttöön?",
+      "options": [
+        "@ResponseBody String nimi",
+        "@RequestParam String nimi",
+        "@Controller String nimi",
+        "@GetMapping String nimi"
+      ],
+      "correct": "@RequestParam String nimi",
+      "explanation": "@RequestParam lukee pyynnön parametrin (tässä nimi=Ada) metodin parametriksi.",
+      "source": "Palvelinohjelmointi, Osa 1 › Pyynnön parametrit"
+    },
+    {
+      "question": "Mikä annotaatio on Spring Boot -sovelluksen pääluokassa, jonka main-metodi käynnistää sovelluksen?",
+      "options": [
+        "@SpringBootApplication",
+        "@GetMapping",
+        "@Entity",
+        "@Controller"
+      ],
+      "correct": "@SpringBootApplication",
+      "explanation": "main-metodissa kutsutaan SpringApplication.run(...), ja sille annetaan luokka, jossa on @SpringBootApplication-annotaatio.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Millä Maven-komennolla Spring Boot -sovellus käynnistetään kurssilla?",
+      "options": [
+        "mvn test",
+        "java spring-boot",
+        "mvn start",
+        "mvn spring-boot:run"
+      ],
+      "correct": "mvn spring-boot:run",
+      "explanation": "Sovellus käynnistetään komennolla mvn spring-boot:run. Komento mvn test ajaa testit.",
+      "source": "Palvelinohjelmointi, Osa 1 › Spring Boot -projektin luominen"
+    },
+    {
+      "question": "Mitä Dependency Injection tarkoittaa yksinkertaisesti sanottuna?",
+      "options": [
+        "Olio kopioi itsensä jokaiselle käyttäjälle",
+        "Olio saa tarvitsemansa toiset oliot valmiina ulkopuolelta, eikä luo niitä itse",
+        "Ohjelma lataa kirjastoja internetistä",
+        "Olio poistaa käyttämättömät muuttujat"
+      ],
+      "correct": "Olio saa tarvitsemansa toiset oliot valmiina ulkopuolelta, eikä luo niitä itse",
+      "explanation": "Riippuvuuksien injektoinnissa Spring antaa oliolle sen tarvitsemat riippuvuudet, esimerkiksi konstruktorin parametrina.",
+      "source": "Palvelinohjelmointi, Osa 1 › 3. Inversion of Control ja Dependency Injection"
+    },
+    {
+      "question": "Mikä seuraavista metodeista vastaa selaimelle tekstillä \"Kryptos\", kun selain pyytää polkua /salaisuus?",
+      "options": [
+        "@GetMapping(\"/Kryptos\") @ResponseBody public String salaisuus() { return \"salaisuus\"; }",
+        "@GetMapping(\"/salaisuus\") @ResponseBody public String salaisuus() { return \"Kryptos\"; }",
+        "@GetMapping(\"/salaisuus\") public void salaisuus() { System.out.println(\"Kryptos\"); }",
+        "@RequestParam(\"/salaisuus\") @ResponseBody public String salaisuus() { return \"Kryptos\"; }"
+      ],
+      "correct": "@GetMapping(\"/salaisuus\") @ResponseBody public String salaisuus() { return \"Kryptos\"; }",
+      "explanation": "Polku annetaan @GetMapping-annotaatiolle, ja @ResponseBody palauttaa paluuarvon selaimelle. System.out.println tulostaa vain palvelimen konsoliin.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    }
+  ]
+}

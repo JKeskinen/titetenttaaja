@@ -14,6 +14,7 @@ const elements = {
   scoreLabel: document.querySelector("#score-label"),
   questionText: document.querySelector("#question-text"),
   optionsList: document.querySelector("#options-list"),
+  explanation: document.querySelector("#explanation"),
   nextButton: document.querySelector("#next-btn"),
   resultsSection: document.querySelector("#results"),
   resultsSummary: document.querySelector("#results-summary"),
@@ -258,6 +259,7 @@ function renderQuestion() {
   }
 
   elements.optionsList.innerHTML = "";
+  hideExplanation();
 
   // Piilotetaan seuraava-painike kunnes tarvittava tila saavutettu
   elements.nextButton.classList.add("hidden");
@@ -288,6 +290,29 @@ function renderQuestion() {
   });
 }
 
+// --- Selitys vastaamisen jälkeen ---
+function hideExplanation() {
+  if (!elements.explanation) return;
+  elements.explanation.classList.add("hidden");
+  elements.explanation.replaceChildren();
+}
+
+function showExplanation(question) {
+  if (!elements.explanation || !question.explanation) return;
+  const title = document.createElement("strong");
+  title.textContent = "Selitys: ";
+  const text = document.createElement("span");
+  text.textContent = question.explanation;
+  elements.explanation.replaceChildren(title, text);
+  if (question.source) {
+    const src = document.createElement("small");
+    src.className = "explanation-source";
+    src.textContent = `Lähde: ${question.source}`;
+    elements.explanation.append(src);
+  }
+  elements.explanation.classList.remove("hidden");
+}
+
 function handleAnswer(button, question) {
   if (state.hasAnswered) return;
   state.hasAnswered = true;
@@ -309,6 +334,7 @@ function handleAnswer(button, question) {
     });
   }
   elements.scoreLabel.textContent = `Pisteet: ${state.score}`;
+  showExplanation(question);
   elements.nextButton.classList.remove("hidden");
 }
 
@@ -343,6 +369,7 @@ function evaluateMulti(question) {
 
   elements.scoreLabel.textContent = `Pisteet: ${state.score}`;
   state.hasAnswered = true;
+  showExplanation(question);
   elements.nextButton.textContent = 'Seuraava';
   elements.nextButton.disabled = false;
 }

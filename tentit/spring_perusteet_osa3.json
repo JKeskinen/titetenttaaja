@@ -1,0 +1,186 @@
+{
+  "TITLE": "Spring Boot perusteet – Osa 3: Taulujen yhteydet",
+  "ORDER": 3,
+  "questions": [
+    {
+      "question": "Mitä annotaatioita JPA:ssa käytetään taulujen välisten yhteyksien kuvaamiseen?",
+      "options": [
+        "@OneToMany, @ManyToOne ja @ManyToMany",
+        "@Entity, @Id ja @Column",
+        "@Controller, @Service ja @Autowired",
+        "@GetMapping, @PostMapping ja @PathVariable"
+      ],
+      "correct": "@OneToMany, @ManyToOne ja @ManyToMany",
+      "explanation": "Yhteydet merkitään @OneToMany-, @ManyToOne- ja @ManyToMany-annotaatioilla. @Entity ja @Id kuuluvat entiteetin perusmäärittelyyn.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet"
+    },
+    {
+      "question": "Pankilla on monta konttoria, ja jokainen konttori kuuluu yhteen pankkiin. Mikä annotaatio tulee Konttori-luokan kenttään private Pankki pankki?",
+      "options": [
+        "@ManyToMany",
+        "@ManyToOne",
+        "@Id",
+        "@OneToMany"
+      ],
+      "correct": "@ManyToOne",
+      "explanation": "Monta konttoria kuuluu yhteen pankkiin, eli konttorin näkökulmasta yhteys on monesta yhteen.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Samassa pankkiesimerkissä: mikä annotaatio tulee Pankki-luokan kenttään private List<Konttori> konttorit?",
+      "options": [
+        "@OneToMany",
+        "@ManyToMany",
+        "@PathVariable",
+        "@ManyToOne"
+      ],
+      "correct": "@OneToMany",
+      "explanation": "Yhdellä pankilla on monta konttoria, eli pankin näkökulmasta yhteys on yhdestä moneen. Kenttä on siksi lista.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Henkilöllä voi olla monta tiliä, ja tilillä voi olla monta omistajaa. Mikä yhteys tämä on?",
+      "options": [
+        "Yhdestä moneen (@OneToMany)",
+        "Monesta moneen (@ManyToMany)",
+        "Monesta yhteen (@ManyToOne)",
+        "Yhdestä yhteen"
+      ],
+      "correct": "Monesta moneen (@ManyToMany)",
+      "explanation": "Kun kumpikin puoli voi liittyä moneen toiseen, yhteys on monesta moneen. Siihen tarvitaan tietokannassa liitostaulu.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Miksi @ManyToMany-yhteyttä varten tietokantaan syntyy erillinen liitostaulu?",
+      "options": [
+        "Siihen tallennetaan, mikä rivi liittyy mihinkin toisen taulun riviin",
+        "Se sisältää vain taulujen nimet",
+        "Se korvaa molemmat alkuperäiset taulut",
+        "Siihen tallennetaan entiteettien varmuuskopiot"
+      ],
+      "correct": "Siihen tallennetaan, mikä rivi liittyy mihinkin toisen taulun riviin",
+      "explanation": "Monesta moneen -yhteyttä ei voi tallentaa yhteen sarakkeeseen, joten liitostaulu pitää kirjaa riviparien yhteyksistä. Hibernate luo sen automaattisesti.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet; Kokeet ja kysymykset (tehtävä 3.7)"
+    },
+    {
+      "question": "Mihin mappedBy-määrettä käytetään, esim. @OneToMany(mappedBy = \"pankki\")?",
+      "options": [
+        "Antamaan taululle uuden nimen",
+        "Rajaamaan, montako riviä yhteydessä saa olla",
+        "Kertomaan, että yhteys on jo määritelty toisen luokan nimetyssä kentässä",
+        "Hakemaan tiedot aina samalla kyselyllä"
+      ],
+      "correct": "Kertomaan, että yhteys on jo määritelty toisen luokan nimetyssä kentässä",
+      "explanation": "Kaksisuuntaisessa yhteydessä mappedBy laitetaan toiseen päähän. Se osoittaa toisen luokan kenttään (tässä Konttori.pankki), joka omistaa yhteyden.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet (MappedBy)"
+    },
+    {
+      "question": "Mitä @Transactional-annotaatio tarkoittaa yksinkertaisesti?",
+      "options": [
+        "Metodi saa käsitellä vain yhtä taulua",
+        "Metodi ajetaan vasta, kun käyttäjä kirjautuu",
+        "Metodin tietokantaoperaatiot onnistuvat kaikki tai mikään niistä ei jää voimaan",
+        "Metodi suoritetaan aina kahdesti"
+      ],
+      "correct": "Metodin tietokantaoperaatiot onnistuvat kaikki tai mikään niistä ei jää voimaan",
+      "explanation": "Transaktio on \"kaikki tai ei mitään\": jos yksikin operaatio epäonnistuu, kaikki perutaan.",
+      "source": "Palvelinohjelmointi, Osa 3 › 2. Tietokantatransaktiot"
+    },
+    {
+      "question": "Missä tilanteessa @Transactional on erityisen tärkeä?",
+      "options": [
+        "Kun sovellus tulostaa viestin konsoliin",
+        "Kun selain hakee kuvan public-kansiosta",
+        "Tilisiirrossa, jossa rahat otetaan yhdeltä tililtä ja lisätään toiselle",
+        "Kun sivulle näytetään pelkkä otsikkoteksti"
+      ],
+      "correct": "Tilisiirrossa, jossa rahat otetaan yhdeltä tililtä ja lisätään toiselle",
+      "explanation": "Jos virhe tapahtuu rahan ottamisen jälkeen mutta ennen lisäämistä, rahaa katoaisi. Transaktio perii silloin koko siirron.",
+      "source": "Palvelinohjelmointi, Osa 3 › 2. Tietokantatransaktiot"
+    },
+    {
+      "question": "Mitä BigDecimal-tyyppiä käytetään pankkiesimerkissä?",
+      "options": [
+        "Pankin nimeen",
+        "Tilin saldoon, koska liukuluvut ovat epätarkkoja",
+        "Konttorien lukumäärään",
+        "Tilin pääavaimeen"
+      ],
+      "correct": "Tilin saldoon, koska liukuluvut ovat epätarkkoja",
+      "explanation": "Rahasummiin käytetään BigDecimalia, koska double- ja float-tyyppien laskut voivat olla epätarkkoja.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Mitä repository-metodi List<Konttori> findByOsoite(String osoite) tekee?",
+      "options": [
+        "Tallentaa uuden konttorin annettuun osoitteeseen",
+        "Hakee konttorit, joiden osoite on annettu arvo",
+        "Poistaa konttorit annetusta osoitteesta",
+        "Hakee kaikki konttorit järjestettynä osoitteen mukaan"
+      ],
+      "correct": "Hakee konttorit, joiden osoite on annettu arvo",
+      "explanation": "Spring Data JPA muodostaa kyselyn metodin nimestä: findBy + kentän nimi tarkoittaa hakua, jossa kenttä on annettu arvo.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Kriteerien lisääminen"
+    },
+    {
+      "question": "Haluat hakea henkilöt nimen perusteella. Henkilo-entiteetissä on kenttä nimi. Minkä metodin voit lisätä HenkiloRepositoryyn ilman omaa toteutusta?",
+      "options": [
+        "List<Henkilo> getAllNimi();",
+        "List<Henkilo> nimi(String findBy);",
+        "List<Henkilo> searchHenkilo(nimi);",
+        "List<Henkilo> findByNimi(String nimi);"
+      ],
+      "correct": "List<Henkilo> findByNimi(String nimi);",
+      "explanation": "Kyselymetodin nimi alkaa findBy-sanalla, ja sitä seuraa kentän nimi. Spring tekee toteutuksen automaattisesti.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Kriteerien lisääminen"
+    },
+    {
+      "question": "Mikä on N+1-ongelma yksinkertaisesti?",
+      "options": [
+        "Yksi kysely hakee rivit, ja sen jälkeen tehdään vielä yksi lisäkysely jokaista riviä kohden",
+        "Jokaiseen tauluun lisätään ylimääräinen sarake",
+        "Sovellus käynnistyy N+1 kertaa",
+        "Tietokannassa on yksi rivi liikaa"
+      ],
+      "correct": "Yksi kysely hakee rivit, ja sen jälkeen tehdään vielä yksi lisäkysely jokaista riviä kohden",
+      "explanation": "Esim. 10 tilin listaus, jossa jokaisen tilin omistajat haetaan erikseen, tekee 1 + 10 kyselyä. Se hidastaa sovellusta.",
+      "source": "Palvelinohjelmointi, Osa 3 › 3. N+1 kyselyn ongelma"
+    },
+    {
+      "question": "Pankki-olion konttorit haetaan tietokannasta vasta, kun kutsutaan getKonttorit(). Miksi?",
+      "options": [
+        "getKonttorit() luo konttorit aina tyhjästä",
+        "Konttoreita ei tallenneta tietokantaan ollenkaan",
+        "Tiedot haetaan laiskasti, eli vasta kun niitä tarvitaan",
+        "Spring hakee kaikki tiedot sovelluksen käynnistyessä"
+      ],
+      "correct": "Tiedot haetaan laiskasti, eli vasta kun niitä tarvitaan",
+      "explanation": "Laiska haku säästää kyselyjä, kun liittyviä tietoja ei tarvita. Thymeleafin ${pankki.konttorit} kutsuu getKonttorit-metodia, jolloin haku tehdään.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkien ja konttorien käsittely"
+    },
+    {
+      "question": "Pankkiin lisätään uusi konttori yhdestä moneen -yhteydellä. Mikä on materiaalin mukainen tapa?",
+      "options": [
+        "Tallennetaan pankki kahdesti",
+        "Lisätään pankki konttorin pääavaimeksi",
+        "Luodaan uusi pankki jokaista konttoria varten",
+        "Asetetaan konttorille pankki (konttori.setPankki(pankki)) ja tallennetaan konttori"
+      ],
+      "correct": "Asetetaan konttorille pankki (konttori.setPankki(pankki)) ja tallennetaan konttori",
+      "explanation": "Viite asetetaan \"moneen\"-päähän eli konttoriin, ja konttori tallennetaan.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhdestä moneen -yhteyden lisääminen"
+    },
+    {
+      "question": "Miksi entiteetin listakenttä kannattaa alustaa, esim. private List<Tili> tilit = new ArrayList<>();?",
+      "options": [
+        "Jotta Spring ei tallenna listaa tietokantaan",
+        "Jotta listaan mahtuu vain yksi tili",
+        "Jotta lista tallentuu omaan tiedostoonsa",
+        "Jotta lista ei ole null ja siihen voi lisätä alkioita heti"
+      ],
+      "correct": "Jotta lista ei ole null ja siihen voi lisätä alkioita heti",
+      "explanation": "Materiaalissa listat alustetaan ArrayListeiksi, jotta tietokantaan ei tallennu null-viitteitä.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    }
+  ]
+}
