@@ -1,0 +1,188 @@
+{
+  "TITLE": "Spring Boot koodikysymykset – Osa 2",
+  "ORDER": 2,
+  "questions": [
+    {
+      "question": "Tehtävä 2.1 Hello Thymeleaf: pyyntö polkuun /video pitäisi näyttää tiedosto templates/video.html. Mikä tässä on vikana?",
+      "code": "@Controller\npublic class HelloThymeleafController {\n\n    @GetMapping(\"/video\")\n    @ResponseBody\n    public String video() {\n        return \"video\";\n    }\n}",
+      "options": [
+        "@ResponseBody pitää poistaa, muuten selaimeen tulee pelkkä teksti video",
+        "Paluuarvon pitää olla \"templates/video\"",
+        "Paluuarvon pitää olla \"video.html\"",
+        "Koodi on oikein"
+      ],
+      "correct": "@ResponseBody pitää poistaa, muuten selaimeen tulee pelkkä teksti video",
+      "explanation": "Kun @ResponseBody puuttuu, Spring etsii tiedoston templates/video.html ja antaa sen Thymeleafille. Kansiota ja .html-päätettä ei kirjoiteta paluuarvoon.",
+      "source": "Palvelinohjelmointi, Osa 2 › 1. Näkymät ja data; tehtävä 2.1"
+    },
+    {
+      "question": "Tehtävä 2.3 Hello Model: pyyntö on /?title=Mökkielämää&person=Leena. Mikä rivi puuttuu, jotta otsikko näkyy sivulla avaimella title?",
+      "code": "@GetMapping(\"/\")\npublic String home(Model model,\n                   @RequestParam String title,\n                   @RequestParam String person) {\n    ___\n    model.addAttribute(\"person\", person);\n    return \"index\";\n}",
+      "options": [
+        "model.add(\"title\");",
+        "return \"title\";",
+        "model.addAttribute(\"title\", title);",
+        "model.addAttribute(title, \"title\");"
+      ],
+      "correct": "model.addAttribute(\"title\", title);",
+      "explanation": "addAttribute saa ensin avaimen ja sitten arvon. Sivulla arvo luetaan ${title}-merkinnällä.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tiedon lisääminen näkymään Model-luokan avulla; tehtävä 2.3"
+    },
+    {
+      "question": "Kontrolleri on lisännyt malliin model.addAttribute(\"teksti\", \"Hei mualima!\"). Mitä selain näyttää?",
+      "code": "<h2 th:text=\"${teksti}\">testi</h2>",
+      "options": [
+        "teksti",
+        "Hei mualima!",
+        "testi",
+        "${teksti}"
+      ],
+      "correct": "Hei mualima!",
+      "explanation": "th:text korvaa elementin tekstin (testi) Modelin avaimen teksti arvolla.",
+      "source": "Palvelinohjelmointi, Osa 2 › Tiedon lisääminen näkymään Model-luokan avulla"
+    },
+    {
+      "question": "Tehtävä 2.4 Hello List: miksi lista ei tulostu sivulle?",
+      "code": "<ul>\n    <li th:each=\"alkio : lista\">\n        <span th:text=\"${alkio}\">hello world!</span>\n    </li>\n</ul>",
+      "options": [
+        "Koodi on oikein",
+        "Kokoelma on annettu merkkijonona: pitää olla ${lista}",
+        "span-elementissä pitää olla th:each eikä th:text",
+        "th:each pitää olla ul-elementissä eikä li-elementissä"
+      ],
+      "correct": "Kokoelma on annettu merkkijonona: pitää olla ${lista}",
+      "explanation": "Materiaalin klassisin virhe on th:each=\"alkio : lista\". Kokoelma haetaan Modelista ${lista}-merkinnällä.",
+      "source": "Palvelinohjelmointi, Osa 2 › Kokoelmien näyttäminen"
+    },
+    {
+      "question": "Tehtävä 2.5 Hello Objects: Item-oliolla on kentät name ja type sekä niiden getterit. Mikä täydentää rivin niin, että esineen tyyppi näkyy?",
+      "code": "<li th:each=\"item : ${items}\">\n    <span th:text=\"${item.name}\">nimi</span>\n    <span th:text=\"___\">tyyppi</span>\n</li>",
+      "options": [
+        "${item.type}",
+        "${type}",
+        "${items.type}",
+        "item.type"
+      ],
+      "correct": "${item.type}",
+      "explanation": "${item.type} kutsuu metodia getType() sille esineelle, joka on silmukan muuttujassa item.",
+      "source": "Palvelinohjelmointi, Osa 2 › Olioiden käsittely; tehtävä 2.5"
+    },
+    {
+      "question": "Tehtävä 2.6 Hello Form: lomakkeen tekstikentän nimen pitää olla content, ja tiedot lähetetään juuripolkuun POST-pyynnöllä. Mikä lomake täyttää vaatimukset?",
+      "code": "<form th:action=\"@{/}\" method=\"___\">\n    <input type=\"text\" name=\"___\"/>\n    <input type=\"submit\" value=\"Lähetä\"/>\n</form>",
+      "options": [
+        "method=\"GET\" ja name=\"content\"",
+        "method=\"POST\" ja name=\"text\"",
+        "method=\"POST\" ja id=\"content\" (name puuttuu)",
+        "method=\"POST\" ja name=\"content\""
+      ],
+      "correct": "method=\"POST\" ja name=\"content\"",
+      "explanation": "Kentän name-attribuutti määrää pyynnön parametrin nimen. id ei lähetä parametria. Tehtävänanto vaatii POST-pyynnön.",
+      "source": "Palvelinohjelmointi, Osa 2 › 2. Tiedon lähettäminen palvelimelle; tehtävä 2.6"
+    },
+    {
+      "question": "Tehtävä 2.6: käyttäjä kirjoittaa kenttään content tekstin Hei maailma! ja lähettää lomakkeen. Missä teksti kulkee HTTP-pyynnössä?",
+      "code": "POST / HTTP/1.1\nHost: localhost:8080\n// muita otsakkeita\n\ncontent=Hei maailma!",
+      "options": [
+        "Host-otsakkeessa",
+        "Pyynnön rungossa, otsakkeiden jälkeen",
+        "Osoitteessa kysymysmerkin jälkeen",
+        "Evästeessä"
+      ],
+      "correct": "Pyynnön rungossa, otsakkeiden jälkeen",
+      "explanation": "POST-pyynnön parametrit kulkevat pyynnön rungossa. GET-pyynnössä ne olisivat osoitteessa.",
+      "source": "Palvelinohjelmointi, Osa 2 › Post/Redirect/Get -suunnittelumalli"
+    },
+    {
+      "question": "Tehtävä 2.7 Hello POST/Redirect/GET: onko metodi toteutettu POST/Redirect/GET-mallin mukaisesti?",
+      "code": "@PostMapping(\"/\")\npublic String add(@RequestParam String note, Model model) {\n    notes.add(note);\n    model.addAttribute(\"notes\", notes);\n    return \"index\";\n}",
+      "options": [
+        "Ei: POSTin jälkeen pitää palauttaa \"redirect:/\" eikä näyttää sivua suoraan",
+        "Ei: @PostMapping pitää vaihtaa @GetMapping-annotaatioon",
+        "Kyllä, koodi on oikein",
+        "Ei: Model-parametri on kielletty POST-metodissa"
+      ],
+      "correct": "Ei: POSTin jälkeen pitää palauttaa \"redirect:/\" eikä näyttää sivua suoraan",
+      "explanation": "Jos POST-vastaukseen palautetaan sivu, F5 lähettää lomakkeen uudestaan. Oikein on lisätä muistilappu ja palauttaa \"redirect:/\", jolloin selain tekee GET-pyynnön.",
+      "source": "Palvelinohjelmointi, Osa 2 › Post/Redirect/Get; tehtävä 2.7"
+    },
+    {
+      "question": "Tehtävä 2.8 Item Database: lomakkeen kentän nimi on name. Mikä rivi tallentaa uuden esineen?",
+      "code": "@Autowired\nprivate ItemRepository itemRepository;\n\n@PostMapping(\"/\")\npublic String create(@RequestParam String name) {\n    ___\n    return \"redirect:/\";\n}",
+      "options": [
+        "itemRepository.findAll(name);",
+        "itemRepository.getOne(name);",
+        "new Item(name);",
+        "itemRepository.save(new Item(name));"
+      ],
+      "correct": "itemRepository.save(new Item(name));",
+      "explanation": "save tallentaa olion tietokantaan. Pelkkä new Item(name) luo olion vain muistiin, ja findAll hakee rivejä.",
+      "source": "Palvelinohjelmointi, Osa 2 › Rajapinta tietokannan käsittelyyn; tehtävä 2.8"
+    },
+    {
+      "question": "Tehtävä 2.9 Person Database: Person-luokan pitää olla entiteetti, jolla on merkkijono name. Mikä tästä puuttuu?",
+      "code": "@Data\n@NoArgsConstructor\n@AllArgsConstructor\npublic class Person extends AbstractPersistable<Long> {\n    private String name;\n}",
+      "options": [
+        "@Id-annotaatio name-kenttään",
+        "@Entity-annotaatio",
+        "Koodista ei puutu mitään",
+        "@Controller-annotaatio"
+      ],
+      "correct": "@Entity-annotaatio",
+      "explanation": "Ilman @Entity-annotaatiota luokasta ei luoda tietokantataulua. Pääavaimen antaa AbstractPersistable<Long>, joten @Id-kenttää ei tarvita.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi; tehtävä 2.9"
+    },
+    {
+      "question": "Tehtävä 2.9: miten PersonRepository määritellään tehtävänannon mukaan?",
+      "code": "public interface PersonRepository ___ {\n}",
+      "options": [
+        "extends Person",
+        "implements JpaRepository<Person, Long>",
+        "extends JpaRepository<Long, Person>",
+        "extends JpaRepository<Person, Long>"
+      ],
+      "correct": "extends JpaRepository<Person, Long>",
+      "explanation": "Rajapinta perii (extends) toisen rajapinnan. Ensimmäinen tyyppiparametri on entiteetti ja toinen sen pääavaimen tyyppi.",
+      "source": "Palvelinohjelmointi, Osa 2 › Rajapinta tietokannan käsittelyyn; tehtävä 2.9"
+    },
+    {
+      "question": "Tehtävä 2.9: GET-metodin pitää lisätä kaikki henkilöt malliin avaimella persons. Mikä rivi tekee sen?",
+      "code": "@GetMapping(\"/\")\npublic String list(Model model) {\n    ___\n    return \"index\";\n}",
+      "options": [
+        "personRepository.findAll(\"persons\");",
+        "model.addAttribute(personRepository.findAll(), \"persons\");",
+        "model.addAttribute(\"persons\", personRepository.findAll());",
+        "model.addAttribute(\"persons\", personRepository.save());"
+      ],
+      "correct": "model.addAttribute(\"persons\", personRepository.findAll());",
+      "explanation": "findAll hakee kaikki henkilöt, ja addAttribute lisää ne malliin avaimella persons.",
+      "source": "Palvelinohjelmointi, Tehtävä 2.9 Person Database"
+    },
+    {
+      "question": "Tehtävä 2.10 Hello Path Variables: pyyntö polkuun /ascot pitää näyttää hatun Ascot cap tiedot. Mikä otsikkorivi toimii? (Polkumuuttujan tyyppi on merkkijono.)",
+      "code": "___\npublic String hat(Model model, @PathVariable String item) {\n    model.addAttribute(\"item\", items.get(item));\n    return \"index\";\n}",
+      "options": [
+        "@PostMapping(\"/{item}\")",
+        "@GetMapping(\"/?item\")",
+        "@GetMapping(\"/{item}\")",
+        "@GetMapping(\"/item\")"
+      ],
+      "correct": "@GetMapping(\"/{item}\")",
+      "explanation": "Aaltosulut tekevät polun osasta muuttujan, ja @PathVariable String item saa arvon ascot. \"/item\" vastaisi vain kirjaimellista polkua /item.",
+      "source": "Palvelinohjelmointi, Osa 2 › 4. Polkumuuttujat; tehtävä 2.10"
+    },
+    {
+      "question": "Tehtävä 2.12 Todo Application: tehtävän katselukertojen pitää kasvaa yhdellä. Mikä tässä on vikana?",
+      "code": "@GetMapping(\"/{id}\")\npublic String show(Model model, @PathVariable Long id) {\n    Item item = itemRepository.getOne(id);\n    item.setChecked(item.getChecked() + 1);\n    model.addAttribute(\"item\", item);\n    return \"todo\";\n}",
+      "options": [
+        "Muutettua oliota ei tallenneta: itemRepository.save(item) puuttuu",
+        "@PathVariable pitää vaihtaa @RequestParam-annotaatioon",
+        "Koodi on oikein",
+        "getOne pitää vaihtaa findAll-kutsuun"
+      ],
+      "correct": "Muutettua oliota ei tallenneta: itemRepository.save(item) puuttuu",
+      "explanation": "Tehtävänannon mukaan olio haetaan getOne-metodilla, laskuria kasvatetaan ja olio tallennetaan save-metodilla. Ilman tallennusta muutos ei jää tietokantaan.",
+      "source": "Palvelinohjelmointi, Tehtävä 2.12 Todo Application"
+    }
+  ]
+}

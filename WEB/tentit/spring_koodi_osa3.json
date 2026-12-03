@@ -1,0 +1,188 @@
+{
+  "TITLE": "Spring Boot koodikysymykset – Osa 3",
+  "ORDER": 3,
+  "questions": [
+    {
+      "question": "Tehtävä 3.1 New Tables: Student-taulun sarakkeen pitää olla first_name. Mikä annotaatio nimeää sarakkeen?",
+      "code": "@Entity\npublic class Student extends AbstractPersistable<Long> {\n\n    ___\n    private String firstName;\n}",
+      "options": [
+        "@JoinTable(name = \"first_name\")",
+        "@Table(name = \"first_name\")",
+        "@Column(name = \"first_name\")",
+        "@Id(name = \"first_name\")"
+      ],
+      "correct": "@Column(name = \"first_name\")",
+      "explanation": "Sarakkeen nimi annetaan @Column-annotaatiolla. @Table nimeää taulun ja @JoinTable liitostaulun.",
+      "source": "Palvelinohjelmointi, Osa 3 › Tehtävä 3.1 New Tables"
+    },
+    {
+      "question": "Tehtävä 3.1: millä annotaatiolla liitostaulun nimeksi saadaan Enrollment?",
+      "code": "@ManyToMany\n___\nprivate List<Course> courses = new ArrayList<>();",
+      "options": [
+        "@Column(name = \"Enrollment\")",
+        "@Entity(name = \"Enrollment\")",
+        "@JoinTable(name = \"Enrollment\")",
+        "@Table(name = \"Enrollment\")"
+      ],
+      "correct": "@JoinTable(name = \"Enrollment\")",
+      "explanation": "Liitostaulun ja sen sarakkeiden nimet muutetaan @JoinTable- ja @JoinColumn-annotaatioilla.",
+      "source": "Palvelinohjelmointi, Osa 3 › Tehtävä 3.1 New Tables"
+    },
+    {
+      "question": "Tehtävä 3.2 Simple Banking: asiakkaalla voi olla monta tiliä, mutta jokaisella tilillä on tasan yksi asiakas. Mikä annotaatio tulee Account-luokan kenttään?",
+      "code": "@Entity\npublic class Account extends AbstractPersistable<Long> {\n\n    private String iban;\n\n    ___\n    private Client client;\n}",
+      "options": [
+        "@OneToMany",
+        "@ManyToMany",
+        "@ManyToOne",
+        "@OneToMany(mappedBy = \"client\")"
+      ],
+      "correct": "@ManyToOne",
+      "explanation": "Monta tiliä kuuluu yhdelle asiakkaalle, joten tilin näkökulmasta yhteys on monesta yhteen.",
+      "source": "Palvelinohjelmointi, Osa 3 › Tehtävä 3.2 Simple Banking"
+    },
+    {
+      "question": "Samassa tehtävässä: Client-luokassa on lista asiakkaan tileistä, ja yhteyden omistaa Account-luokan client-kenttä. Mikä annotaatio tulee listaan?",
+      "code": "@Entity\npublic class Client extends AbstractPersistable<Long> {\n\n    private String name;\n\n    ___\n    private List<Account> accounts = new ArrayList<>();\n}",
+      "options": [
+        "@ManyToOne(mappedBy = \"client\")",
+        "@OneToMany(mappedBy = \"client\")",
+        "@OneToMany(mappedBy = \"accounts\")",
+        "@ManyToMany"
+      ],
+      "correct": "@OneToMany(mappedBy = \"client\")",
+      "explanation": "Asiakkaalla on monta tiliä (@OneToMany). mappedBy kertoo toisen luokan kentän nimen, joka omistaa yhteyden, eli Account.client.",
+      "source": "Palvelinohjelmointi, Osa 3 › MappedBy; tehtävä 3.2"
+    },
+    {
+      "question": "Tehtävä 3.2: asiakkaalle lisätään tili. Mikä on vikana, kun tili ei näy asiakkaan tileissä tietokannassa?",
+      "code": "Client client = clientRepository.getOne(clientId);\nAccount account = new Account();\naccount.setIban(iban);\naccountRepository.save(account);",
+      "options": [
+        "Tilille ei aseteta asiakasta: account.setClient(client) puuttuu ennen tallennusta",
+        "Koodi on oikein",
+        "Asiakas pitää tallentaa ennen tiliä",
+        "Tili pitää lisätä asiakkaan listaan eikä tallentaa"
+      ],
+      "correct": "Tilille ei aseteta asiakasta: account.setClient(client) puuttuu ennen tallennusta",
+      "explanation": "Yhdestä moneen -yhteydessä viite asetetaan \"moneen\"-päähän (tili saa asiakkaan), ja sitten tili tallennetaan.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhdestä moneen -yhteyden lisääminen; tehtävä 3.2"
+    },
+    {
+      "question": "Tehtävä 3.3 Airports and Aircrafts: lomake lähettää POST-pyynnön osoitteeseen /aircrafts/{aircraftId}/airports, ja mukana on parametri airportId. Mikä metodin otsikko vastaanottaa molemmat tunnukset?",
+      "code": "@PostMapping(\"/aircrafts/{aircraftId}/airports\")\npublic String assignAirport(___) {\n    ...\n    return \"redirect:/aircrafts\";\n}",
+      "options": [
+        "@RequestParam Long aircraftId, @RequestParam Long airportId",
+        "@PathVariable Long aircraftId, @RequestParam Long airportId",
+        "@RequestParam Long aircraftId, @PathVariable Long airportId",
+        "@PathVariable Long aircraftId, @PathVariable Long airportId"
+      ],
+      "correct": "@PathVariable Long aircraftId, @RequestParam Long airportId",
+      "explanation": "aircraftId on osa polkua, joten se luetaan @PathVariable-annotaatiolla. airportId tulee pyyntöparametrina, joten se luetaan @RequestParam-annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 3 › Tehtävä 3.3 Airports and Aircrafts"
+    },
+    {
+      "question": "Tehtävä 3.3: tehtävänannon mukaan kone ja kenttä kytketään toisiinsa ja kone tallennetaan. Mikä rivi tallentaa yhteyden tietokantaan, kun yhteyden omistaja on Aircraft?",
+      "code": "Aircraft aircraft = aircraftRepository.getOne(aircraftId);\nAirport airport = airportRepository.getOne(airportId);\naircraft.setAirport(airport);\nairport.getAircrafts().add(aircraft);\n___",
+      "options": [
+        "aircraftRepository.findAll();",
+        "airportRepository.save(airport);",
+        "airport.getAircrafts().clear();",
+        "aircraftRepository.save(aircraft);"
+      ],
+      "correct": "aircraftRepository.save(aircraft);",
+      "explanation": "Yhteyden omistaa Aircraft-luokan airport-kenttä, joten tallennetaan lentokone.",
+      "source": "Palvelinohjelmointi, Osa 3 › Tehtävä 3.3 Airports and Aircrafts"
+    },
+    {
+      "question": "Tehtävä 3.4 Bank Transfer: jos sovellus kaatuu kesken siirron, rahaa voi kadota. Mikä korjaa ongelman?",
+      "code": "public void transfer(Account from, Account to, Integer amount) {\n    from.setBalance(from.getBalance() - amount);\n    accountRepository.save(from);\n    // tässä kohdassa voi tapahtua poikkeus\n    to.setBalance(to.getBalance() + amount);\n    accountRepository.save(to);\n}",
+      "options": [
+        "Merkitään metodi @Transactional-annotaatiolla",
+        "Lisätään metodiin @ResponseBody",
+        "Vaihdetaan saldon tyypiksi double",
+        "Tallennetaan tilit eri järjestyksessä"
+      ],
+      "correct": "Merkitään metodi @Transactional-annotaatiolla",
+      "explanation": "@Transactional tekee siirrosta yhden kokonaisuuden: jos poikkeus tapahtuu, myös rahan ottaminen perutaan.",
+      "source": "Palvelinohjelmointi, Osa 3 › 2. Tietokantatransaktiot; tehtävä 3.4"
+    },
+    {
+      "question": "Materiaalin pankkiesimerkissä Tili-luokan saldo on BigDecimal. Miksi ei double?",
+      "code": "private BigDecimal saldo = new BigDecimal(0);",
+      "options": [
+        "Liukuluvut ovat epätarkkoja, mikä ei sovi rahasummille",
+        "BigDecimal on nopeampi laskea",
+        "BigDecimal estää negatiivisen saldon",
+        "double ei tallennu tietokantaan"
+      ],
+      "correct": "Liukuluvut ovat epätarkkoja, mikä ei sovi rahasummille",
+      "explanation": "Materiaalin pankkiesimerkissä saldoon käytetään BigDecimalia, koska liukuluvut ovat epätarkkoja.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Tehtävä 3.5 Names and Addresses: henkilöt ja heidän osoitteensa listataan. Miksi sovellus tekee yhden kyselyn lisäksi kyselyn jokaista henkilöä kohden?",
+      "code": "// kontrolleri\nmodel.addAttribute(\"persons\", personRepository.findAll());\n\n<!-- näkymä -->\n<li th:each=\"person : ${persons}\">\n    <span th:text=\"${person.firstName}\">etunimi</span>\n    <span th:text=\"${person.address.street}\">katu</span>\n</li>",
+      "options": [
+        "Osoitteet tallennetaan uudestaan näytettäessä",
+        "th:each tekee aina kaksi kyselyä",
+        "findAll hakee henkilöt kahdesti",
+        "Osoite haetaan laiskasti jokaiselle henkilölle erikseen (N+1-ongelma)"
+      ],
+      "correct": "Osoite haetaan laiskasti jokaiselle henkilölle erikseen (N+1-ongelma)",
+      "explanation": "findAll hakee henkilöt yhdellä kyselyllä, ja jokainen ${person.address} tekee oman kyselynsä. Tämä on N+1-ongelma.",
+      "source": "Palvelinohjelmointi, Osa 3 › 3. N+1 kyselyn ongelma; tehtävä 3.5"
+    },
+    {
+      "question": "Tehtävä 3.5: miten henkilöt ja osoitteet saadaan haettua yhdellä kyselyllä?",
+      "code": "public interface PersonRepository extends JpaRepository<Person, Long> {\n\n    ___\n    List<Person> findAll();\n}",
+      "options": [
+        "@OneToMany(mappedBy = \"address\")",
+        "@EntityGraph(attributePaths = {\"address\"})",
+        "@Column(name = \"address\")",
+        "@Transactional(readOnly = true)"
+      ],
+      "correct": "@EntityGraph(attributePaths = {\"address\"})",
+      "explanation": "@EntityGraph käskee hakemaan nimetyt viitteet samassa kyselyssä, mikä poistaa N+1-ongelman.",
+      "source": "Palvelinohjelmointi, Osa 3 › EntityGraph; tehtävä 3.5"
+    },
+    {
+      "question": "Tehtävä 3.6 Last Messages: polun /messages pitää näyttää 5 uusinta viestiä lisäysajan mukaan. Mikä Pageable toimii?",
+      "code": "Pageable pageable = ___;\nmodel.addAttribute(\"messages\", messageRepository.findAll(pageable));",
+      "options": [
+        "PageRequest.of(1, 5)",
+        "PageRequest.of(5, 0, Sort.by(\"messageDate\").descending())",
+        "PageRequest.of(0, 5, Sort.by(\"messageDate\").ascending())",
+        "PageRequest.of(0, 5, Sort.by(\"messageDate\").descending())"
+      ],
+      "correct": "PageRequest.of(0, 5, Sort.by(\"messageDate\").descending())",
+      "explanation": "Ensimmäinen parametri on sivu (0 = ensimmäinen) ja toinen sivun koko. Uusimmat ensin saadaan laskevalla järjestyksellä (descending).",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Tulosten rajaaminen ja järjestäminen; tehtävä 3.6"
+    },
+    {
+      "question": "Tehtävä 3.7 Exams and Questions: kokeessa on monta kysymystä, ja kysymys voi kuulua moneen kokeeseen. Mikä määrittely sopii Exam-luokkaan?",
+      "code": "@Entity\npublic class Exam extends AbstractPersistable<Long> {\n\n    private String subject;\n\n    ___\n    private List<Question> questions = new ArrayList<>();\n}",
+      "options": [
+        "@ManyToMany",
+        "@OneToMany",
+        "@OneToOne",
+        "@ManyToOne"
+      ],
+      "correct": "@ManyToMany",
+      "explanation": "Kun kumpikin puoli voi liittyä moneen toiseen, yhteys on monesta moneen. Hibernate luo sille liitostaulun.",
+      "source": "Palvelinohjelmointi, Tehtävä 3.7 Exams and Questions"
+    },
+    {
+      "question": "Tehtävä 3.7: kokeet pitää näyttää koepäivämäärän mukaan järjestettynä. Mikä repository-kutsu tekee järjestämisen tietokannassa?",
+      "code": "model.addAttribute(\"exams\", ___);",
+      "options": [
+        "examRepository.save(Sort.by(\"examDate\"))",
+        "examRepository.findAll(Sort.by(\"examDate\"))",
+        "examRepository.findByExamDate()",
+        "examRepository.findAll().sort()"
+      ],
+      "correct": "examRepository.findAll(Sort.by(\"examDate\"))",
+      "explanation": "Järjestäminen kannattaa tehdä tietokannassa. findAll ottaa Sort-olion parametrina.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Tulosten rajaaminen ja järjestäminen; tehtävä 3.7"
+    }
+  ]
+}
