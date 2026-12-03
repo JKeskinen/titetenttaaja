@@ -13,6 +13,7 @@ const elements = {
   progressLabel: document.querySelector("#progress-label"),
   scoreLabel: document.querySelector("#score-label"),
   questionText: document.querySelector("#question-text"),
+  questionCode: document.querySelector("#question-code"),
   optionsList: document.querySelector("#options-list"),
   explanation: document.querySelector("#explanation"),
   nextButton: document.querySelector("#next-btn"),
@@ -237,6 +238,18 @@ function renderQuestion() {
     elements.questionText.style.display = 'block';
   } else {
     elements.questionText.style.display = 'none';
+  }
+
+  // Näytetään koodiesimerkki omana laatikkonaan, jos kysymyksessä on code-kenttä
+  if (elements.questionCode) {
+    const codeEl = elements.questionCode.querySelector('code');
+    if (q.code) {
+      codeEl.textContent = q.code;
+      elements.questionCode.classList.remove('hidden');
+    } else {
+      codeEl.textContent = '';
+      elements.questionCode.classList.add('hidden');
+    }
   }
 
   // Tarkistetaan onko kuvaa

@@ -1,0 +1,226 @@
+{
+  "TITLE": "Spring Boot koodikysymykset – Osa 1",
+  "ORDER": 1,
+  "questions": [
+    {
+      "question": "Tehtävä 1.1 Hello Browser: ohjelma lähettää pyynnön palvelimelle. Mikä tässä koodissa on vikana?",
+      "code": "Socket socket = new Socket(\"www.mooc.fi\", 80);\nPrintWriter kirjoittaja = new PrintWriter(socket.getOutputStream());\nkirjoittaja.println(\"GET / HTTP/1.1\");\nkirjoittaja.println(\"Host: www.mooc.fi\");\nkirjoittaja.println();\n\nScanner lukija = new Scanner(socket.getInputStream());\nwhile (lukija.hasNextLine()) {\n    System.out.println(lukija.nextLine());\n}",
+      "options": [
+        "flush()-kutsu puuttuu, joten pyyntö ei välttämättä lähde palvelimelle",
+        "Host-otsake ei kuulu HTTP/1.1-pyyntöön",
+        "Portin pitäisi olla 8080",
+        "Koodi on oikein"
+      ],
+      "correct": "flush()-kutsu puuttuu, joten pyyntö ei välttämättä lähde palvelimelle",
+      "explanation": "PrintWriter puskuroi tekstiä. Materiaalin esimerkissä kutsutaan kirjoittaja.flush() ennen vastauksen lukemista, jotta viesti varmasti lähtee. Host-otsake on HTTP/1.1:ssä pakollinen, ja HTTP:n oletusportti on 80.",
+      "source": "Palvelinohjelmointi, Osa 1 › Yhteyden muodostaminen palvelimelle Java-maailmassa; tehtävä 1.1"
+    },
+    {
+      "question": "Tehtävä 1.1: mikä sana puuttuu pyynnön ensimmäiseltä riviltä, kun sivu haetaan palvelimelta?",
+      "code": "kirjoittaja.println(\"___ / HTTP/1.1\");\nkirjoittaja.println(\"Host: \" + osoite);\nkirjoittaja.println();",
+      "options": [
+        "HOST",
+        "GET",
+        "FETCH",
+        "POST"
+      ],
+      "correct": "GET",
+      "explanation": "Tiedon hakeminen tehdään GET-pyynnöllä. Pyynnön ensimmäinen rivi on muotoa PYYNTÖTAPA /POLKU HTTP/versio.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-viestin rakenne: kysely"
+    },
+    {
+      "question": "Miksi pyynnön lopussa kutsutaan tyhjää kirjoittaja.println()?",
+      "code": "kirjoittaja.println(\"GET / HTTP/1.1\");\nkirjoittaja.println(\"Host: www.helsinki.fi\");\nkirjoittaja.println();",
+      "options": [
+        "Se on turha, ja sen voi poistaa",
+        "Tyhjä rivi kertoo, että otsakkeet päättyvät",
+        "Se lähettää pyynnön uudelleen",
+        "Se sulkee yhteyden palvelimeen"
+      ],
+      "correct": "Tyhjä rivi kertoo, että otsakkeet päättyvät",
+      "explanation": "HTTP-viestissä otsakkeiden jälkeen tulee tyhjä rivi. Viestin loppu ilmaistaan kahdella peräkkäisellä rivinvaihdolla.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-viestin rakenne: kysely"
+    },
+    {
+      "question": "Tehtävä 1.2 Hello Server: mikä rivi jää odottamaan, kunnes selain ottaa yhteyttä palvelimeen?",
+      "code": "ServerSocket server = new ServerSocket(8080);\nSocket socket = server.accept();\nScanner lukija = new Scanner(socket.getInputStream());\nPrintWriter kirjoittaja = new PrintWriter(socket.getOutputStream());",
+      "options": [
+        "Scanner lukija = new Scanner(socket.getInputStream());",
+        "PrintWriter kirjoittaja = new PrintWriter(socket.getOutputStream());",
+        "Socket socket = server.accept();",
+        "ServerSocket server = new ServerSocket(8080);"
+      ],
+      "correct": "Socket socket = server.accept();",
+      "explanation": "accept() on blokkaava: suoritus odottaa, kunnes yhteys otetaan, ja palauttaa sitten Socket-olion.",
+      "source": "Palvelinohjelmointi, Osa 1 › Palvelimen toiminta Java-kielellä"
+    },
+    {
+      "question": "Tehtävä 1.2: palvelimen pitää palauttaa statuskoodi 200. Mikä on vastauksen ensimmäinen rivi?",
+      "code": "PrintWriter kirjoittaja = new PrintWriter(socket.getOutputStream());\nkirjoittaja.println(\"___\");\nkirjoittaja.println();\nkirjoittaja.println(indexHtmlSisalto);\nkirjoittaja.flush();",
+      "options": [
+        "200 OK HTTP/1.1",
+        "GET /index.html HTTP/1.1",
+        "HTTP/1.1 OK 200",
+        "HTTP/1.1 200 OK"
+      ],
+      "correct": "HTTP/1.1 200 OK",
+      "explanation": "Vastauksen ensimmäinen rivi on muotoa HTTP/versio statuskoodi selvennys. GET-rivi on pyynnön, ei vastauksen, ensimmäinen rivi.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-viestin rakenne: vastaus; tehtävä 1.2"
+    },
+    {
+      "question": "Tehtävä 1.2: pyynnön ensimmäinen rivi luetaan ja pilkotaan välilyöntien kohdalta. Mistä taulukon kohdasta polku (esim. /quit) löytyy?",
+      "code": "String rivi = lukija.nextLine();   // esim. \"GET /quit HTTP/1.1\"\nString[] osat = rivi.split(\" \");",
+      "options": [
+        "osat[1]",
+        "osat[3]",
+        "osat[2]",
+        "osat[0]"
+      ],
+      "correct": "osat[1]",
+      "explanation": "Rivi \"GET /quit HTTP/1.1\" pilkkoutuu osiin [\"GET\", \"/quit\", \"HTTP/1.1\"]. Indeksissä 0 on pyyntötapa, 1:ssä polku ja 2:ssa HTTP-versio.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-viestin rakenne: kysely; tehtävä 1.2"
+    },
+    {
+      "question": "Tehtävä 1.2: onko palvelimen sammutus toteutettu tehtävänannon mukaisesti?",
+      "code": "ServerSocket server = new ServerSocket(8080);\nwhile (true) {\n    Socket socket = server.accept();\n    Scanner lukija = new Scanner(socket.getInputStream());\n    String polku = lukija.nextLine().split(\" \")[1];\n    if (polku.equals(\"/quit\")) {\n        System.exit(0);\n    }\n    // ... vastauksen kirjoittaminen\n}",
+      "options": [
+        "Ei: /quit pitäisi lähettää POST-pyyntönä",
+        "Kyllä, koodi on oikein",
+        "Ei: accept() pitää kutsua silmukan ulkopuolella",
+        "Ei: System.exit on kielletty, joten silmukasta pitää poistua ja resurssit sulkea"
+      ],
+      "correct": "Ei: System.exit on kielletty, joten silmukasta pitää poistua ja resurssit sulkea",
+      "explanation": "Tehtävänanto kieltää System.exitin käytön. Silmukasta poistutaan esim. break-lauseella, ja sen jälkeen suljetaan socket ja server. accept() kuuluu silmukan sisään, jotta jokainen pyyntö käsitellään.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.2 Hello Server"
+    },
+    {
+      "question": "Tehtävä 1.2: miksi flush() kutsutaan ennen yhteyden sulkemista?",
+      "code": "kirjoittaja.println(\"HTTP/1.1 200 OK\");\nkirjoittaja.println();\nkirjoittaja.println(sivu);\nkirjoittaja.flush();\nsocket.close();",
+      "options": [
+        "Jotta selain lähettää uuden pyynnön",
+        "Jotta kaikki kirjoitettu teksti lähtee selaimelle ennen kuin yhteys suljetaan",
+        "Jotta palvelin sammuu",
+        "Jotta vastaus tallentuu tiedostoon"
+      ],
+      "correct": "Jotta kaikki kirjoitettu teksti lähtee selaimelle ennen kuin yhteys suljetaan",
+      "explanation": "Tehtävänannon mukaan ilman flush-kutsua yhteys voi sulkeutua ennen kuin kaikki tieto on oikeasti kirjoitettu vastaukseen.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.2 Hello Server (Huom2)"
+    },
+    {
+      "question": "Tehtävä 1.3 Hello Redirect Loop: mikä vastaus ohjaa selaimen osoitteeseen http://localhost:8080 HTTP:n odottamassa muodossa?",
+      "code": "kirjoittaja.println(/* rivi 1 */);\nkirjoittaja.println(/* rivi 2 */);\nkirjoittaja.println();\nkirjoittaja.flush();",
+      "options": [
+        "Rivi 1: HTTP/1.1 200 OK, rivi 2: Location: http://localhost:8080",
+        "Rivi 1: HTTP/1.1 302 Found, rivi 2: Host: http://localhost:8080",
+        "Rivi 1: GET http://localhost:8080, rivi 2: HTTP/1.1 302 Found",
+        "Rivi 1: HTTP/1.1 302 Found, rivi 2: Location: http://localhost:8080"
+      ],
+      "correct": "Rivi 1: HTTP/1.1 302 Found, rivi 2: Location: http://localhost:8080",
+      "explanation": "Uudelleenohjaus on 3xx-statuskoodi (tässä 302), ja uusi osoite annetaan Location-otsakkeessa. Host on pyynnön otsake.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.3 Hello Redirect Loop"
+    },
+    {
+      "question": "Tehtävä 1.3: palvelin ohjaa jokaisen pyynnön takaisin osoitteeseen http://localhost:8080, eli itseensä. Mitä selain tekee?",
+      "options": [
+        "Näyttää tyhjän sivun ensimmäisen ohjauksen jälkeen",
+        "Lähettää palvelimelle POST-pyynnön",
+        "Sammuttaa palvelimen",
+        "Seuraa ohjausta yhä uudelleen, kunnes se toteaa, että jokin on vialla"
+      ],
+      "correct": "Seuraa ohjausta yhä uudelleen, kunnes se toteaa, että jokin on vialla",
+      "explanation": "Tehtävässä tutkitaan, montako pyyntöä selain tekee ennen kuin se huomaa ohjaussilmukan ja lopettaa.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.3 Hello Redirect Loop"
+    },
+    {
+      "question": "Tehtävä 1.4 Hello World: mikä tässä kontrollerissa on vikana, kun selaimeen pitäisi tulla teksti Hello World!?",
+      "code": "@Controller\npublic class HelloWorldController {\n\n    @GetMapping(\"*\")\n    public String home() {\n        return \"Hello World!\";\n    }\n}",
+      "options": [
+        "Luokassa pitää olla @SpringBootApplication eikä @Controller",
+        "@ResponseBody puuttuu, joten Spring yrittää etsiä näkymää eikä palauta tekstiä",
+        "Koodi on oikein",
+        "Polun pitäisi olla \"/\" eikä \"*\""
+      ],
+      "correct": "@ResponseBody puuttuu, joten Spring yrittää etsiä näkymää eikä palauta tekstiä",
+      "explanation": "Ilman @ResponseBody-annotaatiota paluuarvo tulkitaan näkymän nimeksi. \"*\" on sallittu ja tarkoittaa kaikkia polkuja.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto; Osa 2 › 1. Näkymät ja data"
+    },
+    {
+      "question": "Tehtävä 1.6 Hello Paths: mitä selain näyttää osoitteessa http://localhost:8080/paths?",
+      "code": "@Controller\npublic class HelloPathsController {\n\n    @GetMapping(\"/hello\")\n    @ResponseBody\n    public String paths() {\n        return \"Hello\";\n    }\n\n    @GetMapping(\"/paths\")\n    @ResponseBody\n    public String hello() {\n        return \"Paths\";\n    }\n}",
+      "options": [
+        "Paths",
+        "Hello",
+        "HelloPaths",
+        "Virhesivun 404"
+      ],
+      "correct": "Paths",
+      "explanation": "Polku tulee @GetMapping-annotaatiosta, ei metodin nimestä. Polkuun /paths vastaa metodi hello(), joka palauttaa \"Paths\".",
+      "source": "Palvelinohjelmointi, Osa 1 › Palvelinohjelmiston polut; tehtävä 1.6"
+    },
+    {
+      "question": "Tehtävä 1.7 Hello Request Param: mitä selain näyttää osoitteessa /hello?param=maailma?",
+      "code": "@GetMapping(\"/hello\")\n@ResponseBody\npublic String hello(@RequestParam String param) {\n    return \"Hello \" + param;\n}",
+      "options": [
+        "Hello maailma",
+        "Hello param",
+        "Hello",
+        "Hello ?param=maailma"
+      ],
+      "correct": "Hello maailma",
+      "explanation": "@RequestParam String param saa arvon pyynnön parametrista param, eli tässä \"maailma\".",
+      "source": "Palvelinohjelmointi, Osa 1 › Pyynnön parametrit; tehtävä 1.7"
+    },
+    {
+      "question": "Tehtävä 1.8 Greeting: mitä palautuu pyyntöön /greet?name=Mate&greeting=Oi, jossa parametrit ovat eri järjestyksessä kuin metodissa?",
+      "code": "@GetMapping(\"/greet\")\n@ResponseBody\npublic String greet(@RequestParam String greeting,\n                    @RequestParam String name) {\n    return greeting + \", \" + name;\n}",
+      "options": [
+        "Oi, Mate",
+        "Mate, Oi",
+        "Virhe, koska järjestys on väärä",
+        "greeting, name"
+      ],
+      "correct": "Oi, Mate",
+      "explanation": "Parametrit yhdistetään nimen perusteella, joten niiden järjestyksellä osoitteessa ei ole väliä.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.8 Greeting"
+    },
+    {
+      "question": "Tehtävä 1.9 Hello Request Params: mikä tyyppi puuttuu, kun halutaan kaikki pyynnön parametrit nimineen ja arvoineen?",
+      "code": "@GetMapping(\"/params\")\n@ResponseBody\npublic String params(@RequestParam ___ parametrit) {\n    return parametrit.toString();\n}",
+      "options": [
+        "List<String>",
+        "Integer",
+        "Map<String, String>",
+        "String"
+      ],
+      "correct": "Map<String, String>",
+      "explanation": "Kun parametrien nimiä ei tiedetä etukäteen, ne saadaan Map-rakenteeseen: avaimena parametrin nimi ja arvona sen arvo.",
+      "source": "Palvelinohjelmointi, Osa 1 › Pyynnön parametrit; tehtävä 1.9"
+    },
+    {
+      "question": "Tehtävä 1.10 Square: miksi tämä koodi ei käänny?",
+      "code": "@GetMapping(\"/square\")\n@ResponseBody\npublic String square(@RequestParam String num) {\n    return \"\" + (num * num);\n}",
+      "options": [
+        "@ResponseBody ei salli laskutoimituksia",
+        "Metodin pitää palauttaa int eikä String",
+        "num on String, eikä merkkijonoja voi kertoa: tyypiksi pitää vaihtaa Integer",
+        "Polun pitäisi olla /square/{num}"
+      ],
+      "correct": "num on String, eikä merkkijonoja voi kertoa: tyypiksi pitää vaihtaa Integer",
+      "explanation": "Tehtävänannon mukaan arvo on numero, ja se pitää käsitellä numerona. Spring muuntaa parametrin, kun tyypiksi annetaan Integer.",
+      "source": "Palvelinohjelmointi, Osa 1 › Pyynnön parametrit; tehtävä 1.10"
+    },
+    {
+      "question": "Tehtävä 1.11 Calculator: mitä selain näyttää osoitteessa /multiply?first=4&second=5?",
+      "code": "@GetMapping(\"/multiply\")\n@ResponseBody\npublic String multiply(@RequestParam Integer first,\n                       @RequestParam Integer second) {\n    return \"\" + (first * second);\n}",
+      "options": [
+        "9",
+        "45",
+        "20",
+        "first * second"
+      ],
+      "correct": "20",
+      "explanation": "Parametrit ovat Integer-tyyppisiä, joten ne kerrotaan lukuina: 4 * 5 = 20. Sulut varmistavat, että laskutoimitus tehdään ennen merkkijonoksi muuntamista.",
+      "source": "Palvelinohjelmointi, Tehtävä 1.11 Calculator"
+    }
+  ]
+}
