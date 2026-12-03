@@ -91,18 +91,32 @@
     "order": 4
   },
   {
+    "id": "spring-koodi-osa2",
+    "title": "Spring Boot koodikysymykset – Osa 2",
+    "file": "spring_koodi_osa2.json",
+    "category": "Palvelinohjelmointi",
+    "order": 5
+  },
+  {
+    "id": "spring-koodi-osa3",
+    "title": "Spring Boot koodikysymykset – Osa 3",
+    "file": "spring_koodi_osa3.json",
+    "category": "Palvelinohjelmointi",
+    "order": 6
+  },
+  {
     "id": "palvelinohjelmointi-p1",
     "title": "Palvelinohjelmointi Pak1 (Osat 1–3)",
     "file": "palvelinohjelmointi_p1.json",
     "category": "Palvelinohjelmointi",
-    "order": 5
+    "order": 7
   },
   {
     "id": "palvelinohjelmointi-p2",
     "title": "Palvelinohjelmointi Pak2 (Osat 4–6)",
     "file": "palvelinohjelmointi_p2.json",
     "category": "Palvelinohjelmointi",
-    "order": 6
+    "order": 8
   },
   {
     "id": "tietoliikenne",
