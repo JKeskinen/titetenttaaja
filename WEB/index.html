@@ -1,68 +1,50 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TiteTenttaaja Web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1116" />
+    <title>Titenttaaja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Teema asetetaan ennen piirtoa, ettei sivu välähdä väärällä teemalla
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <main class="app">
-      <header class="hero">
-        <h1>TiTenttaaja</h1>
-        <p>Valitse tentti ja testaa tietosi monivalintakysymyksillä.</p>
-        <button id="theme-toggle" class="theme-toggle">🌙 Tumma tila</button>
-      </header>
+    <aside class="side" id="side" aria-label="Päävalikko">
+      <div class="side-head">
+        <a class="brand" href="#koti"><span class="brand-mark">TT</span>Titenttaaja</a>
+        <button class="icon-btn flat" id="nav-close" type="button" aria-label="Piilota valikko">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+        </button>
+      </div>
+      <nav id="side-nav" class="side-nav"></nav>
+      <div class="side-foot">
+        <button class="nav-btn" id="theme-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <span id="theme-label">Vaalea teema</span>
+        </button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
 
-      <section class="card controls">
-        <div class="controls-row">
-          <div class="control-group">
-            <label for="exam-select">Tentti</label>
-            <select id="exam-select"></select>
-          </div>
-          <div class="control-group control-group--compact">
-            <label for="question-count">Kysymysten määrä</label>
-            <input
-              id="question-count"
-              type="number"
-              min="1"
-              inputmode="numeric"
-              placeholder="Kaikki"
-            />
-          </div>
-        </div>
-        <button id="start-btn" class="controls-action">Aloita tentti</button>
-        <span id="status" role="status" aria-live="polite"></span>
-      </section>
-
-      <section id="quiz" class="card quiz hidden" aria-live="polite">
-        <header class="quiz-header">
-          <h2 id="quiz-title"></h2>
-          <div class="progress">
-            <span id="progress-label"></span>
-            <span id="score-label"></span>
-          </div>
-        </header>
-
-        <article id="question-block" class="question-block">
-          <h3 id="question-text"></h3>
-          <pre id="question-code" class="question-code hidden"><code></code></pre>
-          <ul id="options-list" class="options"></ul>
-          <div id="explanation" class="explanation hidden" role="note"></div>
-        </article>
-
-        <footer class="quiz-actions">
-          <button id="next-btn" class="hidden">Seuraava</button>
-        </footer>
-      </section>
-
-      <section id="results" class="card results hidden">
-        <h2>Tulokset</h2>
-        <p id="results-summary"></p>
-        <div id="wrong-answers"></div>
-        <button id="restart-btn">Aloita alusta</button>
-      </section>
+    <main class="main">
+      <div class="wrap" id="view" aria-live="polite">
+        <p class="loading">Ladataan tenttejä…</p>
+      </div>
     </main>
+
+    <div id="sheet-root"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
 
     <script src="app.js" type="module"></script>
   </body>
