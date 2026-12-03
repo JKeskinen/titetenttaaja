@@ -553,11 +553,11 @@ const views = {
         <div class="kpi"><span class="eyebrow">Kysytty</span><strong class="num">${fmt(all.seen)}</strong><small>/ ${fmt(all.total)} kysymystä</small></div>
         <div class="kpi"><span class="eyebrow">Osaaminen</span><strong class="num">${all.pct == null ? "–" : all.pct + " %"}</strong><small>viimeksi oikein</small></div>
         <div class="kpi"><span class="eyebrow">Putki</span><strong class="num">${practiceStreak()} pv</strong><small>peräkkäisiä harjoituspäiviä</small></div>
-        <div class="kpi"><span class="eyebrow">Kertattavana</span><strong class="num">${fmt(all.wrong)}</strong><small>väärin mennyttä kysymystä</small></div>
+        <div class="kpi"><span class="eyebrow">Kerrattavana</span><strong class="num">${fmt(all.wrong)}</strong><small>väärin mennyttä kysymystä</small></div>
       </section>
       <div class="grid-2">
         <section class="panel">
-          <div class="panel-head"><h2>Suosittelemme kertaamaan</h2><button class="link" type="button" data-go="kertaa">Kaikki</button></div>
+          <div class="panel-head"><h2>Kertaussuositukset</h2><button class="link" type="button" data-go="kertaa">Kaikki</button></div>
           ${recs.length ? recs.slice(0, 3).map(recRow).join("") : '<p class="empty">Suositukset ilmestyvät, kun olet vastannut muutamaan kysymykseen.</p>'}
         </section>
         <section class="panel">
