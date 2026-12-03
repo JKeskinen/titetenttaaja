@@ -1,0 +1,438 @@
+{
+  "TITLE": "Palvelinohjelmointi Pak2 (Osat 4–6)",
+  "ORDER": 2,
+  "questions": [
+    {
+      "question": "Millä HTTP-otsakkeella kerrotaan lähetettävän datan mediatyyppi, esim. application/json?",
+      "options": [
+        "Content-Disposition",
+        "Content-Length",
+        "Content-Type",
+        "Accept-Language"
+      ],
+      "correct": "Content-Type",
+      "explanation": "Mediatyyppi ilmoitetaan Content-Type-otsakkeella. Content-Disposition ehdottaa tiedoston tallennusnimeä, ja Content-Length kertoo rungon koon.",
+      "source": "Palvelinohjelmointi, Osa 4 › 1. Mediatyyppi"
+    },
+    {
+      "question": "Lomakkeella halutaan lähettää kuvatiedosto palvelimelle. Mitä lomakkeeseen tarvitaan?",
+      "options": [
+        "<input type=\"file\"> ja form-elementtiin enctype=\"application/json\"",
+        "<input type=\"file\"> ja form-elementtiin method=\"GET\"",
+        "<input type=\"file\"> ja form-elementtiin enctype=\"multipart/form-data\"",
+        "<input type=\"text\"> ja form-elementtiin enctype=\"image/png\""
+      ],
+      "correct": "<input type=\"file\"> ja form-elementtiin enctype=\"multipart/form-data\"",
+      "explanation": "Tiedosto valitaan file-tyyppisellä input-kentällä, ja lomakkeen enctype on multipart/form-data. Palvelimella parametri on tyyppiä MultipartFile.",
+      "source": "Palvelinohjelmointi, Osa 4 › Tiedostojen tallentaminen ja lataaminen"
+    },
+    {
+      "question": "Entiteetin kenttä byte[] content on merkitty @Lob- ja @Basic(fetch = FetchType.LAZY) -annotaatioilla. Mitä LAZY tarkoittaa?",
+      "options": [
+        "Data haetaan tietokannasta vasta, kun getContent()-metodia kutsutaan",
+        "Data tallennetaan tietokantaan vasta sovelluksen sammuessa",
+        "Data haetaan aina samalla kyselyllä kuin muu entiteetti",
+        "Data pakataan, jotta se vie vähemmän tilaa"
+      ],
+      "correct": "Data haetaan tietokannasta vasta, kun getContent()-metodia kutsutaan",
+      "explanation": "LAZY luo get-metodiin proxyn, jolloin iso dataobjekti haetaan vasta tarvittaessa.",
+      "source": "Palvelinohjelmointi, Osa 4 › 1. Mediatyyppi (tiedostojen tallentaminen tietokantaan)"
+    },
+    {
+      "question": "Mitä vastauksen otsake Content-Disposition: attachment; filename=\"kuva.png\" tekee?",
+      "options": [
+        "Kertoo tiedoston koon tavuina",
+        "Kertoo tiedoston mediatyypin selaimelle",
+        "Kertoo, että tiedosto ladataan tallennettavaksi, ja ehdottaa sille nimeä",
+        "Pakottaa selaimen näyttämään kuvan sivun sisällä"
+      ],
+      "correct": "Kertoo, että tiedosto ladataan tallennettavaksi, ja ehdottaa sille nimeä",
+      "explanation": "Content-Disposition ehdottaa tallennusnimeä ja kertoo, että tiedosto tulee tallentaa. Mediatyyppi on Content-Type ja koko Content-Length.",
+      "source": "Palvelinohjelmointi, Osa 4 › Yleiskäyttöinen tiedoston tallennus ja lataaminen"
+    },
+    {
+      "question": "Mihin Spring Boot -sovelluksessa sijoitetaan staattiset tiedostot (esim. kuvat ja omat CSS-tiedostot), jotta niihin pääsee ilman kontrolleria?",
+      "options": [
+        "src/main/resources/templates",
+        "src/test/resources",
+        "src/main/java/static",
+        "src/main/resources/public"
+      ],
+      "correct": "src/main/resources/public",
+      "explanation": "Staattiset tiedostot ovat kansiossa src/main/resources/public, eikä niille tehdä kontrollerimetodia. templates-kansio on Thymeleaf-näkymille.",
+      "source": "Palvelinohjelmointi, Osa 4 › 1. Mediatyyppi; Osa 6 › Tyylien tuominen sivuille"
+    },
+    {
+      "question": "Mitä jatkuva integraatio tarkoittaa?",
+      "options": [
+        "Integraatiopalvelin hakee uusimman koodin ja ajaa testit jokaisen muutoksen yhteydessä",
+        "Sovellus siirretään tuotantoon automaattisesti joka yö",
+        "Kehittäjät yhdistävät koodinsa päähaaraan kerran julkaisun lopussa",
+        "Kaikki kehittäjät työskentelevät samassa tiedostossa samanaikaisesti"
+      ],
+      "correct": "Integraatiopalvelin hakee uusimman koodin ja ajaa testit jokaisen muutoksen yhteydessä",
+      "explanation": "Versionhallinta on kytketty integraatiopalvelimeen (esim. Travis), joka ajaa testit jokaisen muutoksen jälkeen. Näin löydetään virheet, jotka eivät näy kehittäjän omalla koneella.",
+      "source": "Palvelinohjelmointi, Osa 4 › Jatkuva integraatio"
+    },
+    {
+      "question": "Mikä on staging- eli QA-ympäristö?",
+      "options": [
+        "Tuotantoa lähes vastaava ympäristö, joka on viimeinen testauspaikka ennen tuotantoa",
+        "Versionhallinnan haara, johon kootaan keskeneräiset muutokset",
+        "Kehittäjän oma kone, jossa koodia kirjoitetaan",
+        "Tuotantopalvelin, jota loppukäyttäjät käyttävät"
+      ],
+      "correct": "Tuotantoa lähes vastaava ympäristö, joka on viimeinen testauspaikka ennen tuotantoa",
+      "explanation": "Staging on lähes identtinen tuotannon kanssa, ja sinne voidaan kopioida (anonymisoitua) tuotantodataa.",
+      "source": "Palvelinohjelmointi, Osa 4 › Nopeasti näytille"
+    },
+    {
+      "question": "Vastaako Springin Model-luokka MVC-arkkitehtuurin modelia?",
+      "options": [
+        "Ei: Springin Model on näkymän luomisessa käytettävää tietoa, MVC:n model taas tiedon tallennusta ja hakua",
+        "Ei: Springin Model vastaa MVC:n controller-osaa",
+        "Kyllä: molemmat tarkoittavat tietokantaa käsittelevää kerrosta",
+        "Kyllä: molemmat tarkoittavat HTML-templatea"
+      ],
+      "correct": "Ei: Springin Model on näkymän luomisessa käytettävää tietoa, MVC:n model taas tiedon tallennusta ja hakua",
+      "explanation": "Materiaali korostaa, että Springin Model ei vastaa MVC:n modelia, joka liittyy koko tietokantatoiminnallisuuteen.",
+      "source": "Palvelinohjelmointi, Osa 4 › 3. MVC-arkkitehtuuri"
+    },
+    {
+      "question": "Mikä ero on puhtaalla ja avoimella kerrosarkkitehtuurilla?",
+      "options": [
+        "Puhtaassa alempi kerros saa kutsua ylempää kerrosta",
+        "Avoimessa kerroksia saa ohittaa, esim. käyttää repositorya suoraan kontrollerissa",
+        "Puhtaassa kerroksia saa ohittaa, avoimessa ei",
+        "Avoimessa kaikki koodi on samassa luokassa"
+      ],
+      "correct": "Avoimessa kerroksia saa ohittaa, esim. käyttää repositorya suoraan kontrollerissa",
+      "explanation": "Puhtaassa kerrosarkkitehtuurissa kutsut eivät ohita kerroksia. Kurssilla käytetään avointa mallia, jossa ohittaminen on sallittua. Kummassakaan alempi kerros ei kutsu ylempää.",
+      "source": "Palvelinohjelmointi, Osa 4 › Kerrosarkkitehtuuri"
+    },
+    {
+      "question": "Sovellus käynnistetään ympäristömuuttujalla SPRING_PROFILES_ACTIVE=production. Mistä tiedostoista Spring lukee asetukset?",
+      "options": [
+        "Vain application-production.properties",
+        "Vain application.properties",
+        "application.properties ja application-production.properties",
+        "application.properties ja production.properties"
+      ],
+      "correct": "application.properties ja application-production.properties",
+      "explanation": "Profiililla production Spring etsii tiedoston application.properties lisäksi tiedostoa application-production.properties.",
+      "source": "Palvelinohjelmointi, Osa 4 › 4. Konfiguraatioprofiilit"
+    },
+    {
+      "question": "Integraatiotestit jättävät tietueita sovelluksen tiedostopohjaiseen H2-tietokantaan. Miten materiaalin mukaan tämä korjataan?",
+      "options": [
+        "Lisätään testiluokkaan @Transactional(readOnly = true)",
+        "Poistetaan database.mv.db käsin aina testien jälkeen",
+        "Tehdään testiprofiili, jossa käytetään muistiin luotavaa tietokantaa, ja testiluokkaan @ActiveProfiles(\"test\")",
+        "Ajetaan testit MockMvc:llä, joka ei käytä tietokantaa"
+      ],
+      "correct": "Tehdään testiprofiili, jossa käytetään muistiin luotavaa tietokantaa, ja testiluokkaan @ActiveProfiles(\"test\")",
+      "explanation": "application-test.properties (jdbc:h2:mem:...) ja @ActiveProfiles(\"test\") saavat testit käyttämään muistikantaa, joka poistetaan testien jälkeen.",
+      "source": "Palvelinohjelmointi, Osa 4 › Testiprofiili"
+    },
+    {
+      "question": "Mitä järjestelmätestauksessa varmistetaan?",
+      "options": [
+        "Että järjestelmä toimii vaatimusten mukaan käyttäjille tarjotun rajapinnan, esim. selaimen, kautta",
+        "Että koodi kääntyy integraatiopalvelimella",
+        "Että yksittäisen metodin rajapinta toimii tarkoitetulla tavalla",
+        "Että kaksi komponenttia toimii yhdessä kuten pitäisi"
+      ],
+      "correct": "Että järjestelmä toimii vaatimusten mukaan käyttäjille tarjotun rajapinnan, esim. selaimen, kautta",
+      "explanation": "Yksikkötestaus koskee yksittäisiä komponentteja ja integraatiotestaus komponenttien yhteistoimintaa. Järjestelmätestaus tehdään loppukäyttäjän rajapinnan kautta.",
+      "source": "Palvelinohjelmointi, Osa 4 › 5. Sovellusten testaaminen"
+    },
+    {
+      "question": "Testissä halutaan klikata linkkejä ja täyttää lomakkeita selaimen kaltaisessa ympäristössä. Mikä materiaalin työkaluista sopii tähän?",
+      "options": [
+        "MockMvc",
+        "Spring Data REST",
+        "FluentLenium (Selenium)",
+        "H2-konsoli"
+      ],
+      "correct": "FluentLenium (Selenium)",
+      "explanation": "FluentLenium/Selenium ajaa testit selaimen kaltaisessa ympäristössä. MockMvc tekee pyyntöjä sovelluksen osoitteisiin ja tarkastelee vastauksia, mutta ei klikkaa sivuja.",
+      "source": "Palvelinohjelmointi, Osa 4 › FluentLenium"
+    },
+    {
+      "question": "Miksi Herokussa ei käytetä H2:n tiedostopohjaista tietokantaa?",
+      "options": [
+        "Tiedostojärjestelmän muutokset katoavat, kun sovellus käynnistetään uudelleen",
+        "H2-tietokanta on liian hidas yli 10 käyttäjälle",
+        "H2 ei toimi Linux-palvelimilla",
+        "Heroku ei salli Java-sovelluksia"
+      ],
+      "correct": "Tiedostojärjestelmän muutokset katoavat, kun sovellus käynnistetään uudelleen",
+      "explanation": "Herokussa tiedostot eivät säily uudelleenkäynnistyksessä, joten käytetään PostgreSQL:ää.",
+      "source": "Palvelinohjelmointi, Osa 4 › 6. Sovelluksen siirtäminen pilvipalveluun"
+    },
+    {
+      "question": "Mitä tarkoittaa, että HTTP on tilaton protokolla?",
+      "options": [
+        "Palvelin ei palauta pyyntöihin statuskoodia",
+        "Jokainen pyyntö on erillinen kokonaisuus, joka ei liity aiempiin pyyntöihin",
+        "Yhteys pidetään auki koko käyttäjän istunnon ajan",
+        "Palvelin muistaa käyttäjän aiemmat pyynnöt automaattisesti"
+      ],
+      "correct": "Jokainen pyyntö on erillinen kokonaisuus, joka ei liity aiempiin pyyntöihin",
+      "explanation": "Tilattomuus tarkoittaa, että pyynnöt käsitellään erikseen. Käyttäjän tunnistaminen on rakennettava erikseen, esim. evästeillä.",
+      "source": "Palvelinohjelmointi, Osa 5 › 1. HTTP-protokollan tilattomuus ja evästeet"
+    },
+    {
+      "question": "Verkkokauppa tunnistaa ostoskorin osoitteesta /kori?id=17, ja korit on numeroitu juoksevasti. Mikä on ratkaisun ongelma?",
+      "options": [
+        "GET-pyyntö ei voi sisältää parametreja",
+        "Kuka tahansa voi nähdä toisen ostoskorin vaihtamalla osoitteen numeroa",
+        "Ostoskori häviää, kun käyttäjä poistaa evästeet",
+        "Palvelin ei pysty lukemaan numeroa ilman @PathVariable-annotaatiota"
+      ],
+      "correct": "Kuka tahansa voi nähdä toisen ostoskorin vaihtamalla osoitteen numeroa",
+      "explanation": "Osoitteen parametreja voi muokata käsin. Materiaalin esimerkissä kuka tahansa pääsi katsomaan kenen tahansa ostoskoria.",
+      "source": "Palvelinohjelmointi, Osa 5 › 1. (GET-parametri käyttäjän tunnistamisessa)"
+    },
+    {
+      "question": "Millä otsakkeella palvelin asettaa evästeen, ja millä otsakkeella selain lähettää sen takaisin?",
+      "options": [
+        "Palvelin: Set-Cookie, selain: Set-Cookie",
+        "Palvelin: Set-Cookie, selain: Cookie",
+        "Palvelin: Content-Type, selain: Cookie",
+        "Palvelin: Cookie, selain: Set-Cookie"
+      ],
+      "correct": "Palvelin: Set-Cookie, selain: Cookie",
+      "explanation": "Palvelin palauttaa Set-Cookie: nimi=arvo, ja selain lähettää jatkossa jokaisen pyynnön mukana Cookie: nimi=arvo.",
+      "source": "Palvelinohjelmointi, Osa 5 › HTTP ja evästeet"
+    },
+    {
+      "question": "Miten eväste ja sessio liittyvät toisiinsa?",
+      "options": [
+        "Sessio tallennetaan kokonaisuudessaan käyttäjän evästeeseen",
+        "Palvelin etsii evästeen tunnisteen perusteella session tai luo uuden, jos sitä ei löydy",
+        "Sessio luodaan vasta, kun käyttäjä kirjautuu tietokantaan",
+        "Eväste ja sessio ovat saman asian eri nimiä"
+      ],
+      "correct": "Palvelin etsii evästeen tunnisteen perusteella session tai luo uuden, jos sitä ei löydy",
+      "explanation": "Selain lähettää evästeen, ja palvelin hakee sen perusteella session tiedot (HttpSession). Jos sessiota ei ole, luodaan uusi ja tunnus palautetaan evästeenä.",
+      "source": "Palvelinohjelmointi, Osa 5 › Evästeet ja istunnot"
+    },
+    {
+      "question": "Millaiselle tiedolle sessio sopii materiaalin mukaan?",
+      "options": [
+        "Tiedolle, joka jaetaan kaikkien käyttäjien kesken",
+        "Tiedolle, joka saa kadota, esim. kun evästeet poistetaan",
+        "Tiedolle, jonka pitää säilyä pysyvästi",
+        "Käyttäjätunnuksille ja salasanoille"
+      ],
+      "correct": "Tiedolle, joka saa kadota, esim. kun evästeet poistetaan",
+      "explanation": "Sessio häviää, kun evästeet poistetaan tai niiden elinikä päättyy. Pysyvä tieto tallennetaan tietokantaan.",
+      "source": "Palvelinohjelmointi, Osa 5 › Milloin sessioita kannattaa käyttää?"
+    },
+    {
+      "question": "Ostoskori-luokka on merkitty pelkällä @Component-annotaatiolla, ja kaikki käyttäjät näkevät saman korin. Miten jokainen käyttäjä saa oman korinsa?",
+      "options": [
+        "Lisätään luokkaan @Entity",
+        "Vaihdetaan @Component-annotaatio @Service-annotaatioon",
+        "Lisätään luokkaan @Transactional",
+        "Lisätään @Scope(value = \"session\", proxyMode = ScopedProxyMode.TARGET_CLASS)"
+      ],
+      "correct": "Lisätään @Scope(value = \"session\", proxyMode = ScopedProxyMode.TARGET_CLASS)",
+      "explanation": "Spring luo oletuksena yhden olion jokaisesta hallinnoimastaan luokasta. Session-scope luo oman olion jokaiselle sessiolle.",
+      "source": "Palvelinohjelmointi, Osa 5 › Spring luo oletuksena yhden ilmentymän"
+    },
+    {
+      "question": "Mikä ero on autentikaatiolla ja auktorisoinnilla?",
+      "options": [
+        "Molemmat tarkoittavat salasanan tallentamista",
+        "Autentikaatio tehdään selaimessa, auktorisointi tietokannassa",
+        "Autentikaatio tunnistaa käyttäjän, auktorisointi varmistaa käyttäjän oikeudet toimintoon",
+        "Autentikaatio varmistaa oikeudet, auktorisointi tunnistaa käyttäjän"
+      ],
+      "correct": "Autentikaatio tunnistaa käyttäjän, auktorisointi varmistaa käyttäjän oikeudet toimintoon",
+      "explanation": "Autentikaatio vastaa kysymykseen kuka käyttäjä on (esim. kirjautuminen). Auktorisointi vastaa kysymykseen, saako hän tehdä halutun toiminnon.",
+      "source": "Palvelinohjelmointi, Osa 5 › 2. Autentikaatio ja auktorisointi"
+    },
+    {
+      "question": "Käyttäjä kirjautuu onnistuneesti, mutta pääsy sivulle /clients estetään, koska hänellä ei ole ADMIN-oikeutta. Mikä vaihe esti pääsyn?",
+      "options": [
+        "Serialisointi",
+        "Auktorisointi",
+        "Autentikaatio",
+        "Validointi"
+      ],
+      "correct": "Auktorisointi",
+      "explanation": "Käyttäjä on jo tunnistettu (autentikaatio onnistui). Oikeuksien tarkistus, eli auktorisointi, esti pääsyn.",
+      "source": "Palvelinohjelmointi, Osa 5 › 2. ja Käyttäjien roolit"
+    },
+    {
+      "question": "Miksi salasanaan lisätään ennen hajautusta suola eli satunnainen merkkijono?",
+      "options": [
+        "Suola estää käyttäjää valitsemasta helposti arvattavaa salasanaa",
+        "Suola lyhentää hajautusarvoa ja nopeuttaa kirjautumista",
+        "Suolan avulla salasanan voi palauttaa selkokieliseksi",
+        "Samasta salasanasta syntyy eri hajautusarvo, joten valmiista salasana–hajautusarvo-listoista ei ole apua"
+      ],
+      "correct": "Samasta salasanasta syntyy eri hajautusarvo, joten valmiista salasana–hajautusarvo-listoista ei ole apua",
+      "explanation": "Suolaamaton hajautettu salasana voi löytyä verkon valmiista listoista. Siksi kahdella käyttäjällä, joilla on sama salasana, on BCryptissä eri hajautusarvot. Suola ei kuitenkaan auta ennustettavien salasanojen kanssa.",
+      "source": "Palvelinohjelmointi, Osa 5 › Muutama sana salasanoista"
+    },
+    {
+      "question": "Miksi salasanojen hajautukseen kannattaa käyttää hitaasti laskettavaa algoritmia, kuten BCryptiä?",
+      "options": [
+        "Hitaasti laskettu hajautusarvo voidaan purkaa takaisin salasanaksi",
+        "Hidas algoritmi tekee suolan lisäämisestä tarpeetonta",
+        "Hidas algoritmi tuottaa lyhyemmän hajautusarvon",
+        "Ennustettavien salasanojen koneellinen läpikäynti on muuten nopeaa, ja hidas algoritmi hidastaa jokaista arvausta"
+      ],
+      "correct": "Ennustettavien salasanojen koneellinen läpikäynti on muuten nopeaa, ja hidas algoritmi hidastaa jokaista arvausta",
+      "explanation": "Materiaalin mukaan suola ei auta, jos salasana on ennustettava, koska koneellinen läpikäynti on nopeaa. Siksi käytetään sekä suolaa että hidasta algoritmia.",
+      "source": "Palvelinohjelmointi, Osa 5 › Muutama sana salasanoista"
+    },
+    {
+      "question": "Mitä tapahtuu, kun Spring Security lisätään projektiin ilman omaa konfiguraatiota?",
+      "options": [
+        "Sovellus ei käynnisty ilman SecurityConfiguration-luokkaa",
+        "Vain POST-pyynnöt vaativat kirjautumisen",
+        "Kaikki polut suojataan, käyttäjätunnus on user ja salasana tulostuu käynnistyksessä",
+        "Mikään polku ei ole suojattu ennen konfiguraatiota"
+      ],
+      "correct": "Kaikki polut suojataan, käyttäjätunnus on user ja salasana tulostuu käynnistyksessä",
+      "explanation": "Oletuksena Spring Security suojaa kaikki polut ja luo käyttäjän user, jonka salasana näkyy käynnistyksen lokissa.",
+      "source": "Palvelinohjelmointi, Osa 5 › Mistä käyttäjätunnus ja salasana?"
+    },
+    {
+      "question": "Miksi näkymätason auktorisointi (sec:authorize) ei yksin riitä tietoturvaksi?",
+      "options": [
+        "Se hidastaa sivun latautumista liikaa",
+        "Se vain piilottaa osia sivulta; pyynnön voi tehdä käyttöliittymän ohi, esim. Postmanilla",
+        "Thymeleaf ei tue sec:authorize-määrettä",
+        "Se toimii vain kirjautumattomille käyttäjille"
+      ],
+      "correct": "Se vain piilottaa osia sivulta; pyynnön voi tehdä käyttöliittymän ohi, esim. Postmanilla",
+      "explanation": "Näkymätason auktorisointi parantaa käytettävyyttä. Tietoturva toteutetaan palvelimella, esim. @Secured-annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 5 › 3. Näkymätason auktorisointi / Metoditason auktorisointi"
+    },
+    {
+      "question": "SecurityConfiguration-luokassa polku /clients pitää rajata vain ADMIN-käyttäjille. Mikä määritys tekee sen?",
+      "options": [
+        ".antMatchers(\"/clients\").permitAll()",
+        ".anyRequest().hasAnyAuthority(\"/clients\")",
+        ".antMatchers(\"/clients\").authenticated()",
+        ".antMatchers(\"/clients\").hasAnyAuthority(\"ADMIN\")"
+      ],
+      "correct": ".antMatchers(\"/clients\").hasAnyAuthority(\"ADMIN\")",
+      "explanation": "hasAnyAuthority rajaa polun annetuille rooleille. permitAll sallii kaikki ja authenticated kenet tahansa kirjautuneen.",
+      "source": "Palvelinohjelmointi, Osa 5 › Käyttäjien roolit"
+    },
+    {
+      "question": "Miksi entiteetin nimeksi ei kannata antaa User ilman taulun uudelleennimeämistä?",
+      "options": [
+        "user on SQL:ssä varattu sana",
+        "Lombok ei osaa luoda gettereitä User-luokalle",
+        "Spring Security käyttää samaa nimeä omassa tietokannassaan",
+        "JPA sallii vain suomenkieliset entiteettien nimet"
+      ],
+      "correct": "user on SQL:ssä varattu sana",
+      "explanation": "Materiaalin klassinen erhe: user on SQL-spesifikaatiossa varattu sana, joten entiteetille annetaan toinen nimi tai taulu nimetään annotaatiolla.",
+      "source": "Palvelinohjelmointi, Osa 5 › Klassinen erhe: USER"
+    },
+    {
+      "question": "Miten Thymeleafissa otetaan käyttöön tiedostossa templates/fragments/layout.html määritelty fragmentti header?",
+      "options": [
+        "th:include=\"layout.html#header\"",
+        "th:fragment=\"fragments/layout :: header\"",
+        "th:replace=\"header :: fragments/layout\"",
+        "th:replace=\"fragments/layout :: header\""
+      ],
+      "correct": "th:replace=\"fragments/layout :: header\"",
+      "explanation": "Fragmentti määritellään th:fragment-attribuutilla ja otetaan käyttöön th:replace-attribuutilla muodossa kansio/tiedosto :: fragmentti.",
+      "source": "Palvelinohjelmointi, Osa 6 › 1. Näkymäpalasten määrittely"
+    },
+    {
+      "question": "Kontrollerimetodissa on @Valid @ModelAttribute Person person. Mihin BindingResult-parametri on sijoitettava?",
+      "options": [
+        "Mihin tahansa kohtaan parametrilistassa",
+        "Model-parametrin jälkeen, jos sellainen on",
+        "Metodin ensimmäiseksi parametriksi",
+        "Heti validoitavan Person-parametrin jälkeen"
+      ],
+      "correct": "Heti validoitavan Person-parametrin jälkeen",
+      "explanation": "BindingResult sisältää validointivirheet, ja sen on oltava heti validoitavan olion jälkeen. Jos hasErrors() on tosi, palautetaan lomakenäkymä.",
+      "source": "Palvelinohjelmointi, Osa 6 › Validointivirheiden käsittely"
+    },
+    {
+      "question": "Miksi validointivirheiden jälkeen palautetaan lomakenäkymä eikä tehdä uudelleenohjausta?",
+      "options": [
+        "Spring ei salli uudelleenohjausta POST-pyynnön jälkeen",
+        "Uudelleenohjaus tallentaisi virheellisen olion tietokantaan",
+        "Virheet ovat pyyntökohtaisia, ja uudelleenohjaus kadottaisi ne",
+        "Uudelleenohjaus tyhjentäisi käyttäjän session"
+      ],
+      "correct": "Virheet ovat pyyntökohtaisia, ja uudelleenohjaus kadottaisi ne",
+      "explanation": "BindingResultin virheet elävät vain saman pyynnön ajan. Uuden GET-pyynnön myötä ne katoaisivat, eikä käyttäjä näkisi virheviestejä.",
+      "source": "Palvelinohjelmointi, Osa 6 › Thymeleaf-lomakkeet ja BindingResult"
+    },
+    {
+      "question": "Mikä ero on @Controller- ja @RestController-annotaatioilla?",
+      "options": [
+        "@RestController sallii vain GET-pyynnöt",
+        "@RestController palauttaa aina Thymeleaf-näkymän",
+        "@Controller muuntaa paluuarvot JSON-muotoon automaattisesti",
+        "@RestController lisää jokaiseen metodiin @ResponseBody-annotaation ja mediatyypin application/json"
+      ],
+      "correct": "@RestController lisää jokaiseen metodiin @ResponseBody-annotaation ja mediatyypin application/json",
+      "explanation": "@RestController on kätevä REST-rajapinnoissa, koska paluuarvot muunnetaan automaattisesti JSONiksi.",
+      "source": "Palvelinohjelmointi, Osa 6 › RestController"
+    },
+    {
+      "question": "Kirjojen REST-rajapinnassa halutaan päivittää kirja, jonka tunnus on 3. Mikä pyyntö noudattaa materiaalin käytäntöä?",
+      "options": [
+        "PUT /books/3",
+        "GET /books/3/update",
+        "DELETE /books/3",
+        "POST /books/update?id=3"
+      ],
+      "correct": "PUT /books/3",
+      "explanation": "Päivitykseen käytetään PUT-metodia, ja osoitteissa käytetään substantiiveja (/books/{id}). DELETE poistaisi kirjan.",
+      "source": "Palvelinohjelmointi, Osa 6 › REST-rajapinnat web-sovelluksissa"
+    },
+    {
+      "question": "Mikä Richardsonin kypsyysmallin tasoista käyttää HTTP-verbejä ja kuvaavia statuskoodeja (esim. 201)?",
+      "options": [
+        "Taso 3",
+        "Taso 2",
+        "Taso 0",
+        "Taso 1"
+      ],
+      "correct": "Taso 2",
+      "explanation": "Taso 0 käyttää HTTP:tä pelkkänä väylänä, taso 1 tuo resurssit, taso 2 HTTP-verbit ja statuskoodit, ja taso 3 HATEOASin. Taso 3 ei ole automaattisesti parempi kuin taso 2.",
+      "source": "Palvelinohjelmointi, Osa 6 › REST-toteutuksen kypsyystasot"
+    },
+    {
+      "question": "Mitä @RequestBody-annotaatio tekee REST-kontrollerin metodiparametrissa?",
+      "options": [
+        "Validoi olion kentät",
+        "Lukee polkumuuttujan metodin parametriksi",
+        "Muuntaa palautetun olion JSON-muotoon",
+        "Muuntaa pyynnön rungon (esim. JSON) olioksi"
+      ],
+      "correct": "Muuntaa pyynnön rungon (esim. JSON) olioksi",
+      "explanation": "@RequestBody muuntaa pyynnön rungon olioksi ja @ResponseBody palautettavan olion JSONiksi. Polkumuuttuja on @PathVariable ja validointi @Valid.",
+      "source": "Palvelinohjelmointi, Osa 6 › REST-rajapinnat web-sovelluksissa"
+    },
+    {
+      "question": "Bootstrapin rivillä on solut col-6 ja col-3. Kuinka leveän solun voi vielä lisätä, jotta rivi täyttyy tasan?",
+      "options": [
+        "col-3",
+        "col-9",
+        "col-12",
+        "col-6"
+      ],
+      "correct": "col-3",
+      "explanation": "Bootstrapin rivillä on enintään 12 solua: 6 + 3 + 3 = 12.",
+      "source": "Palvelinohjelmointi, Osa 6 › Tyylien tuominen sivuille"
+    }
+  ]
+}

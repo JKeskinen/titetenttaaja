@@ -1,0 +1,414 @@
+{
+  "TITLE": "Palvelinohjelmointi Pak1 (Osat 1–3)",
+  "ORDER": 1,
+  "questions": [
+    {
+      "question": "Mitkä ovat kurssimateriaalin mukaan internetin kolme peruspilaria?",
+      "options": [
+        "HTML, CSS ja JavaScript",
+        "URI-osoitteet (ja DNS), HTTP-protokolla ja HTML",
+        "TCP, UDP ja IP",
+        "DNS, SMTP ja FTP"
+      ],
+      "correct": "URI-osoitteet (ja DNS), HTTP-protokolla ja HTML",
+      "explanation": "Materiaali nimeää peruspilareiksi osoitteet (URI/DNS), HTTP:n ja HTML:n. TCP/IP mainitaan verkkoliikenteen protokollina, mutta ne eivät ole kolmen peruspilarin listassa.",
+      "source": "Palvelinohjelmointi, Osa 1 › 1. Internetin perusosat"
+    },
+    {
+      "question": "Mitkä ovat HTTP:n ja HTTPS:n oletusportit?",
+      "options": [
+        "HTTP 80 ja HTTPS 8443",
+        "HTTP 80 ja HTTPS 443",
+        "HTTP 443 ja HTTPS 80",
+        "HTTP 8080 ja HTTPS 443"
+      ],
+      "correct": "HTTP 80 ja HTTPS 443",
+      "explanation": "Jos porttia ei anneta osoitteessa, HTTP käyttää porttia 80 ja HTTPS porttia 443. Portti 8080 on yleinen kehityspalvelimen portti, mutta ei HTTP:n oletus.",
+      "source": "Palvelinohjelmointi, Osa 1 › URI ja DNS"
+    },
+    {
+      "question": "Miksi HTTP/1.1-pyynnössä on oltava Host-otsake?",
+      "options": [
+        "Selain tarvitsee sen evästeiden lähettämiseen palvelimelle",
+        "DNS-nimipalvelu ei pysty muuntamaan osoitetta ilman Host-otsaketta",
+        "Palvelin tarvitsee sen selvittääkseen asiakkaan IP-osoitteen vastausta varten",
+        "Samassa IP-osoitteessa voi toimia useita (virtuaali)palvelimia, joten polku ei yksin kerro oikeaa palvelinta"
+      ],
+      "correct": "Samassa IP-osoitteessa voi toimia useita (virtuaali)palvelimia, joten polku ei yksin kerro oikeaa palvelinta",
+      "explanation": "Virtuaalipalvelintekniikan vuoksi samassa IP-osoitteessa voi olla monta palvelinta, ja Host-otsake kertoo, mistä niistä resurssia haetaan. DNS-muunnos tehdään jo ennen HTTP-pyyntöä.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-viestin rakenne: kysely"
+    },
+    {
+      "question": "Palvelin vastaa statuskoodilla, joka alkaa numerolla 5 (esim. 500). Mitä koodi kertoo?",
+      "options": [
+        "Asiakkaalta tarvitaan lisätoimia, esim. uudelleenohjaus",
+        "Virhe tapahtui palvelimella",
+        "Asiakkaan lähettämässä pyynnössä oli virhe",
+        "Pyyntö onnistui, mutta vastauksessa ei ole runkoa"
+      ],
+      "correct": "Virhe tapahtui palvelimella",
+      "explanation": "5xx-koodit tarkoittavat virhettä palvelimella. Virhe pyynnössä on 4xx (esim. 404) ja lisätoimia vaativat koodit ovat 3xx (esim. 301, 304).",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-statuskoodit"
+    },
+    {
+      "question": "Mikä väite GET- ja POST-pyynnöistä pitää paikkansa?",
+      "options": [
+        "POST-pyynnön parametrit lähetetään pyynnön rungossa",
+        "GET-pyynnön parametrit lähetetään pyynnön rungossa",
+        "GET-pyyntöä käytetään ensisijaisesti tiedon lähettämiseen palvelimelle",
+        "POST-pyynnöllä ei voi lähettää multimediaa, kuten kuvia"
+      ],
+      "correct": "POST-pyynnön parametrit lähetetään pyynnön rungossa",
+      "explanation": "POSTissa parametrit ovat rungossa, ja niiden tyyppi ja koko kerrotaan Content-Type- ja Content-Length-otsakkeissa. GETissä parametrit ovat osoitteessa, ja GETiä käytetään tiedon hakemiseen.",
+      "source": "Palvelinohjelmointi, Osa 1 › HTTP-protokollan pyyntötavat"
+    },
+    {
+      "question": "Mitä HTTP:n HEAD-pyyntö tekee?",
+      "options": [
+        "Lähettää palvelimelle tietoa pyynnön rungossa",
+        "Pyytää palvelinta poistamaan resurssin",
+        "Kysyy resurssiin liittyviä vaihtoehtoja",
+        "Hakee resurssin otsaketiedot ilman itse resurssia"
+      ],
+      "correct": "Hakee resurssin otsaketiedot ilman itse resurssia",
+      "explanation": "HEAD palauttaa vain otsakkeet. Poistaminen on DELETE, vaihtoehtojen kysely OPTIONS ja tiedon lähetys rungossa POST.",
+      "source": "Palvelinohjelmointi, Osa 1 › Muita pyyntötyyppejä"
+    },
+    {
+      "question": "Mitä tarkoittaa, että Javan ServerSocket-luokan accept()-metodi on blokkaava?",
+      "options": [
+        "Metodi palauttaa heti null-arvon, jos yhteyttä ei ole vielä otettu",
+        "Metodi hylkää kaikki yhteydet, kunnes palvelin on käynnistetty kokonaan",
+        "Suoritus pysähtyy odottamaan, kunnes palvelimeen otetaan yhteys, ja metodi palauttaa sitten Socket-olion",
+        "Metodi sulkee edellisen yhteyden ennen kuin uusi hyväksytään"
+      ],
+      "correct": "Suoritus pysähtyy odottamaan, kunnes palvelimeen otetaan yhteys, ja metodi palauttaa sitten Socket-olion",
+      "explanation": "Blokkaava metodi pysäyttää ohjelman suorituksen, kunnes asiakas ottaa yhteyttä. Siksi oikeat palvelimet ovat säikeistettyjä.",
+      "source": "Palvelinohjelmointi, Osa 1 › Palvelimen toiminta Java-kielellä"
+    },
+    {
+      "question": "Mitä Inversion of Control tarkoittaa Springin yhteydessä?",
+      "options": [
+        "Olio luo itse kaikki tarvitsemansa riippuvuudet konstruktorissaan",
+        "Ohjelman metodit suoritetaan käänteisessä järjestyksessä",
+        "Kontrolleri kutsuu tietokantaa suoraan ilman repositorya",
+        "Vastuu ohjelman osien luomisesta ja niiden välisestä kommunikaatiosta siirretään sovelluskehykselle"
+      ],
+      "correct": "Vastuu ohjelman osien luomisesta ja niiden välisestä kommunikaatiosta siirretään sovelluskehykselle",
+      "explanation": "IoC:ssä ohjelmoija kirjoittaa luokat, mutta Spring luo niistä oliot ja hallitsee suoritusta. Olion itse luomat riippuvuudet ovat juuri sitä, mistä IoC ja DI pyrkivät eroon.",
+      "source": "Palvelinohjelmointi, Osa 1 › 3. Inversion of Control ja Dependency Injection"
+    },
+    {
+      "question": "Mitä Dependency Injection tarkoittaa?",
+      "options": [
+        "Oliolle annetaan sen tarvitsemat riippuvuudet ulkopuolelta, esim. konstruktorin parametrina",
+        "Luokat perivät riippuvuutensa yhteisestä yliluokasta",
+        "Olio luo tarvitsemansa riippuvuudet new-komennolla",
+        "Maven lataa projektin riippuvuudet käännösvaiheessa"
+      ],
+      "correct": "Oliolle annetaan sen tarvitsemat riippuvuudet ulkopuolelta, esim. konstruktorin parametrina",
+      "explanation": "DI:ssä riippuvuudet injektoidaan oliolle konstruktorin tai setterin kautta. Mavenin riippuvuudet ovat kirjastoja, eivät olioiden välisiä riippuvuuksia.",
+      "source": "Palvelinohjelmointi, Osa 1 › 3. Inversion of Control ja Dependency Injection"
+    },
+    {
+      "question": "Kontrollerimetodi lukee kokonaislukuparametrin @RequestParam-annotaatiolla. Miksi parametrin tyypiksi kannattaa valita Integer eikä int?",
+      "options": [
+        "Integer-tyyppi käsitellään nopeammin kuin int",
+        "Integer voi saada arvon null, int ei voi, joten puuttuva arvo ei aiheuta kryptistä virhettä",
+        "Spring ei pysty muuntamaan pyynnön parametreja int-tyyppisiksi",
+        "int-tyyppiset parametrit lähetetään aina pyynnön rungossa"
+      ],
+      "correct": "Integer voi saada arvon null, int ei voi, joten puuttuva arvo ei aiheuta kryptistä virhettä",
+      "explanation": "Materiaalin mukaan Integer valitaan, koska se voi olla null. int ei voi olla null, mikä voisi johtaa kryptiseen virheviestiin.",
+      "source": "Palvelinohjelmointi, Osa 1 › Pyynnön parametrit"
+    },
+    {
+      "question": "Mitä @ResponseBody-annotaatio tekee kontrollerimetodissa?",
+      "options": [
+        "Palauttaa metodin paluuarvon vastauksena sellaisenaan",
+        "Etsii paluuarvon nimisen HTML-templaten ja käsittelee sen",
+        "Lukee pyynnön parametrin metodin parametriksi",
+        "Ohjaa selaimen paluuarvon osoittamaan osoitteeseen"
+      ],
+      "correct": "Palauttaa metodin paluuarvon vastauksena sellaisenaan",
+      "explanation": "@ResponseBody palauttaa arvon suoraan vastaukseen. Ilman sitä Spring etsii templaten, redirect: ohjaa uudelleen ja parametrin lukeminen on @RequestParam.",
+      "source": "Palvelinohjelmointi, Osa 1 › Ensimmäinen palvelinohjelmisto"
+    },
+    {
+      "question": "Kontrollerimetodi palauttaa merkkijonon \"index\", eikä siinä ole @ResponseBody-annotaatiota. Mitä tapahtuu?",
+      "options": [
+        "Spring palauttaa tiedoston public/index.html käsittelemättä",
+        "Käyttäjälle palautetaan pelkkä merkkijono \"index\"",
+        "Spring etsii tiedoston templates/index.html ja antaa sen Thymeleafin käsiteltäväksi",
+        "Selain ohjataan osoitteeseen /index uudella GET-pyynnöllä"
+      ],
+      "correct": "Spring etsii tiedoston templates/index.html ja antaa sen Thymeleafin käsiteltäväksi",
+      "explanation": "Ilman @ResponseBody-annotaatiota paluuarvo tulkitaan näkymän nimeksi. Annotaation kanssa käyttäjä saisi merkkijonon \"index\".",
+      "source": "Palvelinohjelmointi, Osa 2 › 1. Näkymät ja data"
+    },
+    {
+      "question": "Kontrolleri lisää malliin listan: model.addAttribute(\"tehtavat\", lista). Mikä Thymeleaf-määritys käy listan läpi oikein?",
+      "options": [
+        "th:each=\"t : tehtavat\"",
+        "th:text=\"t : ${tehtavat}\"",
+        "th:each=\"${t} : tehtavat\"",
+        "th:each=\"t : ${tehtavat}\""
+      ],
+      "correct": "th:each=\"t : ${tehtavat}\"",
+      "explanation": "Kokoelma luetaan mallista ${...}-merkinnällä. Materiaalin klassinen virhe on th:each=\"alkio : lista\", jossa kokoelma annetaan pelkkänä merkkijonona.",
+      "source": "Palvelinohjelmointi, Osa 2 › Kokoelmien näyttäminen"
+    },
+    {
+      "question": "Mitä Lombokin @Data-annotaatio luo luokalle?",
+      "options": [
+        "Getterit, setterit sekä equals-, hashCode- ja toString-metodit",
+        "Entiteetin pääavaimen ja sen generoinnin",
+        "Pelkän parametrittoman konstruktorin",
+        "Kaikki attribuutit sisältävän konstruktorin"
+      ],
+      "correct": "Getterit, setterit sekä equals-, hashCode- ja toString-metodit",
+      "explanation": "@Data luo getterit, setterit, equals, hashCode ja toString. Parametriton konstruktori tulee @NoArgsConstructor- ja täysi konstruktori @AllArgsConstructor-annotaatiosta.",
+      "source": "Palvelinohjelmointi, Osa 2 › Lombok-projekti"
+    },
+    {
+      "question": "Miksi lomakkeiden käsittelyssä käytetään POST/Redirect/GET-mallia?",
+      "options": [
+        "Se estää lomakkeen uudelleenlähetyksen esimerkiksi sivun päivityksessä (F5)",
+        "Se salaa lomakkeen tiedot ennen niiden lähettämistä",
+        "Se nopeuttaa POST-pyynnön käsittelyä palvelimella",
+        "Se mahdollistaa tiedostojen lähettämisen lomakkeella"
+      ],
+      "correct": "Se estää lomakkeen uudelleenlähetyksen esimerkiksi sivun päivityksessä (F5)",
+      "explanation": "POSTin jälkeen palautetaan uudelleenohjaus, ja selain tekee GET-pyynnön. Näin päivitys ei lähetä lomaketta uudestaan, ja toisteisuus vähenee.",
+      "source": "Palvelinohjelmointi, Osa 2 › Post/Redirect/Get"
+    },
+    {
+      "question": "@PostMapping-metodi on tallentanut lomakkeen tiedot. Miten se toteuttaa POST/Redirect/GET-mallin?",
+      "options": [
+        "return \"/\"; ja metodiin @ResponseBody",
+        "model.addAttribute(\"redirect\", \"/\"); return \"index\";",
+        "return \"redirect:/\";",
+        "return \"index\";"
+      ],
+      "correct": "return \"redirect:/\";",
+      "explanation": "Springissä uudelleenohjaus tehdään palauttamalla \"redirect:/polku\". \"index\" näyttäisi sivun suoraan POST-vastauksena, jolloin F5 lähettäisi lomakkeen uudelleen.",
+      "source": "Palvelinohjelmointi, Osa 2 › Post/Redirect/Get"
+    },
+    {
+      "question": "Mikä on JPA:n ja Hibernaten suhde?",
+      "options": [
+        "JPA on standardi, ja Hibernate on yksi sen toteutus",
+        "JPA on tietokannanhallintajärjestelmä samaan tapaan kuin H2",
+        "Hibernate on standardi, ja JPA on yksi sen toteutus",
+        "Hibernate on Springin oma tiedostopohjainen tietokanta"
+      ],
+      "correct": "JPA on standardi, ja Hibernate on yksi sen toteutus",
+      "explanation": "JPA (Java Persistence API) on standardi olioiden tallentamiseen relaatiotietokantoihin, ja Hibernate toteuttaa sen. H2 on tietokanta.",
+      "source": "Palvelinohjelmointi, Osa 2 › 3. Tietokantojen käsittely ohjelmallisesti"
+    },
+    {
+      "question": "Mitä tyyppiparametrit tarkoittavat määrittelyssä interface HenkiloRepository extends JpaRepository<Henkilo, Long>?",
+      "options": [
+        "Henkilo on entiteettiluokka ja Long hakumetodien palauttaman listan tyyppi",
+        "Henkilo on entiteettiluokka ja Long sen pääavaimen tyyppi",
+        "Henkilo on pääavaimen tyyppi ja Long entiteettiluokka",
+        "Henkilo on tietokantataulun nimi ja Long rivien enimmäismäärä"
+      ],
+      "correct": "Henkilo on entiteettiluokka ja Long sen pääavaimen tyyppi",
+      "explanation": "Ensimmäinen tyyppiparametri on tietokantataulua kuvaava luokka ja toinen pääavaimen tyyppi.",
+      "source": "Palvelinohjelmointi, Osa 2 › Rajapinta tietokannan käsittelyyn"
+    },
+    {
+      "question": "Mitä annotaatio @GeneratedValue(strategy = GenerationType.AUTO) tekee entiteetissä?",
+      "options": [
+        "Merkitsee luokan tietokantaan tallennettavaksi entiteetiksi",
+        "Luo tietokantatauluun liitostaulun automaattisesti",
+        "Antaa tietokannalle vastuun pääavaimen arvojen luomisesta",
+        "Luo luokalle automaattisesti getterit ja setterit"
+      ],
+      "correct": "Antaa tietokannalle vastuun pääavaimen arvojen luomisesta",
+      "explanation": "@GeneratedValue koskee pääavaimen arvojen generointia. Entiteetiksi merkitseminen on @Entity ja getterit tulevat esim. Lombokista.",
+      "source": "Palvelinohjelmointi, Osa 2 › Luokan määrittely tallennettavaksi"
+    },
+    {
+      "question": "Osoitteen /henkilot/5 käsittelevän metodin pitää saada luku 5 parametrikseen. Mikä määrittely toimii?",
+      "options": [
+        "@GetMapping(\"/henkilot/id\") ja parametri @PathVariable Long id",
+        "@GetMapping(\"/henkilot?id\") ja parametri @PathVariable Long id",
+        "@GetMapping(\"/henkilot/{id}\") ja parametri @RequestParam Long id",
+        "@GetMapping(\"/henkilot/{id}\") ja parametri @PathVariable Long id"
+      ],
+      "correct": "@GetMapping(\"/henkilot/{id}\") ja parametri @PathVariable Long id",
+      "explanation": "Polkumuuttuja merkitään aaltosulkeilla, ja se luetaan @PathVariable-annotaatiolla. @RequestParam lukee kyselyparametreja (?id=5), ei polun osia.",
+      "source": "Palvelinohjelmointi, Osa 2 › 4. Polkumuuttujat"
+    },
+    {
+      "question": "Miksi lomakkeessa kannattaa käyttää th:action=\"@{/}\" eikä action=\"/\"?",
+      "options": [
+        "action=\"/\" ei ole sallittu HTML-lomakkeessa",
+        "th:action lähettää lomakkeen aina POST-pyyntönä",
+        "Thymeleaf muodostaa polun sovelluksen sijainnin perusteella, joten se toimii myös, jos sovellus ei ole palvelimen juuressa",
+        "th:action salaa lomakkeen tiedot ennen lähetystä"
+      ],
+      "correct": "Thymeleaf muodostaa polun sovelluksen sijainnin perusteella, joten se toimii myös, jos sovellus ei ole palvelimen juuressa",
+      "explanation": "Jos sovellus on esim. polussa /sovellus2/, @{/} ohjaa lomakkeen sinne eikä palvelimen juureen. Pyyntötyyppi määritellään method-attribuutilla.",
+      "source": "Palvelinohjelmointi, Osa 2 › 2. Tiedon lähettäminen palvelimelle"
+    },
+    {
+      "question": "Tili-luokassa on @ManyToMany(mappedBy = \"tilit\") List<Henkilo> omistajat, ja Henkilo-luokassa List<Tili> tilit. Millä koodilla henkilön ja tilin välinen yhteys tallentuu tietokantaan?",
+      "options": [
+        "t.getOmistajat().add(h); henkiloRepository.save(h);",
+        "tiliRepository.save(t); henkiloRepository.save(h);",
+        "t.getOmistajat().add(h); tiliRepository.save(t);",
+        "h.getTilit().add(t); henkiloRepository.save(h);"
+      ],
+      "correct": "h.getTilit().add(t); henkiloRepository.save(h);",
+      "explanation": "Yhteyden omistaa mappedBy-määreen nimeämä muuttuja eli Henkilo.tilit. Lisäys tilin omistajat-listaan ei näy tietokannassa.",
+      "source": "Palvelinohjelmointi, Osa 3 › Monesta moneen -yhteyden lisääminen"
+    },
+    {
+      "question": "Milloin mappedBy-määrettä tarvitaan yhteyden määrittelyssä?",
+      "options": [
+        "Vain kaksisuuntaisissa yhteyksissä",
+        "Molempiin päätyihin jokaisessa @ManyToMany-yhteydessä",
+        "Aina, kun käytetään @OneToMany-annotaatiota",
+        "Vain yksisuuntaisissa yhteyksissä"
+      ],
+      "correct": "Vain kaksisuuntaisissa yhteyksissä",
+      "explanation": "mappedBy asetetaan vain toiseen päätyyn, ja sitä tarvitaan vain, kun yhteys on kaksisuuntainen.",
+      "source": "Palvelinohjelmointi, Osa 3 › Yhteydet ja osallistumisrajoitteet (MappedBy)"
+    },
+    {
+      "question": "Miksi pankkijärjestelmän tilin saldo tallennetaan BigDecimal-tyyppisenä eikä esim. double-tyyppisenä?",
+      "options": [
+        "BigDecimal vie tietokannassa vähemmän tilaa",
+        "BigDecimal-arvoja ei voi muuttaa, joten saldoa ei voi muokata vahingossa",
+        "H2 ei tue double-tyyppisiä sarakkeita",
+        "Liukuluvut ovat epätarkkoja"
+      ],
+      "correct": "Liukuluvut ovat epätarkkoja",
+      "explanation": "Materiaalin perustelu on liukulukujen epätarkkuus. H2:ssa vastaava tyyppi on DECIMAL.",
+      "source": "Palvelinohjelmointi, Osa 3 › Pankkijärjestelmä"
+    },
+    {
+      "question": "Mikä on tietokantatransaktio?",
+      "options": [
+        "Kahden taulun välinen liitostaulu, joka luodaan automaattisesti",
+        "Yksittäinen SQL-kysely, joka palauttaa enintään yhden rivin",
+        "Yksi tai useampi operaatio, joka suoritetaan kokonaisuutena: jos yksikin epäonnistuu, kaikki perutaan",
+        "Tietokannan varmuuskopio, joka otetaan ennen jokaista muutosta"
+      ],
+      "correct": "Yksi tai useampi operaatio, joka suoritetaan kokonaisuutena: jos yksikin epäonnistuu, kaikki perutaan",
+      "explanation": "Transaktiossa operaatiot onnistuvat kokonaisuutena tai tietokanta palautetaan alkutilaan.",
+      "source": "Palvelinohjelmointi, Osa 3 › 2. Tietokantatransaktiot"
+    },
+    {
+      "question": "Tilisiirtometodi on merkitty @Transactional-annotaatiolla. Rahat on jo otettu tililtä A, mutta ennen kuin ne lisätään tilille B, tapahtuu poikkeus. Mitä tapahtuu?",
+      "options": [
+        "Tilin A muutos jää voimaan, mutta tilin B muutos perutaan",
+        "Koko siirto perutaan, ja molempien tilien saldot jäävät ennalleen",
+        "Rahat katoavat, koska tilin A muutos on jo tallennettu",
+        "Spring yrittää automaattisesti lisätä rahat tilille B uudelleen"
+      ],
+      "correct": "Koko siirto perutaan, ja molempien tilien saldot jäävät ennalleen",
+      "explanation": "Ilman transaktiota rahaa katoaisi. @Transactional suorittaa operaatiot kokonaisuutena, joten poikkeus perii koko siirron.",
+      "source": "Palvelinohjelmointi, Osa 3 › 2. Tietokantatransaktiot"
+    },
+    {
+      "question": "Mitä tapahtuu metodin lopussa, kun se on merkitty @Transactional(readOnly = true)?",
+      "options": [
+        "Kaikki muutokset tallennetaan automaattisesti tietokantaan",
+        "Transaktio perutaan (rollback), eikä muutoksia viedä tietokantaan",
+        "Metodi heittää poikkeuksen, jos se lukee tietokantaa",
+        "Tietokanta lukitaan muilta käyttäjiltä metodin ajaksi"
+      ],
+      "correct": "Transaktio perutaan (rollback), eikä muutoksia viedä tietokantaan",
+      "explanation": "readOnly = true tarkoittaa, että metodin lopussa tehdään rollback.",
+      "source": "Palvelinohjelmointi, Osa 3 › Vain lukemiseen tarkoitetut transaktiot"
+    },
+    {
+      "question": "Miksi @Transactional-metodissa tietokannasta haetun entiteetin muutosten jälkeen ei tarvitse kutsua save-metodia?",
+      "options": [
+        "Repository tallentaa kaikki oliot vasta sovelluksen sammuessa",
+        "@Transactional kutsuu save-metodia jokaisen rivin jälkeen",
+        "Transaktion sisällä ladatuista entiteeteistä pidetään kirjaa, ja muutokset tallennetaan automaattisesti",
+        "Muutoksia ei tallenneta ollenkaan, joten save-kutsu olisi turha"
+      ],
+      "correct": "Transaktion sisällä ladatuista entiteeteistä pidetään kirjaa, ja muutokset tallennetaan automaattisesti",
+      "explanation": "Transaktion sisällä ladattujen entiteettien muutokset viedään tietokantaan automaattisesti metodin suorituksen jälkeen.",
+      "source": "Palvelinohjelmointi, Osa 3 › Transaktiot ja entiteettien automaattinen hallinta"
+    },
+    {
+      "question": "Sivu listaa 50 tiliä ja näyttää jokaisen tilin omistajien lukumäärän. Omistajat haetaan erikseen jokaiselle tilille. Montako kyselyä tietokantaan tehdään?",
+      "options": [
+        "1",
+        "50",
+        "51",
+        "2"
+      ],
+      "correct": "51",
+      "explanation": "Tämä on N+1-ongelma: yksi kysely hakee N=50 tiliä ja lisäksi tehdään yksi kysely jokaista tiliä kohden.",
+      "source": "Palvelinohjelmointi, Osa 3 › 3. N+1 kyselyn ongelma"
+    },
+    {
+      "question": "Millä asetuksella N+1-ongelman voi tunnistaa sovelluksen lokista?",
+      "options": [
+        "@EntityGraph(attributePaths = {\"omistajat\"}) kontrollerissa",
+        "@Transactional(readOnly = true) repository-rajapinnassa",
+        "spring.thymeleaf.cache=false tiedostossa application.properties",
+        "spring.jpa.show-sql=true tiedostossa application.properties"
+      ],
+      "correct": "spring.jpa.show-sql=true tiedostossa application.properties",
+      "explanation": "show-sql tulostaa SQL-kyselyt lokiin, jolloin kyselyjen määrän näkee. @EntityGraph on yksi ongelman ratkaisuista, ei tunnistuskeino.",
+      "source": "Palvelinohjelmointi, Osa 3 › 3. N+1 kyselyn ongelma"
+    },
+    {
+      "question": "Mitä @EntityGraph(attributePaths = {\"omistajat\"}) tekee repository-metodissa?",
+      "options": [
+        "Hakee tilien omistajat samalla kyselyllä tilien kanssa",
+        "Poistaa omistajat tuloksesta, jotta kysely nopeutuu",
+        "Lisää tiliin erillisen sarakkeen omistajien lukumäärälle",
+        "Hakee omistajat vasta, kun niitä tarvitaan (laiska haku)"
+      ],
+      "correct": "Hakee tilien omistajat samalla kyselyllä tilien kanssa",
+      "explanation": "EntityGraph hakee viitatut tiedot samassa kyselyssä (left outer join), mikä ratkaisee N+1-ongelman. Erillinen lukumääräsarake on denormalisointia.",
+      "source": "Palvelinohjelmointi, Osa 3 › EntityGraph"
+    },
+    {
+      "question": "Mitä SQL-kyselyä vastaa KonttoriRepositoryn metodi findByOsoiteAndPankki(String osoite, Pankki pankki)?",
+      "options": [
+        "SELECT * FROM Pankki WHERE osoite = ? AND id = ?",
+        "SELECT * FROM Konttori WHERE osoite = ? AND pankki_id = ?",
+        "SELECT osoite, pankki_id FROM Konttori ORDER BY osoite",
+        "SELECT * FROM Konttori WHERE osoite = ? OR pankki_id = ?"
+      ],
+      "correct": "SELECT * FROM Konttori WHERE osoite = ? AND pankki_id = ?",
+      "explanation": "Spring Data JPA muodostaa kyselyn metodin nimestä: findBy + attribuutit, ja And yhdistää ehdot AND-operaattorilla.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Kriteerien lisääminen"
+    },
+    {
+      "question": "Mitä PageRequest.of(0, 10, Sort.by(\"nimi\").descending()) tarkoittaa findAll-metodille annettuna?",
+      "options": [
+        "Kymmenes sivu, jolla on yksi tulos nimen mukaan",
+        "Ensimmäinen sivu, 10 tulosta, järjestettynä nimen mukaan laskevasti",
+        "Ensimmäinen sivu, 10 tulosta, järjestettynä nimen mukaan nousevasti",
+        "Tulokset 0–10 järjestettynä nimen mukaan nousevasti"
+      ],
+      "correct": "Ensimmäinen sivu, 10 tulosta, järjestettynä nimen mukaan laskevasti",
+      "explanation": "Ensimmäinen parametri on sivun numero (0 = ensimmäinen), toinen sivun koko, ja descending() kääntää järjestyksen laskevaksi.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Tulosten rajaaminen ja järjestäminen"
+    },
+    {
+      "question": "Miksi tulosten rajaus ja järjestäminen kannattaa tehdä tietokannassa eikä sovelluksessa?",
+      "options": [
+        "Tietokannat on tehty tähän, eikä kaikkea dataa tarvitse kopioida sovellukseen",
+        "Java ei pysty järjestämään listoja ilman tietokantaa",
+        "Spring estää listojen käsittelyn kontrollerissa",
+        "Sovelluksessa järjestetty data ei tallennu tietokantaan"
+      ],
+      "correct": "Tietokannat on tehty tähän, eikä kaikkea dataa tarvitse kopioida sovellukseen",
+      "explanation": "Muuten sovellus tekee työtä, johon tietokannat on tarkoitettu, ja datan siirtäminen vie turhaan aikaa ja resursseja.",
+      "source": "Palvelinohjelmointi, Osa 3 › 4. Tulosten rajaaminen ja järjestäminen"
+    }
+  ]
+}
