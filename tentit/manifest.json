@@ -154,10 +154,24 @@
     "order": 999
   },
   {
+    "id": "reaaliaikajarjestelma-perus",
+    "title": "Reaaliaikajärjestelmät – Peruskysymykset",
+    "file": "reaaliaikajarjestelma_perus.json",
+    "category": "Reaaliaikajärjestelmät",
+    "order": 0
+  },
+  {
     "id": "reaaliaikajarjestelma",
     "title": "Reaaliaikajärjestelmät – FreeRTOS",
     "file": "reaaliaikajarjestelma.json",
     "category": "Reaaliaikajärjestelmät",
     "order": 1
+  },
+  {
+    "id": "reaaliaikajarjestelma-soveltava",
+    "title": "Reaaliaikajärjestelmät – Soveltavat kysymykset",
+    "file": "reaaliaikajarjestelma_soveltava.json",
+    "category": "Reaaliaikajärjestelmät",
+    "order": 2
   }
 ]

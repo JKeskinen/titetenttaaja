@@ -1,0 +1,434 @@
+{
+  "TITLE": "Reaaliaikajärjestelmät – Peruskysymykset",
+  "ORDER": 0,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Mitä kurssimateriaalin mukaan reaaliaikaisuus FreeRTOSissa tarkoittaa?",
+      "options": [
+        "Koodi suoritetaan aina mahdollisimman nopeasti",
+        "Käyttöjärjestelmä suorittaa taskeja niiden prioriteettien mukaan",
+        "Ohjelma lukee kellonajan reaaliaikakellosta",
+        "Kaikki taskit valmistuvat täsmälleen samaan aikaan"
+      ],
+      "correct": "Käyttöjärjestelmä suorittaa taskeja niiden prioriteettien mukaan",
+      "multiCorrect": false,
+      "explanation": "Materiaali korostaa, että käyttöjärjestelmä suorittaa taskeja prioriteettien mukaan ja että reaaliaikaisuus ei tarkoita hyvää suorituskykyä. Tärkeää on ennustettavuus, ei nopeus.",
+      "source": "Reaaliaikajärjestelmät, Moodle › FreeRTOS › Miksi käyttää FreeRTOS"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi FreeRTOS sopii hyvin pienille mikrokontrollereille, kuten ESP32:lle?",
+      "options": [
+        "Se tarvitsee alleen Linux-käyttöjärjestelmän",
+        "Se toimii vain ESP32-piirillä",
+        "Se on kooltaan hyvin pieni, minimissään muutama C-tiedosto",
+        "Se sisältää valmiin graafisen käyttöliittymän"
+      ],
+      "correct": "Se on kooltaan hyvin pieni, minimissään muutama C-tiedosto",
+      "multiCorrect": false,
+      "explanation": "FreeRTOS on ilmainen ja hyvin pieni käyttöjärjestelmä (minimissään 3 C-tiedostoa), ja se tukee monia ympäristöjä. Se ei siis ole sidottu ESP32:een eikä tarvitse Linuxia.",
+      "source": "Reaaliaikajärjestelmät, Moodle › FreeRTOS › Miksi käyttää FreeRTOS"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä hyötyä on siitä, että ohjelma jaetaan käyttöjärjestelmän avulla erillisiin osiin (taskeihin)?",
+      "options": [
+        "Tiimityö, testaaminen ja koodin uudelleenkäyttö helpottuvat",
+        "Ohjelma ei tarvitse enää lainkaan RAM-muistia",
+        "Prosessorin kellotaajuus kasvaa",
+        "Ohjelmaan ei voi enää syntyä virheitä"
+      ],
+      "correct": "Tiimityö, testaaminen ja koodin uudelleenkäyttö helpottuvat",
+      "multiCorrect": false,
+      "explanation": "Materiaalin mukaan käyttöjärjestelmän avulla kehitys koostuu moduuleista, mikä helpottaa tiimityötä, testaamista ja uudelleenkäyttöä. Prosessori ei nopeudu, ja jokainen taski tarvitsee oman pinonsa muistista.",
+      "source": "Reaaliaikajärjestelmät, Moodle › FreeRTOS › Miksi käyttää FreeRTOS"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on taski (task) FreeRTOSissa?",
+      "options": [
+        "Laitteiston lähettämä keskeytys",
+        "Flash-muistiin tallennettu asetustiedosto",
+        "Globaali muuttuja, joka säilyttää ohjelman tilan",
+        "Oma funktionsa, jolla on oma pino ja prioriteetti ja jota skeduleri vuorottaa"
+      ],
+      "correct": "Oma funktionsa, jolla on oma pino ja prioriteetti ja jota skeduleri vuorottaa",
+      "multiCorrect": false,
+      "explanation": "Taski on funktio, joka ajetaan ikään kuin omana ohjelmanaan. Sillä on oma pino ja prioriteetti, ja skeduleri päättää, milloin se saa prosessorin. Keskeytys (ISR) on eri asia: sen käynnistää laitteisto.",
+      "source": "Reaaliaikajärjestelmät, Moodle › FreeRTOS › yhden taskin esimerkki"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on skedulerin (scheduler) tehtävä?",
+      "options": [
+        "Kääntää C-koodin konekieleksi",
+        "Päättää, mikä taski saa prosessorin käyttöönsä seuraavaksi",
+        "Varaa muistin muuttujille käännöksen aikana",
+        "Lukee sarjaportista tulevat merkit"
+      ],
+      "correct": "Päättää, mikä taski saa prosessorin käyttöönsä seuraavaksi",
+      "multiCorrect": false,
+      "explanation": "Skeduleri on käyttöjärjestelmän osa, joka valitsee ajettavan taskin prioriteettien ja tilojen perusteella. Kääntäminen tapahtuu jo ennen ohjelman ajoa, eikä skeduleri liity siihen.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Yleinen › Eri Scheduler tyypit"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kurssin skedulointikuvassa aika on jaettu tikkeihin. Mitä käyttöjärjestelmä (OS-rivi) tekee jokaisen tikin alussa?",
+      "options": [
+        "Käynnistää mikrokontrollerin uudelleen",
+        "Poistaa kaikki valmiiksi ehtineet taskit",
+        "Tarkistaa, mikä Ready-tilassa olevista taskeista ajetaan seuraavaksi",
+        "Tyhjentää kaikki viestijonot"
+      ],
+      "correct": "Tarkistaa, mikä Ready-tilassa olevista taskeista ajetaan seuraavaksi",
+      "multiCorrect": false,
+      "explanation": "Tikki on säännöllinen ajastinkeskeytys. Jokaisella tikillä skeduleri ajetaan hetkeksi, ja se valitsee ajettavan taskin (kuvassa OS-rivin lyhyet palkit). Taskeja ei poisteta eikä jonoja tyhjennetä tikin takia.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Yleinen › Eri Scheduler tyypit (skedulointikuva)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski on juuri luotu xTaskCreate-kutsulla. Mihin tilaan se menee ensin kurssin tilakaavion mukaan?",
+      "options": [
+        "Ready",
+        "Running",
+        "Blocked",
+        "Suspended"
+      ],
+      "correct": "Ready",
+      "multiCorrect": false,
+      "explanation": "Tilakaaviossa nuoli \"Task Creation\" vie Ready-tilaan. Sieltä skeduleri ottaa taskin ajoon (Running), kun on sen vuoro.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Taskin tilat (tilakaavio)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taski odottaa Blocked-tilassa viestiä jonosta. Viesti saapuu. Mihin tilaan taski siirtyy kurssin tilakaavion mukaan?",
+      "options": [
+        "Suspended-tilaan, kunnes joku kutsuu vTaskResume",
+        "Ready-tilaan, josta skeduleri ottaa sen ajoon vuorollaan",
+        "Deleted-tilaan, koska odotus päättyi",
+        "Blocked-tilaan, koska se odottaa seuraavaa viestiä"
+      ],
+      "correct": "Ready-tilaan, josta skeduleri ottaa sen ajoon vuorollaan",
+      "multiCorrect": false,
+      "explanation": "Tilakaaviossa tapahtuma (Event) vie Blocked-tilasta Ready-tilaan. Taski pääsee ajoon heti vain, jos sillä on korkein prioriteetti Ready-taskeista.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Taskin tilat (tilakaavio)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Missä tilassa taski on, kun se voisi jatkaa suoritusta, mutta korkeamman prioriteetin taski on juuri ajossa?",
+      "options": [
+        "Blocked",
+        "Suspended",
+        "Ready",
+        "Deleted"
+      ],
+      "correct": "Ready",
+      "multiCorrect": false,
+      "explanation": "Ready tarkoittaa, että taski on valmis suoritettavaksi mutta odottaa vuoroaan. Blocked-tilassa taski odottaa aikaa tai tapahtumaa, eikä se voisi jatkaa, vaikka prosessori vapautuisi.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Taskin tilat"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä luku 1 tarkoittaa tässä kurssin esimerkin kutsussa?",
+      "code": "BaseType_t result = xTaskCreate(\n    blinkLED,      // Task function\n    \"BlinkTask\",   // Task name\n    2048,          // Stack size in bytes\n    &blinkDelay,   // Task parameter\n    1,             // Task priority\n    NULL           // Task handle\n);",
+      "options": [
+        "Luotavien taskien lukumäärää",
+        "Taskin prioriteettia",
+        "Prosessoriydintä, jolla taski ajetaan",
+        "Pinon kokoa kilotavuina"
+      ],
+      "correct": "Taskin prioriteettia",
+      "multiCorrect": false,
+      "explanation": "Viides parametri on prioriteetti. Pinon koko on kolmas parametri (2048 tavua ESP-IDF:ssä). xTaskCreate luo aina yhden taskin, eikä se valitse ydintä.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Parametrien välitys taskille"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin taskin nimeä, esimerkiksi \"BlinkTask\", käytetään?",
+      "options": [
+        "Sillä kutsutaan taskia muualta koodista",
+        "Nimen pitää olla sama kuin taskifunktion nimen",
+        "Se on tunniste vianetsintään, esimerkiksi vTaskList näyttää sen",
+        "Taskit ajetaan nimen mukaan aakkosjärjestyksessä"
+      ],
+      "correct": "Se on tunniste vianetsintään, esimerkiksi vTaskList näyttää sen",
+      "multiCorrect": false,
+      "explanation": "Nimi on vain ihmistä varten: se näkyy esimerkiksi vTaskList-tulosteessa. Taskia ohjataan handlen kautta, ei nimellä, ja ajojärjestyksen määrää prioriteetti.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Parametrien välitys taskille"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tarkoittaa, kun xTaskCreate palauttaa arvon pdPASS?",
+      "code": "if (result == pdPASS) {\n    printf(\"Task created successfully!\\n\");\n} else {\n    printf(\"Task creation failed!\\n\");\n}",
+      "options": [
+        "Taski luotiin onnistuneesti",
+        "Taski on jo suorittanut työnsä loppuun",
+        "Taskin parametri oli oikeaa tyyppiä",
+        "Taski siirtyi Suspended-tilaan"
+      ],
+      "correct": "Taski luotiin onnistuneesti",
+      "multiCorrect": false,
+      "explanation": "Kurssin esimerkki tarkistaa paluuarvon: pdPASS tulostaa \"Task created successfully!\", muuten \"Task creation failed!\". Luonti voi epäonnistua esimerkiksi, jos muisti ei riitä pinolle.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Parametrien välitys taskille"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi taskifunktion sisällä on yleensä ikuinen silmukka, kuten while (1) tai for (;;)?",
+      "options": [
+        "Jotta taski käyttäisi mahdollisimman paljon prosessoriaikaa",
+        "Koska C-kielessä funktio ei voi päättyä muuten",
+        "Jotta skeduleri tietää, että taski on Blocked-tilassa",
+        "Koska taskifunktio ei saa palata, vaan se toistaa työtään koko ohjelman ajan"
+      ],
+      "correct": "Koska taskifunktio ei saa palata, vaan se toistaa työtään koko ohjelman ajan",
+      "multiCorrect": false,
+      "explanation": "FreeRTOSin taskifunktio ei saa päättyä return-lauseeseen. Siksi työ tehdään ikuisessa silmukassa, jossa on odotus (esim. vTaskDelay), jotta muutkin taskit pääsevät ajoon.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Ominaisuudet esimerkeittäin"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä NULL tarkoittaa xTaskCreate-kutsun viimeisenä parametrina?",
+      "options": [
+        "Taskilla ei ole prioriteettia",
+        "Taskin handlea ei tallenneta, joten taskia ei voi myöhemmin ohjata handlen kautta",
+        "Taski ei saa parametria",
+        "Taski poistetaan heti luonnin jälkeen"
+      ],
+      "correct": "Taskin handlea ei tallenneta, joten taskia ei voi myöhemmin ohjata handlen kautta",
+      "multiCorrect": false,
+      "explanation": "Viimeinen parametri on osoite TaskHandle_t-muuttujaan. NULL tarkoittaa, ettei handlea tarvita. Silloin esimerkiksi vTaskSuspend(handle) ei ole mahdollista toisesta taskista. Parametri annetaan neljäntenä, ei viimeisenä.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Tärkeimmät funktiot"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä &blinkDelay tarkoittaa kutsussa xTaskCreate(blinkLED, \"BlinkTask\", 2048, &blinkDelay, 1, NULL)?",
+      "options": [
+        "Muuttujan blinkDelay arvoa",
+        "Muuttujan blinkDelay osoitetta",
+        "Bittitason AND-operaatiota",
+        "Viittausta funktioon blinkDelay"
+      ],
+      "correct": "Muuttujan blinkDelay osoitetta",
+      "multiCorrect": false,
+      "explanation": "&-merkki antaa muuttujan osoitteen muistissa. Taski saa osoitteen ja lukee arvon sen kautta. AND-operaatiossa & on kahden arvon välissä, ei muuttujan edessä.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › &, * ja -> lyhyesti"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tämä taskifunktion ensimmäinen rivi tekee?",
+      "code": "void blinkLED(void *pvParameters)\n{\n    int delayMs = *(int *)pvParameters;\n    ...\n}",
+      "options": [
+        "Tallentaa luvun pvParameters-osoittimeen",
+        "Kertoo pvParameters-arvon int-luvulla",
+        "Muuttaa void-osoittimen int-osoittimeksi ja lukee luvun siitä osoitteesta",
+        "Luo uuden int-muuttujan, jonka arvo on aina nolla"
+      ],
+      "correct": "Muuttaa void-osoittimen int-osoittimeksi ja lukee luvun siitä osoitteesta",
+      "multiCorrect": false,
+      "explanation": "(int *) kertoo kääntäjälle, että osoite osoittaa int-lukuun, ja edessä oleva * lukee arvon tästä osoitteesta. Kertolasku ei ole kyseessä, vaikka * on samaa merkkiä.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Parametrien välitys taskille"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi taskille välitetään osoite (esim. structiin) eikä suoraan monta erillistä arvoa?",
+      "options": [
+        "xTaskCreate ottaa vain yhden void *-tyyppisen parametrin",
+        "Osoite vie vähemmän prosessoriaikaa kuin luku",
+        "FreeRTOS ei osaa käsitellä int-lukuja",
+        "Taski voi lukea vain globaaleja muuttujia"
+      ],
+      "correct": "xTaskCreate ottaa vain yhden void *-tyyppisen parametrin",
+      "multiCorrect": false,
+      "explanation": "Taskin parametri on yksi void *-osoitin. Jos tarvitaan monta arvoa, ne kootaan structiin tai taulukkoon ja välitetään sen osoite.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › &, * ja -> lyhyesti"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä cfg->pin tarkoittaa taskin koodissa?",
+      "code": "void blinkLED(void *pvParameters) {\n    LedConfig *cfg = (LedConfig *)pvParameters;\n    gpio_set_level(cfg->pin, 1);\n    ...\n}",
+      "options": [
+        "Osoittimen cfg arvoa vähennettynä pin-muuttujalla",
+        "Pinnin numeron vertailua cfg-muuttujaan",
+        "Uuden pin-kentän lisäämistä structiin",
+        "Structin kenttää pin osoittimen cfg kautta, sama kuin (*cfg).pin"
+      ],
+      "correct": "Structin kenttää pin osoittimen cfg kautta, sama kuin (*cfg).pin",
+      "multiCorrect": false,
+      "explanation": "Nuoli -> lukee structin kentän, kun käytössä on osoitin structiin. Se on lyhyempi tapa kirjoittaa (*cfg).pin.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Parametrien välitys taskille › Tehtävä 2"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Taskille halutaan välittää taulukko. Mikä tapa on kurssin esimerkin mukainen?",
+      "code": "static int arvot[2] = {23, 500};   // pinni ja viive",
+      "options": [
+        "xTaskCreate(blink, \"Blink\", 2048, arvot, 1, NULL);",
+        "xTaskCreate(blink, \"Blink\", 2048, &arvot[1], 1, NULL);",
+        "xTaskCreate(blink, \"Blink\", 2048, *arvot, 1, NULL);",
+        "xTaskCreate(blink, \"Blink\", 2048, arvot[0], arvot[1], 1, NULL);"
+      ],
+      "correct": "xTaskCreate(blink, \"Blink\", 2048, arvot, 1, NULL);",
+      "multiCorrect": false,
+      "explanation": "Taulukon nimi on jo osoite sen ensimmäiseen alkioon, joten se annetaan ilman &-merkkiä. Taskissa luetaan int *a = (int *)pvParameters; ja sitten a[0] ja a[1]. *arvot antaisi luvun 23, ei osoitetta.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Ominaisuudet esimerkeittäin (esimerkki 02)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin vTaskSuspend(xTaskBlinkHandle) käytetään kurssin esimerkissä?",
+      "options": [
+        "Se poistaa LED-taskin ja vapauttaa sen muistin",
+        "Se pysäyttää LED-taskin, kunnes vTaskResume jatkaa sitä",
+        "Se viivästää LED-taskia 500 ms",
+        "Se nostaa LED-taskin prioriteettia"
+      ],
+      "correct": "Se pysäyttää LED-taskin, kunnes vTaskResume jatkaa sitä",
+      "multiCorrect": false,
+      "explanation": "Ohjaustaski pysäyttää vilkutustaskin vTaskSuspendilla ja jatkaa sitä vTaskResumella. Poistaminen tehdään vTaskDelete-funktiolla, ja viive vTaskDelaylla.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Taskin tilat › Taskin tilan muuttaminen"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "vTaskList tulostaa jokaisen taskin tilan yhdellä kirjaimella. Mitä kirjain B tarkoittaa?",
+      "options": [
+        "Busy eli taski laskee raskasta tehtävää",
+        "Background eli taskilla on matalin prioriteetti",
+        "Blocked eli taski odottaa aikaa tai tapahtumaa",
+        "Broken eli taski on kaatunut"
+      ],
+      "correct": "Blocked eli taski odottaa aikaa tai tapahtumaa",
+      "multiCorrect": false,
+      "explanation": "vTaskList-sarakkeen kirjaimet ovat X = Running, R = Ready, B = Blocked, S = Suspended ja D = Deleted. Esimerkiksi vTaskDelay-kutsun aikana taski näkyy B-kirjaimella.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Taskin tilat"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin eTaskGetState(handle)-funktiota käytetään?",
+      "options": [
+        "Se kertoo taskin nykyisen tilan, esimerkiksi Ready tai Blocked",
+        "Se vaihtaa taskin tilan Running-tilaan",
+        "Se kertoo, paljonko pinoa taskilla on jäljellä",
+        "Se palauttaa taskin nimen tekstinä"
+      ],
+      "correct": "Se kertoo taskin nykyisen tilan, esimerkiksi Ready tai Blocked",
+      "multiCorrect": false,
+      "explanation": "eTaskGetState palauttaa yhden taskin tilan (eRunning, eReady, eBlocked, eSuspended tai eDeleted). Se tarvitsee taskin handlen. Tilaa se ei muuta.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Tärkeimmät funktiot"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin viestijonoa (queue) käytetään FreeRTOSissa?",
+      "options": [
+        "Taskien ajojärjestyksen määrittämiseen",
+        "Tiedon turvalliseen siirtämiseen taskilta toiselle",
+        "Taskin pinon koon kasvattamiseen",
+        "Sarjaportin nopeuden asettamiseen"
+      ],
+      "correct": "Tiedon turvalliseen siirtämiseen taskilta toiselle",
+      "multiCorrect": false,
+      "explanation": "Jonon kautta yksi taski lähettää dataa ja toinen vastaanottaa sen. Data kopioidaan jonoon, joten taskien ei tarvitse jakaa samaa muuttujaa. Ajojärjestyksen määrää skeduleri prioriteettien mukaan.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tarkoittaa, jos xQueueCreate palauttaa NULL?",
+      "options": [
+        "Jono luotiin, mutta se on tyhjä",
+        "Jono on täynnä",
+        "Jonon luonti epäonnistui, eikä jonoa saa käyttää",
+        "Jonoon saa lähettää vain NULL-arvoja"
+      ],
+      "correct": "Jonon luonti epäonnistui, eikä jonoa saa käyttää",
+      "multiCorrect": false,
+      "explanation": "Kurssin esimerkki tarkistaa if (QHandle != NULL) ennen taskien luontia ja tulostaa muuten \"Jonon luonti ei onnistunut\". Uusi jono on aina aluksi tyhjä, mutta sen handle ei ole NULL.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kurssin jonoesimerkissä jono on täynnä, kun taskA kutsuu tätä. Mitä tapahtuu?",
+      "code": "xStatus = xQueueSendToBack(QHandle, &luku, 0);\nif (xStatus != pdPASS) {\n    Serial.println(\"lähetys ei onnistunut\");\n}",
+      "options": [
+        "Kutsu palauttaa heti virheen, ja tulostuu \"lähetys ei onnistunut\"",
+        "TaskA jää odottamaan, kunnes jonossa on tilaa",
+        "Jonon vanhin luku korvataan uudella",
+        "Ohjelma kaatuu"
+      ],
+      "correct": "Kutsu palauttaa heti virheen, ja tulostuu \"lähetys ei onnistunut\"",
+      "multiCorrect": false,
+      "explanation": "Odotusaika 0 tarkoittaa, ettei jäädä odottamaan. Jos jonossa ei ole tilaa, kutsu palauttaa heti muun arvon kuin pdPASS. Jono ei korvaa vanhoja alkioita.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miten jonon handle annetaan taskeille kurssin jonoesimerkissä?",
+      "code": "QueueHandle_t QHandle = xQueueCreate(5, sizeof(int));\nxTaskCreate(taskA, \"A\", 1024, (void*)QHandle, 0, NULL);\nxTaskCreate(taskB, \"B\", 1024, (void*)QHandle, 0, NULL);",
+      "options": [
+        "Jokainen taski luo oman jononsa samalla nimellä",
+        "Taskit hakevat jonon sen nimen perusteella",
+        "Handle tallennetaan sarjaporttiin",
+        "Handle välitetään taskin parametrina xTaskCreate-kutsussa"
+      ],
+      "correct": "Handle välitetään taskin parametrina xTaskCreate-kutsussa",
+      "multiCorrect": false,
+      "explanation": "Esimerkissä QHandle luodaan setupissa ja annetaan molemmille taskeille parametrina (void*)QHandle. Taskissa se muutetaan takaisin QueueHandle_t-tyypiksi. Toinen yleinen tapa on globaali handle.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kurssin autonvarausesimerkissä kolme asiakasta haluaa käyttää samaa autoa, mutta vain yksi kerrallaan. Mikä FreeRTOS-työkalu sopii tähän?",
+      "options": [
+        "Viestijono",
+        "Laskeva semafori, jonka arvo on 5",
+        "Mutex",
+        "vTaskSuspend"
+      ],
+      "correct": "Mutex",
+      "multiCorrect": false,
+      "explanation": "Mutex on lukko yhdelle yhteiselle resurssille: vain sen ottanut taski saa käyttää autoa, ja se palauttaa mutexin käytön jälkeen. Laskeva semafori sopii, kun samanlaisia resursseja on useita, kuten parkkipaikkoja.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tapahtuu, kun asiakas kutsuu tätä ja auto (mutex) on jo toisen asiakkaan käytössä?",
+      "code": "if (xSemaphoreTake(avain, 0) == pdTRUE) {\n    // auto käytössä\n} else {\n    vTaskDelay(pdMS_TO_TICKS(500));\n}",
+      "options": [
+        "Kutsu palauttaa heti pdFALSE, eikä asiakas jää odottamaan",
+        "Asiakas odottaa, kunnes auto vapautuu",
+        "Auto otetaan toiselta asiakkaalta pois",
+        "Asiakas-taski poistetaan"
+      ],
+      "correct": "Kutsu palauttaa heti pdFALSE, eikä asiakas jää odottamaan",
+      "multiCorrect": false,
+      "explanation": "Odotusaika 0 tarkoittaa, että Take palauttaa heti. Esimerkissä asiakas menee silloin else-haaraan, odottaa 500 ms ja yrittää uudelleen. Odottaminen vaatisi odotusajan, esim. portMAX_DELAY.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä on mutexin ja binäärisen semaforin keskeinen ero kurssin esimerkkien mukaan?",
+      "options": [
+        "Mutexin arvo voi olla mikä tahansa luku, binäärisen semaforin vain 0 tai 1",
+        "Mutexilla on omistaja ja prioriteetin periytyminen, binäärinen semafori sopii merkiksi esim. keskeytyksestä taskille",
+        "Binäärinen semafori toimii vain Arduinolla, mutex vain ESP-IDF:ssä",
+        "Mutex luodaan täynnä, binäärinen semafori ei voi koskaan olla täynnä"
+      ],
+      "correct": "Mutexilla on omistaja ja prioriteetin periytyminen, binäärinen semafori sopii merkiksi esim. keskeytyksestä taskille",
+      "multiCorrect": false,
+      "explanation": "Mutex on tarkoitettu yhteisen resurssin lukitsemiseen: sen ottanut taski omistaa sen ja palauttaa sen. Binäärinen semafori on merkki, jonka esimerkiksi ISR antaa ja taski ottaa. Monen arvon laskuri on laskeva semafori.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Tärkeimmät funktiot"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä uxSemaphoreGetCount(SH) kertoo kurssin parkkihalliesimerkissä?",
+      "options": [
+        "Montako autoa on ajanut sisään ohjelman alusta lähtien",
+        "Montako taskia odottaa semaforia",
+        "Hallin paikkojen enimmäismäärän",
+        "Montako paikkaa on juuri nyt vapaana"
+      ],
+      "correct": "Montako paikkaa on juuri nyt vapaana",
+      "multiCorrect": false,
+      "explanation": "Laskevan semaforin arvo on vapaiden paikkojen määrä. Jokainen onnistunut Take vähentää sitä yhdellä ja Give lisää yhdellä. Enimmäismäärä (5) annetaan luonnissa, mutta GetCount palauttaa nykyisen arvon.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Mutex › Semaphora"
+    }
+  ]
+}

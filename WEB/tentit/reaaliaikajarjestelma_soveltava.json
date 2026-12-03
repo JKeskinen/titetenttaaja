@@ -1,0 +1,366 @@
+{
+  "TITLE": "Reaaliaikajärjestelmät – Soveltavat kysymykset",
+  "ORDER": 2,
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "question": "Kurssin jonoesimerkissä taskB tulostaa välillä \"vastaanotto ei onnistunut\". Miksi?",
+      "code": "// taskA: lähettää luvun 500–1500 ms välein\nxStatus = xQueueSendToBack(QHandle, &luku, 0);\nif (xStatus == pdPASS) luku++;\nvTaskDelay(random(500, 1500) / portTICK_PERIOD_MS);\n\n// taskB: yrittää vastaanottaa 1000 ms välein\nxStatus = xQueueReceive(QHandle, &luku, 0);\nif (xStatus != pdPASS) Serial.println(\"vastaanotto ei onnistunut\");\nvTaskDelay(1000 / portTICK_PERIOD_MS);",
+      "options": [
+        "Jono on täynnä, joten taskB ei saa siitä lukua",
+        "TaskB ei odota (odotusaika 0), ja jono voi olla tyhjä, koska taskA lähettää satunnaisin välein",
+        "TaskB:n prioriteetti on liian matala, joten se ei koskaan pääse ajoon",
+        "xQueueReceive toimii vain, jos taskA on samaan aikaan Running-tilassa"
+      ],
+      "correct": "TaskB ei odota (odotusaika 0), ja jono voi olla tyhjä, koska taskA lähettää satunnaisin välein",
+      "multiCorrect": false,
+      "explanation": "TaskA lähettää 500–1500 ms välein, mutta taskB yrittää joka sekunti eikä jää odottamaan. Jos edellisestä lähetyksestä on yli sekunti, jono on tyhjä ja kutsu palauttaa heti virheen. Täysi jono estäisi lähettämisen, ei vastaanottoa.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Jonoesimerkissä taskB:n odotusaika vaihdetaan: xQueueReceive(QHandle, &luku, portMAX_DELAY). Mitä muuttuu?",
+      "options": [
+        "TaskB tulostaa virheen useammin kuin ennen",
+        "TaskB lukee saman luvun monta kertaa",
+        "TaskB odottaa Blocked-tilassa, kunnes jonossa on luku, joten virhetulostetta ei enää tule",
+        "TaskA ei enää pysty lähettämään jonoon"
+      ],
+      "correct": "TaskB odottaa Blocked-tilassa, kunnes jonossa on luku, joten virhetulostetta ei enää tule",
+      "multiCorrect": false,
+      "explanation": "portMAX_DELAY tarkoittaa odottamista ilman aikarajaa. Tyhjästä jonosta luettaessa taskB menee Blocked-tilaan ja herää, kun taskA lähettää luvun. Luku poistetaan jonosta lukiessa, joten samaa lukua ei saada kahdesti.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Jono on luotu kutsulla xQueueCreate(5, sizeof(int)). TaskB lakkaa kokonaan vastaanottamasta. Montako taskA:n lähetystä (odotusaika 0) onnistuu?",
+      "options": [
+        "1, sitten jono lukittuu",
+        "5, sen jälkeen jokainen lähetys epäonnistuu",
+        "Rajattomasti, koska vanhimmat luvut poistuvat",
+        "Ei yhtään, koska jono tarvitsee vastaanottajan"
+      ],
+      "correct": "5, sen jälkeen jokainen lähetys epäonnistuu",
+      "multiCorrect": false,
+      "explanation": "Ensimmäinen parametri on jonon pituus (5 alkiota). Kun jono on täynnä eikä odoteta, lähetys palauttaa virheen. FreeRTOSin jono ei poista vanhoja alkioita itsestään.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mikä luku taskB saa ensimmäisellä onnistuneella vastaanotolla?",
+      "code": "int luku = 0;\nxStatus = xQueueSendToBack(QHandle, &luku, 0);\nif (xStatus == pdPASS) {\n    luku++;\n    sprintf(buffer, \"Lähetys onnistui ja luku on %i\\n\", luku);\n}",
+      "options": [
+        "1, koska taskA tulostaa \"luku on 1\"",
+        "Satunnaisluku väliltä 500–1500",
+        "0, koska taskA lähettää luvun ennen kuin kasvattaa sitä",
+        "Jonon pituus eli 5"
+      ],
+      "correct": "0, koska taskA lähettää luvun ennen kuin kasvattaa sitä",
+      "multiCorrect": false,
+      "explanation": "TaskA lähettää muuttujan luku arvon (alussa 0) ja kasvattaa sitä vasta onnistuneen lähetyksen jälkeen. Siksi taskA:n oma tuloste näyttää jo seuraavan arvon 1. Jono kopioi arvon lähetyshetkellä.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Viestijono"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Parkkihalliesimerkki on käynnissä pitkään. Mitä carTaskIn tulostaa useimmiten?",
+      "code": "SH = xSemaphoreCreateCounting(5, 5);\n\nvoid carTaskIn(void *param) {      // joka sekunti\n    if (xSemaphoreTake(SH, 0) == pdPASS) Serial.println(\"Auto ajettiin sisään\");\n    else Serial.println(\"Ei tyhjiä paikkoja\");\n    vTaskDelay(1000 / portTICK_PERIOD_MS);\n}\nvoid carTaskOut(void *param) {     // viiden sekunnin välein\n    vTaskDelay(5000 / portTICK_PERIOD_MS);\n    if (xSemaphoreGive(SH) == pdPASS) Serial.println(\"Auto ajettiin ulos\");\n    else Serial.println(\"Ei autoja\");\n}",
+      "options": [
+        "\"Ei tyhjiä paikkoja\", koska autoja tulee joka sekunti mutta lähtee vain viiden sekunnin välein",
+        "\"Auto ajettiin sisään\", koska semaforin arvo on aina 5",
+        "Vuorotellen kumpaakin tasan yhtä usein",
+        "Ei mitään, koska carTaskIn jää odottamaan Take-kutsuun"
+      ],
+      "correct": "\"Ei tyhjiä paikkoja\", koska autoja tulee joka sekunti mutta lähtee vain viiden sekunnin välein",
+      "multiCorrect": false,
+      "explanation": "Halli täyttyy noin viidessä sekunnissa. Sen jälkeen paikka vapautuu vain viiden sekunnin välein, joten noin neljä yritystä viidestä epäonnistuu. Odotusaika 0 estää jäämisen odottamaan.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Mutex › Semaphora"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Parkkihalliesimerkissä kaikki 5 paikkaa ovat jo vapaina, kun carTaskOut kutsuu xSemaphoreGive(SH). Mitä tapahtuu?",
+      "code": "SH = xSemaphoreCreateCounting(5, 5);\n\nvoid carTaskIn(void *param) {      // joka sekunti\n    if (xSemaphoreTake(SH, 0) == pdPASS) Serial.println(\"Auto ajettiin sisään\");\n    else Serial.println(\"Ei tyhjiä paikkoja\");\n    vTaskDelay(1000 / portTICK_PERIOD_MS);\n}\nvoid carTaskOut(void *param) {     // viiden sekunnin välein\n    vTaskDelay(5000 / portTICK_PERIOD_MS);\n    if (xSemaphoreGive(SH) == pdPASS) Serial.println(\"Auto ajettiin ulos\");\n    else Serial.println(\"Ei autoja\");\n}",
+      "options": [
+        "Semaforin arvoksi tulee 6",
+        "Give epäonnistuu, koska arvo ei voi ylittää maksimia 5, ja tulostuu \"Ei autoja\"",
+        "Ohjelma kaatuu, koska semafori ylivuotaa",
+        "carTaskOut jää odottamaan, kunnes joku auto ajaa sisään"
+      ],
+      "correct": "Give epäonnistuu, koska arvo ei voi ylittää maksimia 5, ja tulostuu \"Ei autoja\"",
+      "multiCorrect": false,
+      "explanation": "Laskevan semaforin arvo ei voi ylittää luonnissa annettua maksimia. Ylimääräinen Give palauttaa virheen, ja esimerkki tulkitsee sen niin, ettei hallissa ollut autoja.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Mutex › Semaphora"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Parkkihalli halutaan käynnistää niin, että se on aluksi täynnä (5 paikkaa, kaikki varattu). Mikä luontikutsu sopii?",
+      "options": [
+        "xSemaphoreCreateCounting(0, 5)",
+        "xSemaphoreCreateCounting(5, 5)",
+        "xSemaphoreCreateCounting(5, 0)",
+        "xSemaphoreCreateBinary()"
+      ],
+      "correct": "xSemaphoreCreateCounting(5, 0)",
+      "multiCorrect": false,
+      "explanation": "Ensimmäinen parametri on maksimiarvo (paikkojen määrä) ja toinen alkuarvo (vapaat paikat alussa). Täysi halli: maksimi 5, vapaita 0. Kutsu (0, 5) olisi virheellinen, koska alkuarvo ei voi ylittää maksimia.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Mutex › Semaphora"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Autonvarausesimerkissä asiakas1 ja asiakas3 heräävät samalla tikillä, ja auto on vapaana. Kumpi yrittää ottaa avaimen ensin?",
+      "code": "static AsiakasParam p1{1, 200, 500};\nstatic AsiakasParam p2{2, 2000, 5000};\nstatic AsiakasParam p3{3, 2000, 5000};\nxTaskCreate(asiakas, \"asiakas1\", 4096, &p1, 1, nullptr);\nxTaskCreate(asiakas, \"asiakas2\", 4096, &p2, 1, nullptr);\nxTaskCreate(asiakas, \"asiakas3\", 4096, &p3, 2, nullptr);",
+      "options": [
+        "asiakas1, koska se luotiin ensin",
+        "asiakas3, koska sen prioriteetti on suurempi",
+        "Kumpi tahansa, järjestys on satunnainen",
+        "Molemmat saavat avaimen yhtä aikaa"
+      ],
+      "correct": "asiakas3, koska sen prioriteetti on suurempi",
+      "multiCorrect": false,
+      "explanation": "Kun useampi taski on Ready, skeduleri ajaa ensin suurimman prioriteetin taskin. asiakas3:n prioriteetti on 2, muiden 1. Luontijärjestys ei ratkaise, ja mutexin voi saada vain yksi kerrallaan.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä tämä rivi tekee asiakas-taskin alussa?",
+      "code": "void asiakas(void *parameter) {\n    AsiakasParam p = *(AsiakasParam*)parameter;\n    ...\n}",
+      "options": [
+        "Kopioi välitetyn structin taskin omaksi paikalliseksi muuttujaksi p",
+        "Luo uuden asiakas-taskin",
+        "Vapauttaa structin muistin",
+        "Muuttaa structin kentät nolliksi"
+      ],
+      "correct": "Kopioi välitetyn structin taskin omaksi paikalliseksi muuttujaksi p",
+      "multiCorrect": false,
+      "explanation": "*(AsiakasParam*)parameter lukee koko structin osoitteesta, ja sijoitus tekee siitä kopion p. Sen jälkeen taski käyttää kenttiä pisteellä (p.id), ei nuolella, koska p ei ole osoitin.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi muuttujat currentOwner ja laskurit on autonvarausesimerkissä merkitty volatile?",
+      "code": "static volatile int currentOwner = 0;\nstatic volatile int laskurit[3] = {0, 0, 0};",
+      "options": [
+        "Jotta niiden arvo säilyy virran katkettua",
+        "Jotta vain yksi taski voi käyttää niitä kerrallaan",
+        "Koska niitä muuttaa yksi taski ja lukee toinen, joten kääntäjä ei saa olettaa arvoa muuttumattomaksi",
+        "Koska volatile-muuttujat ovat nopeampia kuin tavalliset"
+      ],
+      "correct": "Koska niitä muuttaa yksi taski ja lukee toinen, joten kääntäjä ei saa olettaa arvoa muuttumattomaksi",
+      "multiCorrect": false,
+      "explanation": "Asiakas-taskit kirjoittavat muuttujiin ja loop() lukee niitä. volatile pakottaa lukemaan arvon muistista joka kerta. Se ei kuitenkaan lukitse muuttujaa, joten se ei korvaa mutexia.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi asiakas odottaa 500 ms heti sen jälkeen, kun on palauttanut auton (xSemaphoreGive)?",
+      "code": "xSemaphoreGive(avain);\ncurrentOwner = 0;\nvTaskDelay(pdMS_TO_TICKS(500));   // cooldown",
+      "options": [
+        "Jotta mutex ehtii nollautua",
+        "Jotta sama asiakas ei ota autoa heti uudelleen ja muut ehtivät saada sen",
+        "Koska Give-kutsun jälkeen on pakko odottaa ennen seuraavaa Takea",
+        "Jotta LED ehtii sammua"
+      ],
+      "correct": "Jotta sama asiakas ei ota autoa heti uudelleen ja muut ehtivät saada sen",
+      "multiCorrect": false,
+      "explanation": "Esimerkin kommentti kutsuu tätä \"cooldowniksi\", jottei sama asiakas rohmua autoa. Ilman taukoa asiakas voisi ottaa mutexin uudelleen ennen kuin muut ehtivät yrittää. FreeRTOS ei vaadi taukoa Given ja Taken välillä.",
+      "source": "Reaaliaikajärjestelmät, Moodle › mutexesimerkki_2025"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Missä tilassa nappiTask on, kun nappia ei paineta?",
+      "code": "static void IRAM_ATTR nappiISR(void *arg) {\n    xSemaphoreGiveFromISR(nappiSem, NULL);\n}\n\nvoid nappiTask(void *pv) {\n    while (1) {\n        xSemaphoreTake(nappiSem, portMAX_DELAY);\n        printf(\"Nappia painettiin\\n\");\n    }\n}",
+      "options": [
+        "Running, koska se tarkkailee nappia koko ajan",
+        "Ready, koska se odottaa vuoroaan",
+        "Suspended, koska ISR on pysäyttänyt sen",
+        "Blocked, koska se odottaa semaforia ilman aikarajaa"
+      ],
+      "correct": "Blocked, koska se odottaa semaforia ilman aikarajaa",
+      "multiCorrect": false,
+      "explanation": "Taski odottaa xSemaphoreTake-kutsussa portMAX_DELAY-ajan, joten se on Blocked eikä kuluta prosessoriaikaa. Kun ISR antaa semaforin, taski siirtyy Ready-tilaan ja käsittelee painalluksen.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Ominaisuudet esimerkeittäin (esimerkki 08)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Miksi edellisen esimerkin ISR vain antaa semaforin eikä tulosta mitään itse?",
+      "options": [
+        "Koska ISR:n pitää olla lyhyt eikä se saa jäädä odottamaan, joten varsinainen työ tehdään taskissa",
+        "Koska ISR:ssä ei voi käyttää muuttujia",
+        "Koska printf toimii vain app_main-funktiossa",
+        "Koska ISR ajetaan vasta, kun kaikki taskit ovat Blocked-tilassa"
+      ],
+      "correct": "Koska ISR:n pitää olla lyhyt eikä se saa jäädä odottamaan, joten varsinainen työ tehdään taskissa",
+      "multiCorrect": false,
+      "explanation": "Keskeytys keskeyttää minkä tahansa taskin, joten se tehdään mahdollisimman lyhyeksi. Siksi ISR antaa vain merkin (...FromISR-funktiolla) ja taski tekee hitaamman työn, kuten tulostamisen.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Ominaisuudet esimerkeittäin (esimerkki 08)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kahta esimerkkiä yhdistettäessä gpio_install_isr_service(0) tulee kutsutuksi kahdesti. Mitä tapahtuu?",
+      "options": [
+        "Molemmat keskeytykset toimivat kahdesti nopeammin",
+        "Toinen kutsu korvaa ensimmäisen ilman ongelmia",
+        "Tulee virhe ESP_ERR_INVALID_STATE tai ohjelma kaatuu, joten palvelu asennetaan vain kerran",
+        "Kääntäjä antaa virheen redefinition of app_main"
+      ],
+      "correct": "Tulee virhe ESP_ERR_INVALID_STATE tai ohjelma kaatuu, joten palvelu asennetaan vain kerran",
+      "multiCorrect": false,
+      "explanation": "Keskeytyspalvelu asennetaan kerran, ja sen jälkeen jokainen nappi lisätään gpio_isr_handler_add-kutsulla. redefinition-virhe liittyy samaan nimeen kahdesti, ei tähän.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Yleisimmät virheet yhdistettäessä"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mihin ohjelmistoajastinta (xTimerCreate) käytetään esimerkin 9 huoltotilassa?",
+      "options": [
+        "Mittaamaan, kauanko huoltotila on ollut päällä",
+        "Kutsumaan callback-funktiota säännöllisin välein, jolloin keltainen valo vilkkuu",
+        "Käynnistämään ESP32:n uudelleen huollon jälkeen",
+        "Pysäyttämään kaikki taskit huollon ajaksi"
+      ],
+      "correct": "Kutsumaan callback-funktiota säännöllisin välein, jolloin keltainen valo vilkkuu",
+      "multiCorrect": false,
+      "explanation": "Ohjelmistoajastin kutsuu sille annettua callback-funktiota, kun aika kuluu. Huoltotilassa sitä käytetään keltaisen valon vilkuttamiseen (xTimerStart ja xTimerStop). Taskien pysäyttäminen tehdään vTaskSuspendilla.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Usean esimerkin yhdistäminen (vaihe 6)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Mitä nämä kaksi kutsua tekevät yhdessä?",
+      "code": "// taski A\nxTaskNotifyGive(listaTaskHandle);\n\n// taski B (listaTask)\nulTaskNotifyTake(pdTRUE, portMAX_DELAY);",
+      "options": [
+        "Taski A poistaa taskin B",
+        "Taski A lähettää taskille B tekstiviestin jonon kautta",
+        "Taski A herättää taskin B suoraan ilmoituksella, ja B odottaa sitä Blocked-tilassa",
+        "Taski A ja taski B vaihtavat prioriteetteja"
+      ],
+      "correct": "Taski A herättää taskin B suoraan ilmoituksella, ja B odottaa sitä Blocked-tilassa",
+      "multiCorrect": false,
+      "explanation": "Task notification on kevyt tapa herättää tietty taski ilman erillistä semaforia tai jonoa. Vastaanottaja odottaa ulTaskNotifyTake-kutsussa, ja lähettäjä tarvitsee vastaanottajan handlen.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Tärkeimmät funktiot"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Missä järjestyksessä app_mainissa kannattaa luoda jonot, semaforit ja taskit?",
+      "options": [
+        "Taskit ensin, jotta ne ehtivät käynnistyä",
+        "Järjestyksellä ei ole väliä",
+        "Jonot ja semaforit vasta silloin, kun taski tarvitsee niitä ensimmäisen kerran",
+        "Jonot, semaforit ja ajastimet ennen taskeja ja keskeytyksiä, jotka käyttävät niitä"
+      ],
+      "correct": "Jonot, semaforit ja ajastimet ennen taskeja ja keskeytyksiä, jotka käyttävät niitä",
+      "multiCorrect": false,
+      "explanation": "Jos taski tai ISR käynnistyy ennen kuin jono on luotu, se käyttää NULL-handlea ja ohjelma kaatuu. Siksi objektit luodaan ja tarkistetaan ensin, sitten keskeytykset ja taskit.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › app_mainin järjestys"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Yhdistetyn ohjelman käännös antaa virheen 'jono' undeclared taskifunktiossa. Mikä on todennäköisin syy?",
+      "options": [
+        "Jonon handle on määritelty app_mainissa tai taskifunktion alapuolella",
+        "Jonoa ei ole tyhjennetty ennen käyttöä",
+        "Taskin prioriteetti on liian matala",
+        "Jono on täynnä"
+      ],
+      "correct": "Jonon handle on määritelty app_mainissa tai taskifunktion alapuolella",
+      "multiCorrect": false,
+      "explanation": "C vaatii, että nimi on määritelty ennen käyttöä. Handle kannattaa siirtää globaaliksi tiedoston alkuun. Täysi jono tai prioriteetti ovat ajonaikaisia asioita, eivät käännösvirheitä.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Yleisimmät virheet yhdistettäessä"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kaksi taskia tulostaa sarjaporttiin yhtä aikaa, ja rivit sekoittuvat. Mikä on kurssin esimerkin mukainen korjaus?",
+      "options": [
+        "Nostetaan toisen taskin pinon kokoa",
+        "Suojataan tulostus mutexilla, esimerkiksi yhteisellä loki()-funktiolla",
+        "Poistetaan vTaskDelay-kutsut",
+        "Vaihdetaan tulostus ISR:ään"
+      ],
+      "correct": "Suojataan tulostus mutexilla, esimerkiksi yhteisellä loki()-funktiolla",
+      "multiCorrect": false,
+      "explanation": "Sarjaportti on yhteinen resurssi. Kun tulostus tehdään loki()-funktiossa mutexin sisällä, vain yksi taski tulostaa kerrallaan. Viiveiden poistaminen pahentaisi tilannetta.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Yleisimmät virheet yhdistettäessä (vaihe 7)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Huoltotilan jälkeen kaikki tulostavat taskit jumittuvat. Huolto keskeytti liikennevalotaskin vTaskSuspendilla. Mikä on todennäköisin syy?",
+      "options": [
+        "Huoltotila poisti liikennevalotaskin muistista",
+        "Ajastin pysäytti skedulerin",
+        "Liikennevalotaskilla oli tulostusmutex hallussaan, kun se keskeytettiin, joten muut odottavat sitä",
+        "Suspended-tilassa oleva taski kuluttaa kaiken prosessoriajan"
+      ],
+      "correct": "Liikennevalotaskilla oli tulostusmutex hallussaan, kun se keskeytettiin, joten muut odottavat sitä",
+      "multiCorrect": false,
+      "explanation": "Keskeytetty taski ei voi palauttaa mutexia, joten muut taskit jäävät odottamaan sitä. Korjaus on, että huoltotaski ottaa mutexin ennen vTaskSuspend-kutsua. Suspended-taski ei kuluta prosessoriaikaa.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Yleisimmät virheet yhdistettäessä (vaihe 7)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Kurssin skedulointikuvassa Task B ja Task C (prioriteetti 1) vuorottelevat. Miksi Task A (prioriteetti 0) ei pääse sillä välin ajoon?",
+      "options": [
+        "Task A on poistettu",
+        "Matalamman prioriteetin taski ei saa prosessoria, niin kauan kuin korkeamman prioriteetin taski on Ready",
+        "Task A odottaa, että ISR antaa sille luvan",
+        "Task A:n aikaviipale on käytetty loppuun koko ohjelman ajaksi"
+      ],
+      "correct": "Matalamman prioriteetin taski ei saa prosessoria, niin kauan kuin korkeamman prioriteetin taski on Ready",
+      "multiCorrect": false,
+      "explanation": "Preemptiivinen skeduleri ajaa aina korkeimman prioriteetin Ready-taskin. Aikaviipalointi vuorottelee vain saman prioriteetin taskien (B ja C) välillä. Task A jatkaa, kun B ja C eivät enää tarvitse prosessoria.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Yleinen › Eri Scheduler tyypit (skedulointikuva)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Skedulointikuvassa Task B:n lohko katkeaa hetkeksi kohdassa, jossa ISR-rivillä on lyhyt palkki. Mitä silloin tapahtuu?",
+      "options": [
+        "Task B poistetaan ja luodaan uudelleen",
+        "Task C keskeyttää Task B:n aikaviipaloinnin takia",
+        "Idle-taski ajetaan hetken ajan",
+        "Laitteistokeskeytys keskeyttää Task B:n hetkeksi, ja ISR:n jälkeen B jatkaa"
+      ],
+      "correct": "Laitteistokeskeytys keskeyttää Task B:n hetkeksi, ja ISR:n jälkeen B jatkaa",
+      "multiCorrect": false,
+      "explanation": "Laitteistokeskeytys (ISR) menee kaikkien taskien edelle prioriteetista riippumatta. ISR:n jälkeen keskeytynyt taski jatkaa, ellei ISR herättänyt korkeamman prioriteetin taskia.",
+      "source": "Reaaliaikajärjestelmät, Moodle › Yleinen › Eri Scheduler tyypit (skedulointikuva)"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Harjoitustyössä kaksi käsittelijätaskia käyttää samaa taskifunktiota ja samaa jonoa. Miten ne saadaan tulostamaan eri tunnisteet?",
+      "options": [
+        "Kirjoitetaan kaksi kopiota taskifunktiosta",
+        "Välitetään kummallekin oma struct, jossa on tunniste ja QueueHandle_t",
+        "Luetaan tunniste taskin nimestä vTaskList-funktiolla",
+        "Annetaan taskeille eri prioriteetit ja tulostetaan prioriteetti"
+      ],
+      "correct": "Välitetään kummallekin oma struct, jossa on tunniste ja QueueHandle_t",
+      "multiCorrect": false,
+      "explanation": "Sama funktio voi palvella montaa taskia, kun jokainen saa oman parametrinsa. Structiin kootaan tunniste (1 tai 2) ja jonon handle. Structien pitää olla static tai globaaleja.",
+      "source": "Reaaliaikajärjestelmät, Harjoitustyön ohje › 2. Parametrien välitys"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Ohjelmaan halutaan lisätä uusi nappi kurssin esimerkin 9 tavalla (yksi ISR ja jono). Mikä askel tarvitaan app_mainissa?",
+      "options": [
+        "Uusi gpio_install_isr_service-kutsu napille",
+        "Uusi app_main-funktio napille",
+        "gpio_isr_handler_add(NAPPI_X, nappiISR, (void *)ID_X), jolloin sama ISR saa napin tunnisteen",
+        "Uusi jono jokaiselle napille"
+      ],
+      "correct": "gpio_isr_handler_add(NAPPI_X, nappiISR, (void *)ID_X), jolloin sama ISR saa napin tunnisteen",
+      "multiCorrect": false,
+      "explanation": "Esimerkissä kaikki napit käyttävät samaa ISR:ää, joka saa tunnisteen parametrina ja lähettää sen jonoon. nappiTask lukee jonosta ja valitsee toiminnon case ID_X -haarassa. Keskeytyspalvelu asennetaan vain kerran.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Uuden napin lisääminen"
+    },
+    {
+      "type": "multiple_choice",
+      "question": "Esimerkissä 9 napit lähettävät tunnisteensa ISR:stä jonoon. Mikä funktio ISR:ssä pitää käyttää?",
+      "options": [
+        "xQueueSendFromISR",
+        "xQueueSend(jono, &id, portMAX_DELAY)",
+        "vTaskDelay ennen xQueueSend-kutsua",
+        "xQueueReceive"
+      ],
+      "correct": "xQueueSendFromISR",
+      "multiCorrect": false,
+      "explanation": "Keskeytyksessä saa käyttää vain ...FromISR-versioita, eikä siellä saa jäädä odottamaan. Tavallinen xQueueSend odotusajalla voisi pysäyttää ISR:n, ja vTaskDelay ei toimi keskeytyksessä.",
+      "source": "Kurssin esimerkit (kurssin-esimerkit-LUEMINUT.md) › Tärkeimmät funktiot (vaihe 4)"
+    }
+  ]
+}
